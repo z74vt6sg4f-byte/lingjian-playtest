@@ -711,7 +711,7 @@ select {
 @media(max-width:1110px) {
   .ramp-sample {width:23px}
   #constructionTray {top:74px;left:auto;right:12px;transform:none;width:calc(100% - 157px)}
-  .maparea:has(#constructionTray:not([hidden])) #connectDock {top:171px}
+  .maparea:has(#constructionTray:not([hidden])) #connectDock {top:max(82px,calc(var(--construction-bottom,163px) + 8px))}
   .maparea:has(#constructionTray:not([hidden])) #roadClassLegend {top:171px}
 }
 @media(max-width:780px) {
@@ -722,7 +722,6 @@ select {
   #roadClasses button {padding:4px 5px;gap:4px}
   #roadClasses small,.road-sample,.ramp-sample {display:none}
   #roadClasses strong {font-size:11px}
-  .maparea:has(#constructionTray:not([hidden])) #connectDock {top:147px}
 }
 @media(max-width:575px) {
   footer.game-dock {grid-template-columns:auto 1fr;gap:3px}
@@ -877,7 +876,8 @@ select {
   justify-self: start;
   min-height: 26px;
 }
-#options:has(#rampOptions.free-ramp) .draft-console {
+#options:has(#rampOptions.free-ramp) .draft-console,
+#options:has(#draftInfo.steep-warning) .draft-console {
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -1032,6 +1032,17 @@ select {
 #mapExpansion h2 {margin:0}
 #mapExtent {font-size:12px;color:#496556}
 
+#save-recovery { width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid #a6b09a; border-radius: 12px; padding: 20px; background: #f4f2e7; color: #263d35; }
+#save-recovery::backdrop { background: #263d3573; }
+#save-recovery h2 { margin: 0; }
+#save-recovery p { line-height: 1.6; }
+#save-recovery-list { display: grid; gap: 8px; margin-top: 10px; }
+#save-recovery-list button { text-align: left; line-height: 1.5; }
+.save-recovery-card { display: grid; gap: 6px; padding: 8px; border: 1px solid #c4cbb9; border-radius: 8px; }
+.save-recovery-card p { margin: 0; font-size: 12px; }
+.save-recovery-card canvas { width: 100%; max-width: 260px; height: auto; border-radius: 4px; }
+#save-recovery-message:empty { display: none; }
+
 #candidate-dialog {
   width: min(480px, calc(100vw - 24px)); border: 1px solid #a6b09a; border-radius: 12px;
   padding: 20px; background: #f4f2e7; color: #263d35;
@@ -1086,7 +1097,7 @@ select {
 #hillsReview a,#hillsReview button {font:inherit;font-size:12px;text-align:center;padding:4px;border-radius:5px}
 #hillsReview a {color:#305a47;text-decoration:none;border:1px solid #b6c8b4}
 #hillsReview a[aria-current] {background:#305a47;color:white}
-#hillsReview output {font-size:12px;color:#305a47}
+#hillsReview output {float:none;font-size:12px;color:#305a47}
 #hillsReview > a {display:block;margin-top:6px;border:0}
 
 #lotFollowStatus:not([hidden]),#hillsReview output:not(:empty){display:block;white-space:pre-line;line-height:1.55;margin-top:6px;font-size:12px;color:#305a47}
@@ -1117,3 +1128,147 @@ select {
   background:#fbfaf3; color:#294a3b; box-shadow:0 2px 6px #263d3026;
 }
 #gateRoles button[aria-pressed="true"] {background:#355c4b;color:white}
+
+.bottleneck-entry{display:block;margin:0 0 12px;color:var(--green);font-weight:650}
+#bottleneckPanel{margin:0 0 12px;padding:10px;border:1px solid #c4cebb;border-radius:8px;background:#ebeee2}
+#bottleneckPanel p{margin:6px 0;overflow-wrap:anywhere}
+.bottleneck-actions{display:grid;gap:5px}
+.bottleneck-actions button{text-align:left;padding:4px 7px}
+.bottleneck-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.bottleneck-links button{padding:3px 7px}
+.bottleneck-links a{color:var(--green)}
+#bottleneckResult[data-outcome=pass]{font-weight:700;color:#235936}
+
+/* Road selection shares the actual layout inputs with the inspector and bridge tools. */
+.picker-art,.picker-caption,.picker-only,.shape-glyph {display:none}
+#roadCases {position:relative;margin:0;padding:0;border:0;color:inherit}
+header:has(#roadCases[open]) {z-index:12}
+#roadCases summary {list-style:none;cursor:pointer;padding:6px 12px;border-radius:6px;border:1px solid #526b5d;color:#f0f4e8;background:#324b40;font-size:13px}
+#roadCases summary::-webkit-details-marker {display:none}
+#roadCases nav {position:absolute;z-index:20;right:0;top:calc(100% + 9px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:10px;width:min(372px,calc(100vw - 20px));max-height:60vh;overflow:auto;border:1px solid #52695c;border-radius:10px;background:#233a30;box-shadow:0 6px 20px #213b3033}
+#roadCases:not([open]) nav {display:none}
+#roadCases nav a {padding:7px 9px;display:block;border-radius:5px;background:#324b3f;color:#eef3e7;font-size:12px;text-decoration:none}
+#roadCases nav a:hover,#roadCases nav a:focus-visible,#roadCases nav a[aria-current=page] {color:#23372b;background:#d7e7bb}
+body.road-picking main {position:relative}
+body.road-picking #mapSidebar {display:none}
+body.road-picking.road-settings-open #mapSidebar {display:flex;position:absolute;z-index:7;inset:0 auto 0 0;width:min(249px,78vw);box-sizing:border-box;box-shadow:4px 0 18px #253d302b}
+body.road-picking #roadSettingsToggle[aria-expanded=true] {background:#d6e7be;color:#24392c}
+body.road-picking #constructionTray {
+  top:auto;bottom:59px;left:50%;right:auto;transform:translateX(-50%);
+  width:min(960px,calc(100% - 28px));box-sizing:border-box;padding:11px;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  max-height:52%;overflow-y:auto;overscroll-behavior:contain;
+  background:#243a31fa;border:1px solid #597261;border-radius:13px;color:#f3f6ea;box-shadow:0 5px 20px #24392e36
+}
+.road-picking #roadActions {display:contents}
+.road-picking #roadClasses {display:flex;gap:4px;order:0}
+.road-picking #roadClasses button,.road-picking #constructionTray #roadLinkTool,.road-picking #shapes button {
+  color:#e2eadb;background:#32493c;border:1px solid transparent
+}
+.road-picking #roadClasses button {padding:4px 7px 4px 4px;gap:4px}
+.road-picking #roadClasses [aria-pressed=true],.road-picking #shapes [aria-pressed=true] {
+  background:#daebbe;color:#263d2d;border-color:#d2e6b3;box-shadow:none
+}
+.road-picking #constructionTray .picker-art,.road-picking #shapes .shape-glyph {display:block}
+.road-picking #roadClasses .road-sample,.road-picking #roadClasses small {display:none}
+.road-picking #roadClasses .picker-art {width:45px;height:24px;object-fit:cover;border-radius:3px}
+.road-picking #roadClasses strong {font-weight:600;font-size:13px}
+.road-picking #constructionTray #shapes {margin:0 0 0 auto;order:1;gap:3px;padding:0;scrollbar-width:thin}
+.road-picking #shapes button {padding:5px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:30px;min-height:30px}
+.road-picking #shapes .shape-glyph {width:18px;height:18px}
+.road-picking #shapes button[aria-pressed=true] canvas {filter:brightness(.25)}
+.road-picking #shapes button:not([aria-pressed=true]) span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.road-picking #constructionTray #roadLinkTool {order:2;margin:0;padding:5px 8px;font-size:12px;min-height:30px}
+.road-picking #roadLayoutShelf {order:3;width:100%}
+.road-picking #edgeReturnChoice,.road-picking #startBankBridge {order:4}
+#roadLayoutShelf #layoutOptions,#roadLayoutShelf .choices {margin:0}
+#roadLayoutShelf #layoutOptions > label,#roadLayoutShelf #laneTitle,#roadLayoutShelf .lane-swatch,#roadLayoutShelf .compact-lanes {display:none}
+#roadLayoutShelf .picker-sections {display:grid;grid-template-columns:24px minmax(0,1fr) 24px clamp(88px,13%,129px);align-items:stretch;gap:5px}
+#roadLayoutShelf #sectionCards {display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:max(112px,calc((100% - 28px)/5));gap:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+#roadLayoutShelf #sectionCards::-webkit-scrollbar {display:none}
+#roadLayoutShelf .choices button,#roadLayoutShelf #customRoadCard {
+  position:relative;display:grid;align-content:start;text-align:left;padding:0 0 6px;border-radius:7px;overflow:hidden;
+  color:#eff3e8;background:#354b3e;border:2px solid transparent;scroll-snap-align:start;line-height:1.2
+}
+#roadLayoutShelf .choices button:hover,#roadLayoutShelf #customRoadCard:hover {border-color:#aac29c}
+#roadLayoutShelf .choices button.active,#roadLayoutShelf #customRoadCard:is(.active,[aria-expanded=true]) {border-color:#deeda4;background:#435843}
+#roadLayoutShelf .choices button.active::after,#roadLayoutShelf #customRoadCard.active::after {
+  content:'✓';position:absolute;top:4px;right:4px;color:#28412c;background:#e6f1b2;border:1px solid #60714c;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;font-weight:750;font-size:11px
+}
+#roadLayoutShelf :is(.choices button,#customRoadCard) .picker-art {display:block;width:100%;height:61px;background:#c5d0bc;object-fit:contain}
+#roadLayoutShelf :is(.choices button,#customRoadCard) strong,#roadLayoutShelf :is(.choices button,#customRoadCard) small {display:block;padding:0 6px;white-space:nowrap}
+#roadLayoutShelf :is(.choices button,#customRoadCard) strong {font-weight:650;font-size:13px;margin-top:5px}
+#roadLayoutShelf :is(.choices button,#customRoadCard) small {font-size:11px;color:#d0ddcb;margin-top:2px}
+#roadLayoutShelf .strip-step {display:block;background:transparent;color:#dae7d0;padding:0;border:0;font-size:23px}
+#roadLayoutShelf .strip-step:disabled {opacity:.22}
+#roadLayoutShelf :is(button,summary,input):focus-visible,#roadClasses button:focus-visible {outline:2px solid #ffe19e;outline-offset:-3px}
+#roadLayoutShelf .cross-section {border:0;padding:5px 2px 0;margin:0}
+#roadLayoutShelf .cross-section:not([open]),#roadLayoutShelf .cross-section summary {display:none}
+#roadLayoutShelf .cross-section[open] {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#roadLayoutShelf .cross-section .numeric,#roadLayoutShelf .cross-section .row {margin:0}
+#roadLayoutShelf .cross-section label {color:#e8eddc}
+#roadLayoutShelf .cross-section button {font:inherit;font-size:12px;padding:4px 8px}
+.road-picking .maparea:has(#constructionTray:not([hidden])) #connectDock {top:52px}
+@media(max-width:880px){
+  .road-picking #constructionTray {width:calc(100% - 16px);padding:8px;gap:5px}
+  .road-picking #roadClasses .picker-art {width:32px;height:21px}
+  .road-picking #roadClasses button {padding:3px 4px}
+}
+@media(max-width:700px){
+  .road-picking #constructionTray #roadLinkTool {order:1;margin-left:auto}
+  .road-picking #constructionTray #shapes {order:2;flex-basis:100%;margin:0}
+  #roadLayoutShelf .picker-sections {grid-template-columns:18px minmax(0,1fr) 18px 86px;gap:2px}
+  #roadLayoutShelf :is(.choices button,#customRoadCard) .picker-art {height:41px}
+  #roadLayoutShelf #sectionCards {grid-auto-columns:100px;gap:4px}
+  #roadLayoutShelf :is(.choices button,#customRoadCard) strong {font-size:12px}
+  .road-picking .maparea:has(#constructionTray:not([hidden])) #connectDock {top:86px}
+  #roadCases nav {position:fixed;top:52px;right:8px}
+}
+@media(max-width:575px){
+  .road-picking #constructionTray {bottom:48px}
+  .road-picking #roadClasses .picker-art {width:26px;height:18px}
+  .road-picking #roadClasses strong {font-size:11px}
+  .road-picking #shapes button {min-width:25px;padding:4px}
+  #roadCases summary,.sim #roadSettingsToggle {padding:5px 7px}
+}
+body:not(.road-picking) .picker-only {display:none!important}
+.road-picking #roadSnapSlot {order:1}
+.road-picking #snapQuick {min-height:30px;padding:4px 7px;font-size:12px;color:#dce8d5;background:#304639;border:1px solid #71816d}
+.road-picking #snapQuick[aria-pressed=true] {background:#516b4f;border-color:#96b58e;color:#f3fae6}
+.road-picking .compass {top:103px!important}
+.road-picking #assistJump {top:17px;left:auto;right:160px}
+.road-picking .maparea:has(#connectDock[hidden]) .compass {top:57px!important}
+@media(max-width:700px){
+  .road-picking #roadSnapSlot {order:1;margin-left:auto}
+  .road-picking #constructionTray #roadLinkTool {margin-left:0}
+  .road-picking #assistJump {right:12px;top:70px}
+  .road-picking .maparea:has(#constructionTray:not([hidden])) #connectDock {top:47px;max-width:calc(100% - 16px)}
+}
+#roadLayoutShelf .section-fields {width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#roadLayoutShelf .section-fields .row button {white-space:nowrap;flex:none}
+@media(max-height:680px),(max-width:700px){
+  .road-picking .compass,.road-picking .maparea:has(#connectDock[hidden]) .compass {
+    top:10px!important;left:clamp(128px,28%,168px);transform:scale(.74);transform-origin:top left
+  }
+  .road-picking .maparea:has(#constructionTray:not([hidden])) #connectDock {max-width:calc(clamp(128px,28%,168px) - 24px)}
+}
+#foldRoadPicker {display:none}
+@media(max-width:700px){
+  .road-picking #constructionTray #shapes {flex:1 1 calc(100% - 86px)}
+  .road-picking #foldRoadPicker {display:block;order:2;margin-left:auto;min-height:28px;padding:4px 7px;background:transparent;border-color:#67816d;color:#e7f0dc;font-size:12px}
+  .road-picking #constructionTray.cards-folded {width:max-content;max-width:calc(100% - 16px);padding:4px 7px}
+  .road-picking #constructionTray.cards-folded > :not(#foldRoadPicker) {display:none}
+}
+@media(max-width:500px){
+  .road-picking header {gap:5px;padding-inline:8px}
+  .road-picking .brand,.road-picking .sim {gap:4px;white-space:nowrap}
+  .road-picking .brand .divider {display:none}
+  .road-picking .brand strong {font-size:18px}
+  .road-picking #running {font-size:0}
+  .road-picking #running i {margin:0 2px}
+  .road-picking #roadClasses {gap:2px}
+  .road-picking #roadClasses button {gap:2px;padding:2px}
+  .road-picking #roadClasses .picker-art {width:21px}
+  .road-picking .camera {max-width:calc(100% - 12px);right:6px;overflow-x:auto;scrollbar-width:thin}
+  .road-picking .camera button {font-size:11px;flex:none;white-space:nowrap;padding-inline:4px;min-width:23px}
+}

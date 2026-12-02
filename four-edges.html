@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-save-prefix="lingjian.friends.v1.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岭间 · 四向续铺</title>
+<p id="status" role="status">正在打开四向续铺的独立试玩存档…</p>
+<p><a href="index.html">打开我的平原地图</a></p>
+<script type="module">
+const east=new URLSearchParams(location.search).get('district')==='east';
+const sample=east?'east-district':'four-edges';
+const key=(document.documentElement.dataset.savePrefix??'')+'lingjian.hills.v3.flat.'+sample;
+const economy=new URLSearchParams(location.search).get('economy')==='1';
+if(east){
+  document.title='岭间 · 东边新城区';
+  document.getElementById('status').textContent='正在打开东边新城区…';
+}
+try{
+  if(localStorage.getItem(key)===null){
+    const response=await fetch('samples/'+sample+'.json');
+    if(!response.ok)throw Error('读取示例失败');
+    const initial=await response.text();
+    if(!Array.isArray(JSON.parse(initial).roads))throw Error('示例存档无效');
+    if(localStorage.getItem(key)===null)localStorage.setItem(key,initial);
+  }
+  location.replace('index.html?plain-review='+sample+(economy?'&economy=1':''));
+}catch{
+  document.getElementById('status').textContent='试玩存档未能打开。可以刷新重试，或打开自己的平原地图。';
+}
+</script>
+</html>

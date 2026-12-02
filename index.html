@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="lingjian-release" content="8"><meta name="lingjian-feedback-endpoint" content=""><meta name="lingjian-feedback-form" content="https://lilac-fold-f53.notion.site/422e6b6e420e81bcade9d813ff821c24?pvs=105"><style>#playtest-feedback{max-width:min(36rem,calc(100vw - 3rem));width:100%;border:1px solid #b2c3ad;border-radius:.8rem;padding:1rem 1.2rem;background:#f9faef;color:#263c32}#playtest-feedback::backdrop{background:#25372977}#feedback-form{display:grid;gap:.65rem}#feedback-fields:not([hidden]){display:grid;gap:.65rem}#feedback-form-link:not([hidden]){display:inline-flex;align-items:center;padding:.4rem .7rem;background:#305235;color:#fff;border-radius:.35rem}#feedback-form h2,#feedback-form p{margin:0}#feedback-message{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;resize:vertical}#feedback-status{min-height:1.2em;font-weight:650}.feedback-actions{display:flex;justify-content:flex-end;gap:.5rem}</style>
+<html lang="zh-CN" data-save-prefix="lingjian.friends.v1."><head><meta charset="utf-8"><meta name="lingjian-release" content="9"><meta name="lingjian-feedback-endpoint" content=""><meta name="lingjian-feedback-form" content="https://lilac-fold-f53.notion.site/422e6b6e420e81bcade9d813ff821c24?pvs=105"><style>#playtest-feedback{max-width:min(36rem,calc(100vw - 3rem));width:100%;border:1px solid #b2c3ad;border-radius:.8rem;padding:1rem 1.2rem;background:#f9faef;color:#263c32}#playtest-feedback::backdrop{background:#25372977}#feedback-form{display:grid;gap:.65rem}#feedback-fields:not([hidden]){display:grid;gap:.65rem}#feedback-form-link:not([hidden]){display:inline-flex;align-items:center;padding:.4rem .7rem;background:#305235;color:#fff;border-radius:.35rem}#feedback-form h2,#feedback-form p{margin:0}#feedback-message{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;resize:vertical}#feedback-status{min-height:1.2em;font-weight:650}.feedback-actions{display:flex;justify-content:flex-end;gap:.5rem}</style>
 <style>
 .playtest-version{display:inline-flex;gap:.45em;align-items:center;white-space:nowrap;flex:none}#playtest-release{color:#e2efda;font-size:.8rem;font-variant-numeric:tabular-nums}@media(max-width:570px){body>header{height:auto;min-height:48px;padding-block:5px;gap:4px;flex-wrap:wrap}body>header .sim{gap:4px;flex-wrap:wrap}}#playtest-update:not([hidden]){display:inline-flex;align-items:center;gap:.3em;font-size:.8rem;font-weight:650;white-space:nowrap;color:#305235;background:#e1efd5;border:1px solid #b8cea9;border-radius:999px;padding:.15em .48em}
 #playtest-update i{height:.5em;width:.5em;border-radius:50%;background:currentColor;animation:playtest-update-dot 1.65s ease-in-out infinite}
 @keyframes playtest-update-dot{50%{opacity:.22}}
 @media(prefers-reduced-motion:reduce){#playtest-update i{animation:none}}
-</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>岭间 · 平地自由建造</title><link rel="icon" href="data:,"><script>if(location.search)history.replaceState(null,"",location.pathname+location.hash)</script><link rel="stylesheet" href="style.css?v=release-8"></head>
+</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>岭间 · 平地自由建造</title><link rel="icon" href="data:,"><script>(()=>{
+ const url=new URL(location.href), clean=new URL(location.pathname,location.origin);
+ const example=url.searchParams.get('plain-review');
+ if(example==='four-edges'||example==='east-district')clean.searchParams.set('plain-review',example);
+ if(url.searchParams.get('economy')==='1')clean.searchParams.set('economy','1');
+ if(url.search!==clean.search)history.replaceState(null,'',clean.pathname+clean.search+url.hash);
+})();</script><link rel="stylesheet" href="style.css?v=release-9"></head>
 <body>
 <header><div class="brand"><span class="logo" aria-hidden="true">川</span><strong>岭间</strong><span class="divider"></span><span class="subtitle">道路与桥梁沙盘</span><span class="playtest-version"><span id="playtest-release">试玩版</span><span id="playtest-update" role="status" title="请先保存地图，再刷新此页载入新版本" hidden><i aria-hidden="true"></i>可更新</span></span></div>
 <div class="sim">
@@ -15,8 +21,18 @@
 <main><aside id="mapSidebar">
 <div class="mapname"><span class="mapicon" aria-hidden="true">⌁</span><div><small>当前地图</small><h1>平原</h1></div></div>
 <section id="mapExpansion" hidden><h2>跨区架路试验</h2><output id="mapExtent"></output><button id="expandEast" type="button">向东展开一块</button></section>
+<details id="cityBudget" hidden><summary>市政预算</summary>
+  <p id="cityBudgetPeriod"></p>
+  <dl class="economy-numbers">
+    <dt>本期实收</dt><dd id="cityBudgetReceived"></dd>
+    <dt>已支付或承诺</dt><dd id="cityBudgetCommitted"></dd>
+    <dt>还可新建</dt><dd id="cityBudgetAvailable"></dd>
+  </dl>
+</details>
+<p id="cityConstructionQuote" role="status" hidden></p>
 <section id="options"><h2 id="optTitle">地图观察</h2>
-<div id="inspectOptions"><p id="inspection">点击设施查看行业与出行，点击道路查看或更改车道。</p><div id="speedPanel" hidden><label>路段限速 <input id="roadSpeed" type="number" min="10" max="130" step="5"> km/h</label><button id="applySpeed">应用限速</button><p id="roadSpeedWarning" role="status" hidden></p></div></div>
+<div id="inspectOptions"><p id="inspection">点击设施查看行业与出行，点击道路查看或更改车道。</p>
+<p id="cityRoadAsset" hidden></p><div id="speedPanel" hidden><label>路段限速 <input id="roadSpeed" type="number" min="10" max="130" step="5"> km/h</label><button id="applySpeed">应用限速</button><p id="roadSpeedWarning" role="status" hidden></p></div></div>
 <div id="alignOptions" hidden><label>调整车道时保持</label><input id="sectionAlign" type="hidden" value="left"><div class="seg" aria-label="道路拓宽对齐方式"><button data-alignment="left" class="active">左侧不动</button><button data-alignment="center">中心不动</button><button data-alignment="right">右侧不动</button></div><p>左右按画路方向确定</p></div>
 <div id="pedestrianOptions" hidden><label>人行道 · 按绘路方向</label><div class="seg" aria-label="人行道"><button data-sidewalk="none">无</button><button data-sidewalk="left">左侧</button><button data-sidewalk="right">右侧</button><button data-sidewalk="both">双侧</button></div><div id="footbridgeOptions" hidden>
   <div id="footbridgeStyles" class="seg" role="group" aria-label="路段天桥样式"><button type="button" data-footbridge-style="single">直跨单梯</button><button type="button" data-footbridge-style="double">直跨双梯</button></div>
@@ -75,11 +91,113 @@
 <div id="pierOptions" hidden><p id="pierInfo">点击一座玩家建造的桥，选中或拖动桥墩。</p><div class="row"><button id="addPier">增加桥墩</button><button id="delPier">移除选中墩</button></div></div>
 <div class="draft-console"><p id="draftInfo" role="status"></p><div class="row" id="draftButtons" hidden><button id="back">退一点</button><button id="finish" class="primary">确认落成</button></div></div></section>
 <details><summary>键盘与鼠标</summary><p>R 修路，B 架桥，V 切换俯视和斜视，Tab 切换重叠道路或吸附对象。WASD 平移，Q/E 转图，T/G 调俯仰。中键左右转动、上下俯仰，Shift＋中键平移。滚轮围绕光标缩放。左键点终点即铺设，右键退一点或结束续建。Page Up/Down 调标高（Mac 可用 Fn＋↑/↓）。Enter 确认，Esc 退一步或退出当前操作。空格暂停，1/2/3 切速度，Ctrl/⌘＋Z 撤销，加 Shift 重做。点路口中心选路口，按住 Shift 点可优先选车。</p></details>
-<details id="flowPanel"><summary>交通与改造对比</summary><label class="toggle"><input id="trafficOverlay" type="checkbox">显示各方向缓行路段</label><div class="row"><button id="baseline">记录原方案</button><button id="compare" disabled>复测改造</button></div><button id="valley">载入河谷工业区</button><label class="toggle"><input id="timedDemand" type="checkbox">分时通勤与货运</label><p id="dayPeriod"></p><p id="trafficDetail"></p><p id="flowResult" role="status">两次测试均从空路网车流开始，重放同一批出行 180 秒。</p><div id="queueComparison" hidden></div></details>
-<details id="guide"><summary>怎么玩</summary><p id="roadExampleHelp" hidden></p><a hidden id="roadExampleReturn" href="./">返回平地</a><p id="flatGuide" hidden></p><ol id="normalGuide"><li>选「修路」，在地图上点起点和终点。右键结束续建。</li><li>选「架桥」，点起点后用升降按钮调整下一段高度。铺完引桥后点「落成」。</li><li>道路完工会自动保存。下次用同一个浏览器打开此链接即可继续。</li></ol><label class="toggle"><input type="checkbox" id="markers" checked>显示参考点位</label></details>
+<details id="flowPanel"><summary>交通与改造对比</summary><label class="toggle"><input id="trafficOverlay" type="checkbox">显示各方向缓行路段</label><div class="row"><button id="baseline">记录原方案</button><button id="compare" disabled>复测改造</button></div><button id="locateQueue" type="button">定位当前排队</button><label class="toggle"><input id="timedDemand" type="checkbox">分时通勤与货运</label><p id="dayPeriod"></p><p id="trafficDetail"></p><p id="flowResult" role="status">两次测试均从空路网车流开始，重放同一批出行 180 秒。</p><div id="queueComparison" hidden></div></details>
+<details id="guide"><summary>地图与玩法</summary><p><a id="cityEconomyEntry" href="index.html?economy=1" hidden>经营这座城</a><a href="four-edges.html">四向续铺</a><a href="four-edges.html?district=east">东边新城区</a><a href="index.html">我的平原</a></p><p id="roadExampleHelp" hidden></p><a hidden id="roadExampleReturn" href="./">返回平地</a><p id="flatGuide" hidden></p><ol id="normalGuide"><li>选「修路」，在地图上点起点和终点。右键结束续建。</li><li>选「架桥」，点起点后用升降按钮调整下一段高度。铺完引桥后点「落成」。</li><li>道路完工会自动保存。下次用同一个浏览器打开此链接即可继续。</li></ol><label class="toggle"><input type="checkbox" id="markers" checked>显示参考点位</label></details>
 </aside>
 <div class="maparea"><canvas id="map" tabindex="0" aria-label="地图，点击选择或建造，拖动平移"></canvas>
 <button id="mapLotGate" type="button" hidden>调整出入口</button>
+<span id="shopCardLeader" aria-hidden="true" hidden></span>
+<aside id="shopEconomyCard" aria-labelledby="shopCardTitle" hidden>
+  <div class="shop-card-heading"><h2 id="shopCardTitle"></h2><button id="shopCardClose" type="button" aria-label="收起经营卡片">×</button></div>
+  <div class="shop-card-hero">
+    <img id="shopCardPortrait" alt="" width="380" height="293" data-src="ui-assets/shop-portrait.webp">
+    <canvas id="factoryCardPortrait" width="380" height="293" aria-hidden="true" hidden></canvas>
+    <div><p id="shopCardStatus" role="status"></p><p id="shopCardSource"></p></div>
+  </div>
+  <dl class="shop-card-stats">
+    <div><dt id="shopCardStockLabel">现有库存</dt><dd id="shopCardStock"></dd><span id="shopCardShelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    <div><dt>本期盈亏</dt><dd id="shopCardProfit"></dd></div>
+    <div><dt>可用现金</dt><dd id="shopCardCash"></dd></div>
+  </dl>
+  <p id="shopCardBusiness" class="shop-ledger-glance"></p>
+  <div class="shop-card-actions">
+    <button id="shopCardMore" type="button" aria-expanded="false" aria-controls="shopCardDetails">经营账</button>
+    <button id="shopCardTrack" type="button">看这批货</button>
+  </div>
+  <div id="shopCardDetails" hidden>
+    <div class="shop-ledger-nav" role="group" aria-label="经营账内容">
+      <button type="button" data-shop-ledger="trade" aria-pressed="true">进货与销售</button>
+      <button type="button" data-shop-ledger="profit" aria-pressed="false">盈亏与现金</button>
+      <button type="button" data-shop-ledger="tax" aria-pressed="false">税收与市库</button>
+    </div>
+    <div class="shop-ledger-period" id="shopLedgerPeriod" role="group" aria-label="账期">
+      <span id="shopLedgerMonth"></span><button id="shopLedgerPrevious" type="button" aria-pressed="false">看上次月结</button>
+    </div>
+    <section id="shopLedgerTrade" class="shop-ledger-page" aria-label="进货与销售">
+      <p id="shopLedgerTradeNote" class="shop-ledger-note"></p>
+      <dl>
+        <dt>补货入库 · 实付</dt><dd id="shopLedgerBought"></dd>
+        <dt>居民成交 · 实收</dt><dd id="shopLedgerSold"></dd>
+        <dt>到店遇缺货</dt><dd id="shopLedgerLost"></dd>
+        <dt>现有库存占款</dt><dd id="shopLedgerStockCost"></dd>
+        <dt id="shopCardPaymentLabel">本单货款</dt><dd id="shopCardPayment"></dd>
+        <dt>进货价 / 件（未税）</dt><dd id="shopCardWholesale"></dd>
+        <dt>零售价 / 件（未税）</dt><dd id="shopCardRetail"></dd>
+      </dl>
+    </section>
+    <section id="factoryLedgerTrade" class="shop-ledger-page" aria-label="采购、生产与销售" hidden>
+      <p id="factoryLedgerNote" class="shop-ledger-note"></p>
+      <dl>
+        <dt>原料签收 · 实付</dt><dd id="factoryLedgerBought"></dd>
+        <dt>投入原料 → 产出成品</dt><dd id="factoryLedgerProduced"></dd>
+        <dt>本地供货 · 实收</dt><dd id="factoryLedgerLocal"></dd>
+        <dt>其中收货商店</dt><dd id="factoryLedgerCustomers"></dd>
+        <dt>对外销售 · 实收</dt><dd id="factoryLedgerExport"></dd>
+      </dl>
+      <h3>现有库存</h3>
+      <dl>
+        <dt>原料 · 库存成本</dt><dd id="factoryLedgerRaw"></dd>
+        <dt>成品 · 库存成本</dt><dd id="factoryLedgerGoods"></dd>
+        <dt>已预留 / 可售成品</dt><dd id="factoryLedgerReserved"></dd>
+      </dl>
+    </section>
+    <section id="shopLedgerProfit" class="shop-ledger-page" aria-label="盈亏与现金" hidden>
+      <p id="shopLedgerProfitNote" class="shop-ledger-note"></p>
+      <dl>
+        <dt>未税销售额</dt><dd id="shopCardSales"></dd>
+        <dt>减去已售商品成本</dt><dd id="shopCardCost"></dd>
+        <dt>减去经营费用</dt><dd id="shopCardExpenses"></dd>
+        <dt id="shopLedgerExpenseLabel" class="shop-ledger-subline">经营费用明细</dt><dd id="shopLedgerExpenseDetail" class="shop-ledger-subline"></dd>
+        <dt class="shop-ledger-total">税前盈亏</dt><dd id="shopLedgerNet" class="shop-ledger-total"></dd>
+        <dt>当前账面现金</dt><dd id="shopLedgerCash"></dd>
+        <dt>减去已预留货款</dt><dd id="shopLedgerReserved"></dd>
+        <dt class="shop-ledger-total">当前可用现金</dt><dd id="shopLedgerAvailable" class="shop-ledger-total"></dd>
+        <dt>尚待支付经营费用</dt><dd id="shopLedgerUnpaidBills"></dd>
+        <dt id="shopCardRentLabel">铺面月租</dt><dd id="shopCardRent"></dd>
+        <dt id="shopCardAssetsLabel">铺面与设备估价</dt><dd id="shopCardAssets"></dd>
+      </dl>
+    </section>
+    <section id="shopLedgerTax" class="shop-ledger-page" aria-label="税收与市库" hidden>
+      <div class="shop-tax-bridge">
+        <div><span id="shopLedgerLocalLabel">本店累计入市库</span><strong id="shopLedgerLocal"></strong></div>
+        <div>全城还可新建<strong id="shopLedgerBuild"></strong></div>
+      </div>
+      <p id="shopLedgerTaxNote" class="shop-ledger-note"></p>
+      <dl>
+        <dt>本期销售 / 采购税额</dt><dd id="shopLedgerVatFlow"></dd>
+        <dt>可抵扣采购税额余额</dt><dd id="shopLedgerVatCredit"></dd>
+        <dt>可弥补以前亏损</dt><dd id="shopLedgerLoss"></dd>
+        <dt>上次月结 · 增值类税</dt><dd id="shopLedgerVat"></dd>
+        <dt>上次月结 · 利润类税</dt><dd id="shopLedgerIncome"></dd>
+        <dt id="shopLedgerPaidLabel">本店累计实缴</dt><dd id="shopLedgerPaid"></dd>
+        <dt id="shopLedgerDueLabel">本店当前欠税</dt><dd id="shopLedgerDue"></dd>
+      </dl>
+      <h3>全城市库</h3>
+      <p id="shopLedgerCityMonth" class="shop-ledger-note"></p>
+      <dl>
+        <dt>最近实收税款</dt><dd id="shopLedgerCityTax"></dd>
+        <dt>最近实收合计（含补助）</dt><dd id="shopLedgerCityReceived"></dd>
+        <dt>最近养护实支</dt><dd id="shopLedgerMaintenance"></dd>
+        <dt>本期已建支出</dt><dd id="shopLedgerConstruction"></dd>
+      </dl>
+    </section>
+  </div>
+</aside>
+<section id="shopDeliveryProgress" aria-label="当前补货进度" hidden>
+  <p id="shopDeliveryStatus" role="status"></p>
+  <ol><li data-phase="transit">在途</li><li data-phase="unloading">待卸货</li><li data-phase="delivered">入库</li></ol>
+</section>
+
 <section id="gateReview" class="zone-review" hidden aria-label="地块出入口"><strong id="gateTitle">地块出入口</strong><div id="gateRoles" class="zone-review-actions"></div><output id="gateNote" role="status"></output><div class="zone-review-actions"><button id="gateCancel">取消</button><button id="gateApply" class="primary" disabled>确认位置</button></div></section>
 <section id="zoneReview" class="zone-review" hidden aria-label="分区预览">
   <div><strong id="zoneReviewTitle"></strong><output id="zoneReviewDetails" role="status" tabindex="0" aria-label="分区明细"></output></div>
@@ -231,7 +349,7 @@
   <a id="rampDemoReturn" href="index.html">返回平原地图</a>
   <div id="demoResult" role="status"></div>
 </section>
-<section id="rampGallery" hidden><label>组件 <select id="galleryCase"></select></label> <button id="galleryRun">从头跑</button> <button id="galleryPlayAll">依次跑六种</button><div id="galleryTrace" role="status"></div></section><div id="roadPalette" hidden></div><div id="connectDock" hidden><button id="snapQuick" type="button">道路吸附</button><span id="connectStatus" role="status"></span></div><button id="assistJump" hidden aria-controls="assistPanel">施工辅助 ⌖</button><div id="narrowWatch" hidden><output id="narrowStatus"></output><div role="group" aria-label="缩道观察"><button id="watchClosingCar">跟一辆车</button><button id="showClosingLane">缩道口</button><button id="showRampEdge">匝道接头</button><button id="showGroundRamp">地面匝道口</button></div></div><div class="maplabel"><i></i> 青溪河谷</div>
+<section id="rampGallery" hidden><label>组件 <select id="galleryCase"></select></label> <button id="galleryRun">从头跑</button> <button id="galleryPlayAll">依次跑六种</button><div id="galleryTrace" role="status"></div></section><div id="roadPalette" hidden></div><div id="connectDock" hidden><button id="snapQuick" type="button">道路吸附</button><span id="connectStatus" role="status"></span></div><button id="assistJump" hidden aria-controls="assistPanel">施工辅助 ⌖</button><button id="resumeParcelCar" type="button" hidden>继续跟这辆车</button><div id="narrowWatch" hidden><output id="narrowStatus"></output><div role="group" aria-label="缩道观察"><button id="watchClosingCar">跟一辆车</button><button id="showClosingLane">缩道口</button><button id="showRampEdge">匝道接头</button><button id="showGroundRamp">地面匝道口</button></div></div><div class="maplabel"><i></i> 青溪河谷</div>
 <section id="medianBridgeTray" aria-label="中央双向高架" hidden>
   <strong>中央双向高架</strong>
   <div class="seg"><button data-median-method="split">原道分流</button><button data-median-method="aux">另加辅助道</button></div>
@@ -692,10 +810,14 @@ const World = (() => {
   const height=(x,y)=>flat?0:terrain?terrain.height(x,y):presetHeight(x,y);
   const preset=Object.freeze({W,H,height:flat?height:presetHeight,riverX,riverWidth,flat});
   if(extended)terrain.usePreset(preset);
-  const within=(p,margin=0)=>extended
+  let unbounded=extended;
+  function openFreePlain(){
+    if(flat)unbounded=true;
+  }
+  const within=(p,margin=0)=>unbounded
     ?[p.x,p.y].every(v=>Number.isFinite(v)&&Number.isSafeInteger(Math.round(v*10)))
     :p.x>=-margin&&p.x<=widthLimit()+margin&&p.y>=-margin&&p.y<=H+margin;
-  const mapX=x=>extended?x:clamp(x,0,widthLimit()),mapY=y=>extended?y:clamp(y,0,H);
+  const mapX=x=>unbounded?x:clamp(x,0,widthLimit()),mapY=y=>unbounded?y:clamp(y,0,H);
   function watercourse(x,y){
     if(flat)return {x:Infinity,w:0};
     if(!extended)return {x:riverX(y),w:riverWidth(y)};
@@ -2104,7 +2226,7 @@ const World = (() => {
   }
   function valid(r,roads,mark){
     if(r.length<20)return '道路太短，拉远一点';
-    if(!terrain&&r.pts.some(p=>p.x<-.1||p.x>widthLimit()+.1||p.y<-.1||p.y>H+.1))return '请在地图范围内铺设';
+    if((unbounded||!terrain)&&r.pts.some(p=>!within(p,.1)))return '请在地图范围内铺设';
     let selfCrossing=false;
     crossings(r,r,(s,t)=>{
       if(r.ring&&s<.01&&r.length-t<.01)return;
@@ -2229,7 +2351,7 @@ const World = (() => {
     if(r.bridge||r.ramp?.physical){
       for(const fraction of r.piers)for(const p of supportFeet(r,fraction)){
         if(r.alignmentBridge&&p.z-World.height(p.x,p.y)<2.2)return '请把桥墩移到抬离地面的桥段';
-        if(!terrain&&r.portalHalfSpan&&(p.x<0||p.x>W||p.y<0||p.y>H))return '门式墩超出地图，请缩短高架或调整墩位';
+        if(!terrain&&r.portalHalfSpan&&!within(p))return '门式墩超出地图，请缩短高架或调整墩位';
         if(roads.some(q=>q.id!==r.id&&pierBlocksRoad(p,q)))return '桥墩占用下方道路，请调整墩位或桥跨';
       }
     }
@@ -2291,7 +2413,7 @@ const World = (() => {
     }
     return '';
   }
-  return {roundStreetBend,bendAt,bendMeters,bendSetback,bendHeight,walkBridge,bridgeArms,junctionBridgePlan,readJunctionFootbridges,walkSidewalk,footbridgeIssue,footbridgeFraction,footbridgeKey,readFootbridges,walkArm,junctionZebras,approachKey,junctionKey,mouthDistance,stopLineDistance,approachSolidLength,roadConnections,edgeRoad,edgeCompatible,edgeJoins,edgeStation,edgeHostEnd,edgeDeparture,edgeMovement,speedLimit,laneWidth,medianWidth,medianAt,widthAt,medianOffset,sectionMedian,layoutOffset,lanePairs,landingLane,crossings,sharesRoadCenter,layouts,maxLanes,lanes,width,transitionSpan,sectionEdge,continuationLane,laneAtSection,laneOffset,surfacePoint,surfaceDistance,turnAllowed,turnDirection,ordinaryLaneAllows,approachLaneAllows,deckDepth,clearance,rampTerminal,terminalDirections,supportFeet,pierBlocksRoad,alignedClearance,suggestRampPiers,preset,extended,flat,within,mapX,mapY,watercourse,bankDistance,touchesWater,vergeWidth,pavementSection,pavementWater,get W(){return widthLimit();},H,height,riverX,riverWidth,wet,clamp,dist,at,nearest,road,profile,initial,network,route,travelCost,valid,
+  return {roundStreetBend,bendAt,bendMeters,bendSetback,bendHeight,walkBridge,bridgeArms,junctionBridgePlan,readJunctionFootbridges,walkSidewalk,footbridgeIssue,footbridgeFraction,footbridgeKey,readFootbridges,walkArm,junctionZebras,approachKey,junctionKey,mouthDistance,stopLineDistance,approachSolidLength,roadConnections,edgeRoad,edgeCompatible,edgeJoins,edgeStation,edgeHostEnd,edgeDeparture,edgeMovement,speedLimit,laneWidth,medianWidth,medianAt,widthAt,medianOffset,sectionMedian,layoutOffset,lanePairs,landingLane,crossings,sharesRoadCenter,layouts,maxLanes,lanes,width,transitionSpan,sectionEdge,continuationLane,laneAtSection,laneOffset,surfacePoint,surfaceDistance,turnAllowed,turnDirection,ordinaryLaneAllows,approachLaneAllows,deckDepth,clearance,rampTerminal,terminalDirections,supportFeet,pierBlocksRoad,alignedClearance,suggestRampPiers,preset,extended,flat,openFreePlain,get unbounded(){return unbounded;},within,mapX,mapY,watercourse,bankDistance,touchesWater,vergeWidth,pavementSection,pavementWater,get W(){return widthLimit();},H,height,riverX,riverWidth,wet,clamp,dist,at,nearest,road,profile,initial,network,route,travelCost,valid,
     get gates(){return regionCount===1?gates:[gates[0],{...gates[1],x:widthLimit()}];},
     setRegions,get regionCount(){return regionCount;},get loadedRegions(){return regionTiles.size;},station,xy};
 })();
@@ -3602,20 +3724,21 @@ const Districts = (() => {
       return false;
     });
   }
+  function drawLotBase(view,ctx,lot,ring,selected,fill){
+    view.trace(ctx,ring);ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    ctx.strokeStyle=types[lot.type].color;
+    ctx.lineWidth=selected?2.2:1.35;
+    ctx.stroke();
+  }
   function drawFixedBuilding(view,ctx,lot,drive,selected,drawEntrance){
     const asset=fixedBuilding(lot,drive);
     drawEntrance?.();
-    if(lot.size){
-      view.trace(ctx,corners(lot,.3).map(q=>view.project(q.x,q.y,drive.pts[0].z+.012)));
-      ctx.closePath();ctx.fillStyle=lot.type==='home'?'#98ae70':'#b7bc9a';ctx.fill();
-    }
+    const ring=corners(lot,.3).map(q=>view.project(q.x,q.y,drive.pts[0].z+.012));
+    const fill=lot.size&&(lot.type==='home'?'#98ae70':'#b7bc9a');
+    drawLotBase(view,ctx,lot,ring,selected,fill);
     BuildingAssets.draw(view,ctx,asset.point,lot.type,asset.density,asset.scale);
     if(drive.shopReceiving)ShopReceiving.draw(view,ctx,drive.shopReceiving);
-    if(selected){
-      const corners=[[-21,0],[21,0],[21,42],[-21,42]].map(([x,y])=>asset.point(x,y,.07));
-      view.trace(ctx,corners.map(q=>view.project(q.x,q.y,q.z)));
-      ctx.closePath();ctx.lineWidth=1.5;ctx.strokeStyle=types[lot.type].color;ctx.stroke();
-    }
   }
   function lotDoor(lot,drive){
     if(lot.type==='works'){
@@ -3645,10 +3768,9 @@ const Districts = (() => {
       if(typeof IndustrialAssets!=='undefined'&&!drive.yardLayout){
         const fitted=fixedBuilding(p,drive),yard=drive.industrialSite;
         const point=yard?.point??((x,y,z)=>fitted.point(x*.62,y*.62,z*.62));
-        if(yard){
-          view.trace(ctx,corners(p,.3).map(q=>view.project(q.x,q.y,yard.origin.z+.012)));
-          ctx.closePath();ctx.fillStyle='#a7b684';ctx.fill();
-        }
+        const z=yard?.origin.z??drive.pts[0].z;
+        const ring=corners(p,.3).map(q=>view.project(q.x,q.y,z+.012));
+        drawLotBase(view,ctx,p,ring,selected,yard&&'#a7b684');
         IndustrialAssets.draw(view,ctx,point,p.density??'low',Boolean(yard));
         return;
       }
@@ -3656,10 +3778,6 @@ const Districts = (() => {
     const c=center(p),z=padZ??World.height(c.x,c.y),type=types[p.type];
     const scale=p.plot?span/cell:1,[width,depth]=dimensions(p);
     const project=(x,y,h=0)=>{const q=projected(p,x*scale*width,y*scale*depth);return view.project(q.x,q.y,z+h*scale);};
-    const polygon=(points,color,edge)=>{
-      view.trace(ctx,points.map(v=>project(...v)));ctx.closePath();ctx.fillStyle=color;ctx.fill();
-      if(edge){ctx.strokeStyle=edge;ctx.lineWidth=selected?2:0.8;ctx.stroke();}
-    };
     // Face the connected street, including free-painted lots with a sideways gate.
     const mouth=drive?.frontageGate,ux=p.plot?.dx??1,uy=p.plot?.dy??0;
     const gx=mouth?(mouth.x-c.x)*ux+(mouth.y-c.y)*uy:0;
@@ -3667,7 +3785,10 @@ const Districts = (() => {
     const across=Math.abs(gx)/width>Math.abs(gy)/depth;
     const sign=Math.sign(across?gx:gy)||1;
     const orient=(x,y)=>across?[sign*y,-sign*x]:[sign*x,sign*y];
-    const ground=(points,color)=>polygon(points.map(([x,y])=>orient(x,y)),color);
+    const ground=(points,color)=>{
+      view.trace(ctx,points.map(([x,y])=>project(...orient(x,y))));
+      ctx.closePath();ctx.fillStyle=color;ctx.fill();
+    };
     function drawBuilding(){
       const model=[[rect(-11,-17,22,5),8]];
       const parts=model.map(([outline,height])=>{
@@ -3703,11 +3824,9 @@ const Districts = (() => {
       }
     }
     const fill=connected&&!ghost?({home:'#bdc9af',shop:'#d8d3c5',works:'#c5c4b6'}[p.type]):type.fill;
-    if(p.plot?.tiles){
-      view.trace(ctx,corners(p,unit(p)*.04).map(q=>view.project(q.x,q.y,z)));
-      ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=selected?'#163b34':type.color;
-      ctx.lineWidth=selected?2:.8;ctx.stroke();
-    }else polygon([[-h,-h],[h,-h],[h,h],[-h,h]],fill,selected?'#163b34':type.color);
+    const ring=p.plot?.tiles?corners(p,unit(p)*.04).map(q=>view.project(q.x,q.y,z)):
+      [[-h,-h],[h,-h],[h,h],[-h,h]].map(([x,y])=>project(x,y));
+    drawLotBase(view,ctx,p,ring,selected,fill);
     if(ghost&&p.size){
       const a=project(0,0);view.label(ctx,width+'×'+depth+' · '+(connected?'可接入口':'待接路'),a,11,'#304f40');
     }
@@ -3897,6 +4016,10 @@ const IndustrialTraffic=(()=>{
         }
       }
       for(const job of jobs){
+        if(sim.economyEvents?.factoryUnloaded&&job.phase==='unloading'&&job.until<=sim.clock&&!job.economyUnloaded){
+          job.economyUnloaded=true;
+          sim.economyEvents.factoryUnloaded(job.car);
+        }
         if(job.parkAtEnd&&job.phase==='unloading'&&job.until<=sim.clock){
           job.phase='parked';yard.finished++;sim.completeTrip(job.car);
         }
@@ -4438,6 +4561,11 @@ class Traffic {
     const resolve=place=>placesById.get(place.id)??(this.parcelIds.has(place.id)?{...place,point:undefined}:place);
     const fixed=this.requests?.map(t=>[resolve(t.a),resolve(t.b),t.kind,t.via,t.weight,t.departureProfile]);
     const demand=fixed&&this.includeParcelDemand?[...fixed,...trips]:fixed||trips;
+    if(this.economyEvents?.manageFreight&&!fixed){
+      for(const factory of places.works)for(const border of [w,e]){
+        demand.push([border,factory,'原料采购'],[factory,border,'对外销售']);
+      }
+    }
     const activeKeys=new Set(demand.map(([a,b,kind])=>a.id+'>'+b.id+'/'+kind));
     for(const trip of previousTrips){
       if(trip.kind!=='通勤'||!trip.jobFull||!trip.counts.waiting)continue;
@@ -4470,8 +4598,9 @@ class Traffic {
     this.trips=[...uniqueDemand.values()].map(([a,b,kind,via,weight,profile])=>{
       const key=a.id+'>'+b.id+'/'+kind;
       if(!this.ledger.has(key))this.ledger.set(key,{waiting:0,done:0});
+      const freight=['配送','回厂','原料采购','对外销售'].includes(kind);
       const trip={a,b,kind,via,key,counts:this.ledger.get(key),
-        weight:weight??Math.max(a.point?a.capacity??1:1,b.point?b.capacity??1:1),mode:this.requests?.find(v=>v.a.id===a.id&&v.b.id===b.id&&v.kind===kind)?.mode||((kind==='配送'||kind==='回厂')?'truck':'car'),
+        weight:weight??Math.max(a.point?a.capacity??1:1,b.point?b.capacity??1:1),mode:this.requests?.find(v=>v.a.id===a.id&&v.b.id===b.id&&v.kind===kind)?.mode||(freight?'truck':'car'),
         departureProfile:profile??(this.timed?({'通勤':'morning','返家':'evening','配送':'freight','回厂':'freight','购物':'midday'}[kind]||'all'):null),
         path:[],parcelReturnKey:returnKeys.get(key)??was.get(key)?.parcelReturnKey};
       const home=kind==='通勤'?a:kind==='返家'?b:null;
@@ -4510,7 +4639,8 @@ class Traffic {
       back.linkedReturn=true;
     }
     this.routes=this.trips.map(t=>t.path);
-    this.demandPool=this.trips.filter(t=>!t.linkedReturn&&!(t.jobFull&&t.kind==='返家')&&activeKeys.has(t.key))
+    this.demandPool=this.trips.filter(t=>!t.linkedReturn&&!(t.jobFull&&t.kind==='返家')&&activeKeys.has(t.key)&&
+      (!this.economyEvents?.manageFreight||!['配送','原料采购','对外销售'].includes(t.kind)))
       .flatMap(t=>Array.from({length:t.demandWeight},()=>t));
     const added=Math.max(0,this.demandPool.length-this.trips.length);
     this.demandInterval=.92/(1+Math.min(1,added/Math.max(24,this.trips.length*2)));
@@ -5818,6 +5948,15 @@ class Traffic {
       if(this.cars.some(other=>{
         if(other===exclude||other.done)return false;
         const approach=this.drivewayApproach(other,arc.r);if(!approach)return false;
+        const reserved=other.freightReturnYield;
+        if(reserved?.gate===arc.r&&reserved.order.car.id===exclude?.id&&exclude.trip?.linkedReturn){
+          // A newly arriving car yields outside the reserved gate; older cars already at the gate go first.
+          // The held car can still be moving well away from the gate. It is
+          // safe to let the truck leave if the remaining road exceeds its
+          // braking distance; a coarse car is not under this hold's control.
+          const room=approach.distance-reserved.distance;
+          return this.distanceTraffic?.coarse?.has(other)||room+1e-6<other.speed*other.speed/6;
+        }
         const turn=Math.min(16,Math.abs(approach.arc.end-approach.arc.from)*.38,Math.abs(approach.next.end-approach.next.from)*.38);
         const exit=exclude.path[index+1];
         const sameFlow=exit?.r.id!==arc.r.service||Math.sign(exit.end-exit.from)===Math.sign(approach.arc.end-approach.arc.from);
@@ -6116,10 +6255,43 @@ class Traffic {
     }
     car.crossDrivewayStop={arc:car.arc,road,station,value:lo};return lo;
   }
+  incomingSweepAdmission(entry){
+    const {car,arc,gate,dir}=entry;
+    if(car.arc===gate)return 0;
+    const lane=entry.turn==='left'?0:World.lanes(arc.r,dir)-1,offset=World.laneOffset(arc.r,dir,lane);
+    const vehicle={...car,arc,index:entry.index,dir,lane,offset,lastOffset:offset,shiftTime:0,taperShift:null};
+    return this.enterLane(vehicle,gate,entry.index+1);
+  }
+  incomingSweepBlocker(entry){
+    const {car,gate}=entry,dir=Math.sign(gate.end-gate.from);
+    if(car.arc===gate||!gate.r.frontageGate||gate.r.industrialAccess||!gate.r.service||gate.r.service!==entry.arc.r.id||
+      entry.arc.junction||entry.arc.r.ramp?.centerThroughId||gate.r.ramp?.centerThroughId||
+      this.continuousStreet(entry.arc,gate)||World.lanes(gate.r,dir)!==1)return null;
+    return this.cars.find(other=>this.incomingSweepStillBlocked(entry,other))??null;
+  }
+  incomingSweepStillBlocked(entry,other){
+    const {car,gate}=entry,dir=Math.sign(gate.end-gate.from);
+    if(car.arc===gate||!other||other===car||other.done||other.arc.r!==gate.r)return false;
+    if(other.dir!==dir)return true;
+    return (other.lane===0||other.previousLane===0&&this.occupiesPreviousLane(other))&&
+      Math.abs(other.s-gate.from)<14;
+  }
   incomingRightSweep(entry){
     const {car,arc,gate,dir}=entry,road=arc.r,station=arc.end;
     const old=car.incomingRightSweep;
-    if(old?.arc===arc&&old.gate===gate&&old.length===this.vehicleLength(car))return old.lanes;
+    const same=old?.arc===arc&&old.gate===gate&&old.length===this.vehicleLength(car)&&old.trip===car.trip&&
+      old.path===car.path&&old.index===entry.index&&old.steer===car.gateSteer&&
+      old.late===car.lateGateTurn&&old.booking===car.shopBooking;
+    let admission;
+    if(same){
+      if(!old.blocked)return old.lanes;
+      // Vehicles can leave a gate during this same simulation tick. Recheck
+      // a blocked admission before a follower relies on the cached sweep.
+      if(old.blocker&&this.cars.includes(old.blocker)&&this.incomingSweepStillBlocked(entry,old.blocker))return old.lanes;
+      admission=this.incomingSweepAdmission(entry);
+      if(admission<0){old.blocker=this.incomingSweepBlocker(entry);return old.lanes;}
+    }
+    const blocked=(admission??this.incomingSweepAdmission(entry))<0;
     const p=World.at(road,station),count=World.lanes(road,dir),lanes=new Set();
     const lane=entry.turn==='left'?0:count-1,offset=World.laneOffset(road,dir,lane),half=this.vehicleLength(car)/2,width=half>3?1.15:.95;
     const vehicle={...car,arc,index:entry.index,dir,lane,offset,lastOffset:offset,shiftTime:0,taperShift:null};
@@ -6132,10 +6304,13 @@ class Traffic {
       }
     };
     const span=Math.min(16,Math.abs(arc.end-arc.from)*.38,Math.abs(gate.end-gate.from)*.38);
-    for(let i=0;i<=24;i++)sample(this.pose({...vehicle,s:station-dir*span*(1-i/24)}));
+    const laneHint=car.arc===gate?0:null;
+    for(let i=0;i<=24;i++)sample(this.pose({...vehicle,s:station-dir*span*(1-i/24)},laneHint));
     for(let i=0;i<=24;i++)sample(this.pose({...vehicle,arc:gate,index:entry.index+1,dir:Math.sign(gate.end-gate.from),
-      lane:0,offset:0,lastOffset:offset,s:gate.from+Math.sign(gate.end-gate.from)*span*i/24}));
-    car.incomingRightSweep={arc,gate,length:this.vehicleLength(car),lanes};return lanes;
+      lane:0,offset:0,lastOffset:offset,s:gate.from+Math.sign(gate.end-gate.from)*span*i/24},laneHint));
+    car.incomingRightSweep={arc,gate,length:this.vehicleLength(car),trip:car.trip,path:car.path,index:entry.index,
+      steer:car.gateSteer,late:car.lateGateTurn,booking:car.shopBooking,blocked,
+      blocker:blocked?this.incomingSweepBlocker(entry):null,lanes};return lanes;
   }
   leftGateLaneStop(car,street){
     const old=car.leftGateLaneStop;
@@ -6360,6 +6535,7 @@ class Traffic {
     }
     if(!c.arc.r.service)for(const entry of [...(this.frontageRightTurns||[]),...(this.frontageLeftTurns||[])]){
       if(entry.car===c||entry.arc.r!==c.arc.r||entry.dir!==c.dir)continue;
+      if(c.clearEarlierGate?.front===entry.car)continue;
       if(entry.car.frontageReleaseFollower===c&&c.shiftTime)continue;
       const lanes=this.incomingRightSweep(entry);
       if(!lanes.has(c.lane)&&!(this.occupiesPreviousLane(c)&&lanes.has(c.previousLane)))continue;
@@ -6374,7 +6550,13 @@ class Traffic {
       if(!leg)continue;
       const exit={r:road,from:station,end:station+Math.sign(leg.end-leg.from)};
       const approach=this.roadMergeApproach(c,exit);
-      if(approach&&approach.gap>=0&&(approach.gap>=20||c.frontageCrossYield?.has(crossing))){
+      if(!approach||approach.gap<0)continue;
+      const held=c.frontageCrossYield?.has(crossing),alreadyStopped=c.speed<.1&&c.drivewayHold<.02;
+      if(approach.gap>=20||held||alreadyStopped||
+        approach.gap>=(this.vehicleLength(c)+this.vehicleLength(crossing))/2+2+c.speed*c.speed/6){
+        // A vehicle already stopped within the normal line must keep
+        // waiting for a crossing that has committed. Otherwise both can
+        // start at once and meet inside the crossing.
         c.frontageCrossYield??=new Set();c.frontageCrossYield.add(crossing);
         gateRoom=Math.min(gateRoom,Math.max(0,approach.gap-20));
       }
@@ -6740,6 +6922,14 @@ class Traffic {
       const exit={r:street.r,from:station,end:station-dir};
       const approach=this.roadMergeApproach(other,exit),half=this.vehicleLength(other)/2+1.2;
       if(!approach)return false;
+      // The local return reservation must not make a near oncoming car and
+      // the already waiting left turn start into the crossing together.
+      if(!out&&c.shopFairToken?.forFreight&&approach.gap>=0&&approach.gap<20){
+        const token=c.shopFairToken;
+        const held=token.road===street.r&&token.gateId===next.r.id&&token.dirs.includes(-dir)&&
+          other.speed<.1&&other.drivewayHold<.02&&approach.gap>=this.fairStopDistance(other,token)-.02;
+        if(!held)return true;
+      }
       if(approach.gap>=-half&&approach.gap<=half+other.speed*crossTime)return true;
       if(!out&&other.speed<.5&&Math.abs(approach.gap)<=half+this.vehicleLength(c)/2+3){
         // A stopped vehicle near either side of the gate can still lie in
@@ -6839,15 +7029,25 @@ class Traffic {
     }
     car.gateBlockedSince=null;
   }
+  fairStopDistance(car,line){
+    const base=this.vehicleLength(car)/2+13;
+    if(!line.forFreight||line.outgoing)return base;
+    const nextGate=car.path.slice(car.index+1).find(leg=>leg.r.service);
+    return nextGate?.r.id===line.gateId?Math.max(20.1,base):base;
+  }
   drivewayClearances(movers){
     const clearances=new Map();
     this.shopFairClearances=new Map();
+    this.shopFairSeamClearances=[];
     this.drivewayClearancePriority=new Set();
     const reserve=token=>{
       for(const dir of token.dirs){
         const key=token.road.id+'/'+dir;
         if(!this.shopFairClearances.has(key))this.shopFairClearances.set(key,[]);
-        this.shopFairClearances.get(key).push(token.station);
+        this.shopFairClearances.get(key).push(token);
+        const before=dir>0?token.station:token.road.length-token.station;
+        if(token.forFreight&&before<20.2)
+          this.shopFairSeamClearances.push({road:token.road,station:token.station,dir,gateId:token.gateId,outgoing:token.outgoing,forFreight:true});
       }
     };
     for(const car of movers){
@@ -6893,6 +7093,14 @@ class Traffic {
           turning.shopFairToken={road:arc.r,station,dirs:[-dir],gateId:next.r.id,side:turning.shopBooking.site.lot.plot.side};
           reserve(turning.shopFairToken);
         }
+      }
+      if(turn==='left'&&!turning.shopBooking?.site.curved&&this.freightReturnPriorities?.has(next.r)&&
+        !turning.shopFairToken&&(turning.waitReason==='driveway'||turning.drivewayHold<.02)&&turning.speed<.15&&
+        turning.leftTurnWait!=null&&this.clock-turning.leftTurnWait>=8){
+        // An older left-turn arrival must be able to clear before the
+        // waiting return truck takes this gate. Leave a safe oncoming gap.
+        turning.shopFairToken={road:arc.r,station,dirs:[-dir],gateId:next.r.id,side:next.r.frontageGate.side,forFreight:true};
+        reserve(turning.shopFairToken);
       }
       if(turn!=='left')continue;
       // When the opposing queue reaches this driveway, leave the crossing open.
@@ -7245,6 +7453,11 @@ class Traffic {
     c.offset=sh.fromOffset+(World.laneOffset(c.arc.r,c.dir,c.lane)-sh.fromOffset)*t*t*(3-2*t);
     c.shiftTime=t<1?1:0;
     if(t===1){
+      const previous=c.path[c.index-1];
+      if(previous&&previous.r!==c.arc.r&&Math.abs(c.s-c.arc.from)<16.1){
+        const shift=this.seamShift(c,previous,c.arc);
+        if(shift)c.lastOffset=shift.a.target;
+      }
       const gate=c.path[c.index+1];
       if(gate?.r.frontageGate&&!gate.r.industrialAccess&&gate.r.service===c.arc.r.id&&
         this.requiredLane(c.path,c.index,c.lane)===c.lane){
@@ -7641,6 +7854,40 @@ class Traffic {
     }
     return {limits,holds,mergeYield};
   }
+  frontageRightMergeConflict(turner,car){
+    const gate=turner.path[turner.index+1],shift=car.taperShift;
+    if(!gate||!shift)return true;
+    const progress=World.clamp(shift.progress,0,1),length=(1-progress)*shift.length;
+    const a=this.vehicleLength(turner)/2,b=this.vehicleLength(car)/2;
+    const widthA=a>3?1.25:1.05,widthB=b>3?1.25:1.05,otherPoses=[];
+    const otherSteps=Math.ceil(length/.4);
+    for(let i=0;i<=otherSteps;i++){
+      const d=length*i/Math.max(1,otherSteps);let index=car.index,leg=car.arc,station=car.s,remaining=d;
+      while(remaining>Math.abs(leg.end-station)+.001){
+        remaining-=Math.abs(leg.end-station);leg=car.path[++index];
+        if(!leg||leg.r!==car.arc.r||Math.sign(leg.end-leg.from)!==car.dir)return true;
+        station=leg.from;
+      }
+      station+=car.dir*remaining;
+      const t=Math.min(1,progress+d/shift.length),ease=t*t*(3-2*t);
+      const offset=shift.fromOffset+(World.laneOffset(leg.r,car.dir,car.lane)-shift.fromOffset)*ease;
+      const motion={...shift,progress:t};
+      otherPoses.push(this.pose({...car,arc:leg,index,s:station,offset,taperShift:motion}));
+    }
+    const roadLeft=Math.abs(turner.arc.end-turner.s),gateLength=Math.abs(gate.end-gate.from);
+    const total=roadLeft+gateLength,steps=Math.ceil(total/.4),dir=Math.sign(gate.end-gate.from);
+    for(let i=0;i<=steps;i++){
+      const d=total*i/Math.max(1,steps),sample=d<=roadLeft?
+        {...turner,s:turner.s+turner.dir*d}:
+        {...turner,arc:gate,index:turner.index+1,s:gate.from+dir*(d-roadLeft),dir,lane:0,offset:0,lastOffset:turner.offset};
+      const pose=this.pose(sample);
+      for(const other of otherPoses){
+        if(World.dist(pose,other)>a+b+widthA+widthB+1)continue;
+        if(Traffic.vehicleBodiesOverlap(pose,other,a+.15,widthA,b+.15,widthB))return true;
+      }
+    }
+    return false;
+  }
   releaseFrontageFollower(turner,car){
     // A stationary neighbour can clear a committed driveway turn only if its
     // complete lane-change path and the neighbouring lane are both clear.
@@ -7711,6 +7958,40 @@ class Traffic {
     car.path=[...car.path.slice(0,end+1),forward,...tail,...yard];
     car.narrowing=null;car.waitReason=null;
     return true;
+  }
+  recoverBlockedDriveway(car){
+    const gate=car.path[car.index+1],shift=car.taperShift;
+    if(!shift||car.industrialJob||!gate?.r.frontageGate||gate.r.service!==car.arc.r.id||car.speed>=2){
+      if(car.drivewayStuck)car.drivewayStuck=null;
+      return;
+    }
+    const required=this.requiredLane(car.path,car.index,car.lane);
+    if(required===null||required===car.lane||Math.abs(car.arc.end-car.s)+.05>=shift.length*(1-shift.progress)){
+      if(car.drivewayStuck)car.drivewayStuck=null;
+      return;
+    }
+    let watch=car.drivewayStuck;
+    if(!watch||watch.arc!==car.arc||watch.gate!==gate||Math.abs(watch.s-car.s)>.5){
+      car.drivewayStuck={arc:car.arc,gate,s:car.s,since:this.clock};return;
+    }
+    if(this.clock-watch.since<2||this.clock<(car.drivewayRecoveryRetry??0))return;
+    car.drivewayRecoveryRetry=this.clock+5;
+    const key=car.arc.key,already=car.missedGates?.has(key);
+    if(already&&car.drivewayRecoveredGates?.has(key))return;
+    const original={path:car.path,narrowing:car.narrowing,waitReason:car.waitReason,
+      retryDrivewayAt:car.retryDrivewayAt,missedGates:car.missedGates};
+    const before=this.pose(car);
+    car.missedGates=new Set(original.missedGates||[]);
+    if(already)car.missedGates.delete(key);
+    car.retryDrivewayAt=0;
+    if(this.bypassDriveway(car)){
+      const after=this.pose(car),angle=Math.abs(Math.atan2(after.dy*before.dx-after.dx*before.dy,after.dx*before.dx+after.dy*before.dy));
+      if(World.dist(before,after)<.05&&angle<.05){
+        if(already){car.drivewayRecoveredGates??=new Set();car.drivewayRecoveredGates.add(key);}
+        car.drivewayStuck=null;return;
+      }
+    }
+    Object.assign(car,original);
   }
   detourBlockedTurn(car){
     const {arc,index,lane}=car,junction=arc.junction;
@@ -7802,6 +8083,7 @@ class Traffic {
     if(car.industrialJob)car.industrialJob.yard.jobs=car.industrialJob.yard.jobs.filter(job=>job.car!==car);
     if(this.factoryStandby.get(trip.b.id)===car)this.factoryStandby.delete(trip.b.id);
     car.done=true;car.requeued=true;
+    this.economyEvents?.requeued?.(car);
   }
   spawn(schedule=true,requestedTrip=null,returning=null){
     const n=this.trips.length;
@@ -7818,13 +8100,13 @@ class Traffic {
     // Busy gates otherwise repeatedly dispatch the same trip as the citywide cursor rotates.
     const gateChoices=new Map();
     if(!requestedTrip&&!this.requests)for(const t of this.trips){
-      const first=t.path[0];if(t.jobFull||!t.counts.waiting||!first?.r.frontageGate||t.linkedReturn)continue;
+      const first=t.path[0];if(t.jobFull||!t.counts.waiting||!first?.r.frontageGate||t.linkedReturn||this.economyEvents?.allowTrip?.(t)===false)continue;
       const other=gateChoices.get(first);
       if(!other||(this.lastGateDepartures.get(t.key)??-1)<(this.lastGateDepartures.get(other.key)??-1))gateChoices.set(first,t);
     }
     for(let i=0;i<(requestedTrip?1:n);i++){
       const trip=requestedTrip||this.trips[(this.dispatch+i)%n],path=trip.path;
-      if(trip.jobFull)continue;
+      if(trip.jobFull||this.economyEvents?.allowTrip?.(trip)===false)continue;
       if(trip.parcelReturnKey&&!this.freightTrips.get(trip.parcelReturnKey)?.path.length)continue;
       if(!trip.counts.waiting||!path.length||trip.linkedReturn&&!returning&&!this.retries.get(trip.key)?.length||gateChoices.has(path[0])&&gateChoices.get(path[0])!==trip)continue;
       if(trip.returnKey&&!this.freightTrips.get(trip.returnKey)?.path.length)continue;
@@ -7842,6 +8124,14 @@ class Traffic {
       const retry=returning?null:this.retries.get(trip.key),scheduled=returning?null:this.scheduledIds?.get(trip.key);
       const planned=scheduled?.[0];
       const a=path[0],id=returning?.id??retry?.[0]??(planned?planned.id-1:this.serial),dir=Math.sign(a.end-a.from);
+      if(!returning&&a.r.frontageGate&&!a.r.industrialAccess&&this.freightReturnPriorities?.size){
+        // A return reservation must also prevent a *new* departure from
+        // occupying the reserved gate or crossing into it from the opposite
+        // frontage. Vehicles already moving keep their existing right of way.
+        const next=path[1];
+        if(this.freightReturnPriorities.has(a.r)||next?.r.frontageGate&&
+          next.r.service===a.r.service&&this.freightReturnPriorities.has(next.r))continue;
+      }
       if(a.startJunction&&this.pedestrianBlock(a.startJunction))continue;
       const c={id,trip,destination:trip.b.name,path,index:0,arc:a,s:a.from,dir,lane:id%World.lanes(a.r,dir),
         departed:this.clock,speed:0,frontageBudget:trip.frontageBudget,cruise:trip.kind==='配送'||trip.kind==='回厂'?26:32+id*17%14,brake:false,seen:new Set(),
@@ -7908,7 +8198,9 @@ class Traffic {
       }
       if(!requestedTrip)this.dispatch=(this.dispatch+i+1)%n;
       if(gateChoices.has(a))this.lastGateDepartures.set(trip.key,this.serial);
-      trip.counts.waiting--;this.cars.push(vehicle);this.countBridge(vehicle);this.onDepart?.(vehicle);return vehicle;
+      trip.counts.waiting--;this.cars.push(vehicle);this.countBridge(vehicle);
+      this.economyEvents?.departed?.(vehicle);
+      this.onDepart?.(vehicle);return vehicle;
     }
   }
   countBridge(c){
@@ -8029,7 +8321,8 @@ class Traffic {
   }
   requestShopDelivery(factory,shop){
     const site=this.shopReceiving.get(shop),yard=this.access.get(factory)?.industrialSite;
-    if(!site||!yard)return null;
+    const compact=this.economyEvents?.manageFreight&&this.access.has(factory);
+    if(!site||!yard&&!compact)return null;
     const key=factory+'>'+shop+'/配送';
     let out=this.freightTrips.get(key);
     if(!out?.returnKey){
@@ -8074,6 +8367,10 @@ class Traffic {
         continue;
       }
       if(order.ready>this.clock)continue;
+      if(this.economyEvents?.shopUnloaded&&order.atBay!=null&&!order.economyUnloaded){
+        order.economyUnloaded=true;
+        this.economyEvents.shopUnloaded(order.car);
+      }
       const trip=this.freightTrips.get(order.key);
       if(!trip?.linkedReturn||!trip.path.length)continue;
       if(this.spawn(false,trip,order.car)){
@@ -8082,10 +8379,42 @@ class Traffic {
       }
     }
   }
+  prepareFreightReturnPriorities(){
+    const active=new Map();
+    for(const order of this.freightAtShop.values()){
+      const trip=this.freightTrips.get(order.key),gate=trip?.path[0]?.r;
+      if(!gate?.frontageGate||gate.industrialAccess||!Number.isFinite(order.ready)||order.ready>this.clock)continue;
+      if(order.returnPriority&&this.clock>=order.returnPriority.until){
+        order.returnPriority=null;order.returnPriorityRetry=this.clock+10;
+      }
+      if(!order.returnPriority&&this.clock>=(order.returnPriorityRetry??0))
+        order.returnPriority={order,gate,until:this.clock+20};
+      if(order.returnPriority&&!active.has(gate))active.set(gate,order.returnPriority);
+    }
+    const hadActive=this.freightReturnPriorities?.size;
+    this.freightReturnPriorities=active;
+    if(!active.size&&!hadActive)return;
+    for(const car of this.cars){
+      let yieldTo=car.freightReturnYield;
+      if(yieldTo&&active.get(yieldTo.gate)!==yieldTo.priority)yieldTo=car.freightReturnYield=null;
+      if(yieldTo){
+        if(!this.drivewayApproach(car,yieldTo.gate))car.freightReturnYield=null;
+        continue;
+      }
+      for(const [gate,priority] of active){
+        if(car===priority.order.car)continue;
+        const approach=this.drivewayApproach(car,gate);if(!approach)continue;
+        const distance=Math.max(25,(this.vehicleLength(car)+this.vehicleLength(priority.order.car))/2+10);
+        if(approach.distance<distance+car.speed*car.speed/6+2)continue;
+        car.freightReturnYield={gate,order:priority.order,priority,distance};break;
+      }
+    }
+  }
   completeTrip(car){
     car.done=true;car.trip.counts.done++;
     this.completed++;this.completedTime+=this.clock-(car.departed??this.clock);
     this.onArrival?.(car);
+    this.economyEvents?.arrived?.(car);
     const order=car.trip.returnKey&&this.freightAtShop.get(car.trip.b.id);
     if(order?.car===car){
       const back=this.freightTrips.get(order.key);
@@ -8100,6 +8429,7 @@ class Traffic {
   step(dt){
     this.clock+=dt;this.due-=dt;
     if(this.industrialSites.length)IndustrialTraffic.update(this);
+    this.prepareFreightReturnPriorities();
     if(this.freightAtShop.size)this.dispatchFreightReturns();
     if(this.factoryStandby.size)this.releaseStandby();
     for(const [key,plan] of Object.entries(this.signalPlans||{})){
@@ -8173,6 +8503,20 @@ class Traffic {
       if(!car.frontageReleaseFollower&&blocker&&car.waitReason==='driveway'&&car.speed<.1&&
         blocker.speed<.1&&blocker.drivewayHold<.02&&blocker.arc.r===car.arc.r)
         this.releaseFrontageFollower(car,blocker);
+      const gate=car.path[car.index+1];
+      if(!car.frontageReleaseFollower&&car.speed<.5&&!car.shiftTime&&gate?.r.frontageGate&&
+        !gate.r.industrialAccess&&gate.r.service===car.arc.r.id&&
+        World.turnDirection(car.arc,gate)==='right'&&Math.abs(car.arc.end-car.s)<16){
+        for(const other of movers){
+          if(other===car||other.done||other.arc.r!==car.arc.r||other.dir!==car.dir||!other.taperShift||
+            other.speed>=.1||!(other.drivewayHold<.02))continue;
+          const reserve=(this.vehicleLength(car)+this.vehicleLength(other))/2+2.4;
+          if(Math.abs(other.s-car.s)>reserve||World.dist(this.pose(car),this.pose(other))>reserve+4)continue;
+          // Only coordinate a stopped neighbour when their actual future
+          // vehicle bodies can meet; unrelated lanes need not lose capacity.
+          if(this.frontageRightMergeConflict(car,other)&&this.releaseFrontageFollower(car,other))break;
+        }
+      }
     }
     // If a turning car and a stopped neighbour need each other's lane,
     // continue on a legal route to the same destination when one exists.
@@ -8277,8 +8621,17 @@ class Traffic {
       if(previous.r.service||!gate?.r.frontageGate||gate.r.industrialAccess||gate.r.service!==previous.r.id||
         World.turnDirection(previous,gate)!=='left')continue;
       if(Math.abs(previous.end-car.s)>=this.vehicleLength(car)/2+2-.02)continue;
-      const half=this.vehicleLength(car)/2;
-      this.frontageEnteringAcross.push({car,previous,pose:this.pose(car),half,width:half>3?1.15:.95});
+      const half=this.vehicleLength(car)/2,width=half>3?1.15:.95,pose=this.pose(car);
+      if(car.lane!==0&&!(car.previousLane===0&&this.occupiesPreviousLane(car))){
+        // A vehicle stuck outside the left-turn lane does not automatically
+        // occupy the opposing carriageway. Preserve protection if its real
+        // body already reaches across the road centre.
+        const axis=World.at(previous.r,car.s),side=(pose.y-axis.y)*axis.dx-(pose.x-axis.x)*axis.dy;
+        const extent=half*Math.abs(pose.dy*axis.dx-pose.dx*axis.dy)+width*Math.abs(pose.dx*axis.dx+pose.dy*axis.dy);
+        const own=Math.sign(World.laneOffset(previous.r,car.dir,0))||car.dir;
+        if(side*own-extent>.4)continue;
+      }
+      this.frontageEnteringAcross.push({car,previous,pose,half,width});
     }
     const activeEntries=new Set(this.frontageEnteringAcross.map(entry=>entry.car));
     for(const car of movers)if(car.frontageEntryYield)for(const lead of car.frontageEntryYield){
@@ -8295,8 +8648,16 @@ class Traffic {
       if(gate?.r.service===c.arc.r.id&&c.waitReason==='driveway'&&c.speed<.1&&
         World.turnDirection(c.arc,gate)==='left'){
         c.leftTurnWait??=this.clock;
-        if(this.clock-c.leftTurnWait>24)this.bypassDriveway(c);
+        if(this.clock-c.leftTurnWait>24){
+          const required=this.requiredLane(c.path,c.index,c.lane),shift=c.taperShift;
+          const cannotFinish=shift&&Math.abs(c.arc.end-c.s)+.05<shift.length*(1-shift.progress);
+          const opposingWait=this.cars.some(other=>other!==c&&!other.done&&other.arc.r===c.arc.r&&other.dir===-c.dir&&
+            other.speed<.5&&Math.abs(other.s-c.arc.end)<20&&
+            (other.waitReason==='driveway'||other.drivewayHold<.02));
+          if(required!==null&&required!==c.lane||cannotFinish||opposingWait)this.bypassDriveway(c);
+        }
       }else c.leftTurnWait=null;
+      this.recoverBlockedDriveway(c);
       this.reconsiderDrivewayExit(c);
       this.startEarlyMerge(c);
     }
@@ -8419,6 +8780,13 @@ class Traffic {
         }
       }else c.offset+=(World.laneOffset(c.arc.r,c.dir,Math.min(c.lane,count-1))-c.offset)*Math.min(1,4*dt);
     }
+    const gateHolds=new Set();
+    for(const car of movers){
+      const pass=car.clearEarlierGate;if(!pass)continue;
+      if(this.clock>=pass.until){car.clearEarlierGate=null;car.clearEarlierGateRetryAt=this.clock+5;continue;}
+      if(pass.front.done||!movers.includes(pass.front)||car.arc!==pass.arc&&car.arc.r!==pass.gate){car.clearEarlierGate=null;continue;}
+      gateHolds.add(pass.front);
+    }
     const following=new Map(),distantLanes=this.distanceTraffic?.lanes;
     if(distantLanes?.size)for(const [key,cars] of groups){
       const distant=distantLanes.get(key);
@@ -8460,6 +8828,11 @@ class Traffic {
         if(this.distanceTraffic?.coarse.has(c))return;
         let front=cars[i-1];
         if(front?.frontageGateYieldTo===c)front=cars.slice(0,i-1).reverse().find(car=>car.frontageGateYieldTo!==c);
+        if(front&&(c.clearEarlierGate?.front===front||this.canClearEarlierGate(c,front))){
+          c.clearEarlierGate??={front,arc:c.arc,gate:c.path[c.index+1].r,until:this.clock+12};
+          gateHolds.add(front);
+          front=cars.slice(0,i-1).reverse().find(other=>other!==c.clearEarlierGate.front&&other.frontageGateYieldTo!==c);
+        }
         const junction=c.arc.junction;
         // A car on the opposite leg of the same road is no longer ahead of a committed turn.
         const split=front&&junction?.fastEnd&&front.arc.startJunction===junction&&
@@ -8574,8 +8947,20 @@ class Traffic {
       if(leavingShop?.curved&&leavingShop.gate.id===c.path[c.index-1]?.r.id)
         limit=Math.min(limit,Math.sqrt((leavingShop.rear?9:4)+5*Math.abs(c.s-c.arc.from)));
       c.drivewayHold=this.drivewayHold(c,next);
-      for(const station of this.shopFairClearances.get(c.arc.r.id+'/'+c.dir)||[]){
-        const distance=(station-c.s)*c.dir-this.vehicleLength(c)/2-13;
+      if(c.freightReturnYield){
+        const approach=this.drivewayApproach(c,c.freightReturnYield.gate);
+        if(approach)c.drivewayHold=Math.min(c.drivewayHold,Math.max(0,approach.distance-c.freightReturnYield.distance));
+      }
+      if(gateHolds.has(c))c.drivewayHold=0;
+      for(const line of this.shopFairClearances.get(c.arc.r.id+'/'+c.dir)||[]){
+        const distance=(line.station-c.s)*c.dir-this.fairStopDistance(c,line);
+        if(distance>=-.025&&distance<45)c.drivewayHold=Math.min(c.drivewayHold,Math.max(0,distance));
+      }
+      for(const line of this.shopFairSeamClearances){
+        if(c.arc.r===line.road)continue;
+        const approach=this.roadMergeApproach(c,{r:line.road,from:line.station,end:line.station+line.dir});
+        if(!approach)continue;
+        const distance=approach.gap-this.fairStopDistance(c,line);
         if(distance>=-.025&&distance<45)c.drivewayHold=Math.min(c.drivewayHold,Math.max(0,distance));
       }
       for(const station of drivewayClearances.get(c.arc.r.id+'/'+c.dir)||[]){
@@ -8670,7 +9055,7 @@ class Traffic {
           continue;
         }
       }
-      if(c.drivewayHold<.02){c.speed=0;c.brake=true;c.waitReason='driveway';}
+      if(c.drivewayHold<.02){if(c.s+c.dir*move===c.s)move=0;c.speed=0;c.brake=true;c.waitReason='driveway';}
       if(hold!=null&&hold<.1){c.speed=0;c.brake=true;c.waitReason=narrowing.mergeYield.has(c)?'mergeYield':'closure';}
       if(this.walking?.vehicleStop(c,this.vehicleLength(c),this)===0){c.speed=0;c.brake=true;c.waitReason='crosswalk';continue;}
       while(move>0){
@@ -8803,7 +9188,10 @@ class Traffic {
         if(!c.taperShift||prior.r!==next.r){
           const oldLane=c.taperShift&&this.isContinuation(prior,next)?this.continuationLane(prior,next,c.previousLane):-1;
           if(oldLane>=0){
-            c.taperShift.start=next.from-c.dir*c.taperShift.progress*c.taperShift.length;
+            const sh=c.taperShift;
+            // Include travel to the seam, not only progress from the last frame.
+            sh.progress=World.clamp(Math.abs(prior.end-sh.start)/sh.length,0,1);
+            sh.start=next.from-c.dir*sh.progress*sh.length;
             c.previousLane=oldLane;c.taperShift.fromOffset=World.laneOffset(next.r,c.dir,oldLane);
           }else{c.taperShift=null;c.offset=World.laneOffset(next.r,c.dir,lane);c.shiftTime=0;}
         }
@@ -8845,10 +9233,64 @@ class Traffic {
     const part=World.clamp((at-distances[i-1])/(distances[i]-distances[i-1]||1),0,1);
     return {t:(i-1+part)/count,speedFactor:middle+(1-middle)*(1-ramp/edge)};
   }
+  // Express one in-progress lane change on both sides of a continuing seam.
+  canClearEarlierGate(car,front){
+    const gate=car.path[car.index+1],frontGate=front.path[front.index+1];
+    if(this.clock<(car.clearEarlierGateRetryAt??0)||car.speed>=.1||front.speed>=.1||
+      (front.drivewayHold??Infinity)>.02||car.taperShift||car.shiftTime||
+      car.arc.r!==front.arc.r||car.dir!==front.dir||!gate?.r.frontageGate||gate.r.industrialAccess||
+      gate.r.service!==car.arc.r.id||!frontGate?.r.frontageGate||frontGate.r===gate.r||
+      frontGate.r.service!==car.arc.r.id)return false;
+    const roadLeft=Math.abs(car.arc.end-car.s),reserve=(this.vehicleLength(car)+this.vehicleLength(front))/2+2.4;
+    const gap=(front.s-car.s)*car.dir;
+    if(roadLeft>this.vehicleLength(car)/2+2||gap<0||gap>reserve+.05)return false;
+    const half=this.vehicleLength(car)/2,otherHalf=this.vehicleLength(front)/2,q=this.pose(front);
+    const gateDir=Math.sign(gate.end-gate.from),gateLength=Math.abs(gate.end-gate.from);
+    const length=roadLeft+gateLength,steps=Math.ceil(length/.4);
+    for(let i=0;i<=steps;i++){
+      const distance=length*i/Math.max(1,steps);
+      const p=distance<=roadLeft?this.pose({...car,s:car.s+car.dir*distance}):
+        this.pose({...car,arc:gate,index:car.index+1,dir:gateDir,lane:0,offset:0,lastOffset:car.offset,
+          s:gate.from+gateDir*(distance-roadLeft)});
+      if(Traffic.vehicleBodiesOverlap(p,q,half+.2,half>3?1.25:1.05,otherHalf+.2,otherHalf>3?1.25:1.05))return false;
+    }
+    return true;
+  }
+  // Express one in-progress lane change on both sides of a continuing seam.
+  seamShift(c,a,b){
+    const sh=c.taperShift,current=c.arc;
+    if(!sh||!this.isContinuation(a,b)||(current!==a&&current!==b))return null;
+    let aFrom=c.previousLane,aLane=c.lane,bFrom,bLane;
+    if(current===a){
+      bFrom=this.continuationLane(a,b,aFrom);bLane=this.continuationLane(a,b,aLane);
+    }else{
+      bFrom=c.previousLane;bLane=c.lane;aFrom=-1;aLane=-1;
+      const count=World.lanes(a.r,Math.sign(a.end-a.from));
+      for(let i=0;i<count&&(aFrom<0||aLane<0);i++){
+        const mapped=this.continuationLane(a,b,i);
+        if(mapped===bFrom)aFrom=i;
+        if(mapped===bLane)aLane=i;
+      }
+    }
+    if(aFrom<0||aLane<0||bFrom<0||bLane<0)return null;
+    const currentDir=Math.sign(current.end-current.from);
+    const relative=(sh.fromOffset-World.laneOffset(current.r,currentDir,c.previousLane))/
+      (currentDir*World.laneWidth(current.r));
+    const t=sh.progress,ease=t*t*(3-2*t),aDir=Math.sign(a.end-a.from),bDir=Math.sign(b.end-b.from);
+    let aOffset=World.laneOffset(a.r,aDir,aFrom)+relative*aDir*World.laneWidth(a.r);
+    const bOffset=World.laneOffset(b.r,bDir,bFrom)+relative*bDir*World.laneWidth(b.r);
+    // A change started after the seam must start from the already drawn curve.
+    if(current===b&&(sh.start-b.from)*bDir>=-1e-7)aOffset=c.lastOffset??aOffset;
+    return {
+      a:{lane:aLane,from:aOffset,target:World.laneOffset(a.r,aDir,aLane)},
+      b:{lane:bLane,from:bOffset,target:World.laneOffset(b.r,bDir,bLane)},
+      ease,derivative:6*t*(1-t)/sh.length
+    };
+  }
   pose(c,plannedLane=null,followBends=true,laneDecision=null){
     if(c.done&&c.freightPhase==='商店卸货'&&c.receiptPose)return c.receiptPose;
     const bendEnds=followBends?this.graph.bendEnds:null;
-    const sample=(arc,s,side)=>{
+    const sample=(arc,s,side,shiftModel=null)=>{
       if(arc.r.yardMotion){
         const p=World.at(arc.r,s),angles=arc.r.yardMotion,pts=arc.r.pts;
         let hi=pts.findIndex(q=>q.s>=s);
@@ -8916,8 +9358,8 @@ class Traffic {
           alignmentSlope=(position(after)-position(before))*dir/Math.max(.1,after-before);
         }
       }
-      const sh=arc===c.arc?c.taperShift:null;
-      const slope=alignmentSlope+lateralScale*(sh?(World.laneOffset(arc.r,dir,c.lane)-sh.fromOffset)*6*sh.progress*(1-sh.progress)/sh.length:0);
+      const sh=shiftModel??(arc===c.arc?c.taperShift:null);
+      const slope=alignmentSlope+lateralScale*(sh?(World.laneOffset(arc.r,dir,shiftModel?.lane??c.lane)-sh.fromOffset)*6*sh.progress*(1-sh.progress)/sh.length:0);
       const dx=p.dx*dir-p.dy*slope,dy=p.dy*dir+p.dx*slope,norm=Math.hypot(dx,dy)||1;
       return {x:p.x-p.dy*side,y:p.y+p.dx*side,z:p.z,dx:dx/norm,dy:dy/norm,grade:p.grade*dir/norm};
     };
@@ -8928,7 +9370,10 @@ class Traffic {
       if(a.r.loadingYard||b.r.loadingYard||a.r.yardMotion||b.r.yardMotion)return [0,0];
       if(bendEnds?.get(a.r)?.[dir]&&World.bendAt(bendEnds,a.r,a.end)||a.r.ramp?.centerAccess||b.r.ramp?.centerAccess)return [0,0];
       if(!a.junction&&this.graph.sections.get(a.r.id)?.[dir]?.road===b.r&&
-        !a.r.ramp&&!b.r.ramp&&World.width(a.r)!==World.width(b.r))return [0,0];
+        !a.r.ramp&&!b.r.ramp&&World.width(a.r)!==World.width(b.r)){
+        const p=World.at(a.r,a.end),q=World.at(b.r,b.from),out=Math.sign(b.end-b.from);
+        if((p.dx*q.dx+p.dy*q.dy)*dir*out>1-1e-8)return [0,0];
+      }
       if(a.junction?.channelized)return [
         Math.min(World.stopLineDistance(a),Math.abs(a.end-a.from)*.62),
         Math.min(World.mouthDistance(b,true)??a.junction.apron,Math.abs(b.end-b.from)*.55)
@@ -8951,8 +9396,8 @@ class Traffic {
       }
       return [from,r];
     }
-    const bend=(a,b,sideA,sideB,position,from,to)=>{
-      const p=sample(a,a.end-Math.sign(a.end-a.from)*from,sideA),q=sample(b,b.from+Math.sign(b.end-b.from)*to,sideB);
+    const bend=(a,b,sideA,sideB,position,from,to,shifts=null,withDerivative=false)=>{
+      const p=sample(a,a.end-Math.sign(a.end-a.from)*from,sideA,shifts?.a),q=sample(b,b.from+Math.sign(b.end-b.from)*to,sideB,shifts?.b);
       const right=a.junction?.fastEnd&&World.turnDirection(a,b)==='right',corner=a.junction?.channelized;
       let t=(from+position)/(from+to),lead=.65*from,tail=.65*to;
       if(right||corner){
@@ -8986,7 +9431,19 @@ class Traffic {
         const distanceRatio=right&&!c.shiftTime?speedFactor:length/(from+to);
         z=road.z;grade=road.grade*dir/Math.max(.05,distanceRatio);
       }
-      return {...point(t),z,dx:dx/length,dy:dy/length,grade,speedFactor};
+      const pose={...point(t),z,dx:dx/length,dy:dy/length,grade,speedFactor};
+      return withDerivative?{...pose,vx:dx/(from+to),vy:dy/(from+to)}:pose;
+    };
+    const shiftingBend=(a,b,position,from,to,shift)=>{
+      const stationary={a:false,b:false};
+      const start=bend(a,b,shift.a.from,shift.b.from,position,from,to,stationary,true);
+      const end=bend(a,b,shift.a.target,shift.b.target,position,from,to,stationary,true);
+      const mix=(x,y)=>x+(y-x)*shift.ease;
+      const dx=mix(start.vx,end.vx)+(end.x-start.x)*shift.derivative;
+      const dy=mix(start.vy,end.vy)+(end.y-start.y)*shift.derivative;
+      const length=Math.hypot(dx,dy)||1;
+      return {x:mix(start.x,end.x),y:mix(start.y,end.y),z:mix(start.z,end.z),
+        dx:dx/length,dy:dy/length,grade:mix(start.grade,end.grade),speedFactor:mix(start.speedFactor,end.speedFactor)};
     };
     if(c.earlyMerge&&c.mergeBlend?.arc===current){
       const m=c.mergeBlend,distance=Math.abs(c.s-m.start);
@@ -9003,7 +9460,11 @@ class Traffic {
     if(c.earlyMerge&&previous?.r.id===c.earlyMerge.ramp)return sample(current,c.s,c.offset);
     if(previous&&previous.r.id!==current.r.id){
       const [from,to]=rounding(previous,current);
-      if(to>.1&&fromStart<to)return bend(previous,current,c.lastOffset??c.offset,c.offset,fromStart,from,to);
+      if(to>.1&&fromStart<to){
+        const shifts=c.taperShift?this.seamShift(c,previous,current):null;
+        return shifts?shiftingBend(previous,current,fromStart,from,to,shifts):
+          bend(previous,current,c.lastOffset??c.offset,c.offset,fromStart,from,to);
+      }
     }
     if(next&&next.r.id!==current.r.id){
       const [from,to]=rounding(current,next),dir=Math.sign(next.end-next.from);
@@ -9027,6 +9488,8 @@ class Traffic {
           }
         }
         if(lane<0)return sample(current,c.s,c.offset);
+        const shifts=c.taperShift?this.seamShift(c,current,next):null;
+        if(shifts&&shifts.b.lane===lane)return shiftingBend(current,next,-toEnd,from,to,shifts);
         return bend(current,next,c.offset,World.laneOffset(next.r,Math.sign(next.end-next.from),Math.max(0,lane)),-toEnd,from,to);
       }
     }
@@ -11938,9 +12401,13 @@ class MapView {
       ctx.strokeStyle='#294a42';ctx.lineWidth=3;ctx.stroke();
       ctx.strokeStyle='#ffe097';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
     }
-    if(state.highlight){
-      ctx.save();ctx.lineWidth=Math.max(2,3*this.scale);ctx.strokeStyle='#f6a840';ctx.setLineDash([6,3]);
-      for(const a of state.highlight){
+    const markedRoute=state.economyRoute??state.highlight;
+    if(markedRoute){
+      ctx.save();
+      ctx.lineWidth=state.economyRoute?Math.max(2,1.4*this.scale):Math.max(2,3*this.scale);
+      ctx.strokeStyle=state.economyRoute?'#ffd274':'#f6a840';
+      if(!state.economyRoute)ctx.setLineDash([6,3]);
+      for(const a of markedRoute){
         const lo=Math.min(a.from,a.end),hi=Math.max(a.from,a.end);
         const points=[World.at(a.r,lo),...a.r.pts.filter(p=>p.s>lo&&p.s<hi),World.at(a.r,hi)];
         this.trace(ctx,points.map(p=>{const q=World.surfacePoint(a.r,p);return this.project(q.x,q.y,q.z);}));ctx.stroke();
@@ -12115,7 +12582,7 @@ class MapView {
     }
     const centerDraft=state.draftRoad?.ramp?.centerAccess;
     if(centerDraft)for(const r of state.extraDrafts)this.road(ctx,r,true,!!state.invalid);
-    if(edgeDraft)this.drawEdgeLanePreview(ctx,edgeDraft,renderRoads);
+    if(edgeDraft && World.edgeJoins(edgeDraft).length)this.drawEdgeLanePreview(ctx,edgeDraft,renderRoads);
     if(state.draftRoad&&!edgeDraft){
       if(state.stackSource&&state.draftRoad.medianPier&&!World.medianWidth(state.stackSource)){
         const r=state.stackSource;
@@ -12232,9 +12699,9 @@ class MapView {
       pins.forEach((p,i)=>{
         const junction=junctions.find(j=>World.dist(j.point,p)<12);
         const original=state.roads.find(r=>r.id===(i?'east':'west'));
-        if(junction||original&&World.nearest(original,p).distance<2)this.pin(ctx,junction?.point??p,i?'B · 接回':'A · 分叉');
+        if(junction||original&&World.nearest(original,p).distance<2)this.pin(ctx,junction?.point??p,i?'参考点 B':'参考点 A');
       });
-      if(['road','bridge'].includes(state.mode))for(const [name,x] of [['西岸',650],['东岸',940]])this.pin(ctx,{x,y:635},name,true);
+      if(['road','bridge'].includes(state.mode))for(const [name,x] of [[World.flat?'西侧':'西岸',650],[World.flat?'东侧':'东岸',940]])this.pin(ctx,{x,y:635},name,true);
       for(const [i,name] of ['西岭口','东谷口'].entries()){
         const gate=World.gates[i];
         if(state.traffic.graph.nodeAt(gate)<0)continue;
@@ -12269,6 +12736,8 @@ class MapView {
 function followParcelTrip(trip,output,{zoom=4}={}){
   const sim=state.traffic;
   manualCamera();
+  const resume=$('resumeParcelCar');
+  resume.hidden=true;
   if(!trip?.path.length){output.textContent='这次行程没有连通的路线';return;}
   if(state.paused)$('pause').click();
   state.watchedCar=null;state.inspectedCar=null;state.followCamera=true;
@@ -12294,9 +12763,16 @@ function followParcelTrip(trip,output,{zoom=4}={}){
       '发车时估算 · 地面'+ground+'，高架'+deck;
     view.zoom=zoom;state.watchedCar=car;
   }
+  resume.onclick=()=>{
+    if(state.parcelJourney!==watch||!watch.car||watch.car.done||!sim.cars.includes(watch.car))return;
+    state.followCamera=true;
+    state.watchedCar=watch.car;
+    view.zoom=zoom;
+    resume.hidden=true;
+  };
   sim.onDepart=departed;
   function follow(){
-    if(!active()){
+    if(state.parcelJourney!==watch||(!active()&&!watch.car)){
       if(sim.onDepart===departed)sim.onDepart=null;
       return;
     }
@@ -12311,15 +12787,20 @@ function followParcelTrip(trip,output,{zoom=4}={}){
         r.ramp?(r.ramp.kind==='up'?'上坡':'下坡'):riverSpans.has(r.id)?'跨河桥':r.bridge?'高架':'地面';
       if(watch.stages.at(-1)!==stage)watch.stages.push(stage);
       if(watch.roads.at(-1)!==r.id)watch.roads.push(r.id);
-      const arrived=car.done&&!car.diverted&&!car.requeued&&r.id==='lot/'+trip.b.id;
+      const gateReached=r.id==='lot/'+trip.b.id||sim.access.get(trip.b.id)===r;
+      const arrived=car.done&&!car.diverted&&!car.requeued&&gateReached;
       if(car.done||!sim.cars.includes(car)){
-        watch.completed=arrived;state.followCamera=false;
+        watch.completed=arrived;
+        if(state.watchedCar===car)state.followCamera=false;
+        resume.hidden=true;
         output.textContent=title+'\n'+(arrived?'已从入口抵达'+trip.b.name:'行程中断或已改道')+'\n'+watch.reason;
         return;
       }
-      const p=sim.pose(car);
-      view.center={x:p.x,y:p.y};view.orbitHeight=p.z;view.dirty=true;dirty=true;
-      output.textContent=title+'\n'+stage+' · '+(car.rerouted?'已重新选路':'发车选择'+watch.chosen)+'\n'+watch.reason;
+      if(active()){
+        const p=sim.pose(car);
+        view.center={x:p.x,y:p.y};view.orbitHeight=p.z;view.dirty=true;dirty=true;
+        output.textContent=title+'\n'+stage+' · '+(car.rerouted?'已重新选路':'发车选择'+watch.chosen)+'\n'+watch.reason;
+      }
     }
     requestAnimationFrame(follow);
   }
@@ -12673,6 +13154,7 @@ function replaceLayout(){
   for(const q of revised.filter(q=>q.ramp&&(q.ramp.host===r.id||q.ramp.ground===r.id||q.ramp.centerThroughId===r.id))){
     const issue=constructionIssue(q,revised);if(issue){flash(issue);return;}
   }
+  if(!authorizeEconomyRoads(revised))return;
   history.push(before);if(history.length>64)history.shift();future=[];
   state.sectionEdit=null;
   const result=applyWhenClear(after,target);
@@ -13061,7 +13543,7 @@ function updateZoning(point){
   if(state.zoningStyle==='front'){paintFrontage(point);return;}
   const target=tileAt(point);
   function add(x,y){
-    if(!World.extended&&(x<0||y<0||x*Districts.cell>=World.W||y*Districts.cell>=World.H))return;
+    if(!World.unbounded&&(x<0||y<0||x*Districts.cell>=World.W||y*Districts.cell>=World.H))return;
     const p=Districts.parcel(x,y,state.zoneType==='erase'?'works':state.zoneType);
     if(drag.erase||state.zoneType==='erase'){
       const lot=state.parcels.find(o=>Districts.landOverlaps(o,p,0,.1));
@@ -13719,16 +14201,16 @@ async function compareTraffic(baseline){
   const button=$('baseline'),compare=$('compare'),out=$('flowResult');
   const lots=new Set(state.parcels.map(p=>p.id));
   const endpoint=p=>lots.has(p.id)?{id:p.id,name:p.name}:p;
-  const requests=baseline&&challengeMode?BottleneckChallenge.requests():baseline?structuredClone(state.traffic.trips.map(({a,b,kind,departureProfile,mode,via,demandWeight})=>({
+  const requests=baseline?structuredClone(state.traffic.trips.map(({a,b,kind,departureProfile,mode,via,demandWeight})=>({
     a:endpoint(a),b:endpoint(b),kind,departureProfile,mode,via,weight:demandWeight
   }))):demandBaseline.requests;
-  const interval=baseline&&challengeMode?BottleneckChallenge.interval:baseline?(state.traffic.departureInterval??state.traffic.demandInterval):demandBaseline.interval;
-  const options=baseline&&challengeMode?BottleneckChallenge.options:baseline?{timed:state.timed,limit:state.traffic.departureLimit,duration:state.replayDuration}:demandBaseline.options;
+  const interval=baseline?(state.traffic.departureInterval??state.traffic.demandInterval):demandBaseline.interval;
+  const options=baseline?{timed:state.timed,limit:state.traffic.departureLimit,duration:state.replayDuration}:demandBaseline.options;
   const show=v=>v.arrived+' 到达 / '+v.moving+' 在途 / '+v.waiting+' 未出发 / '+v.total+' 辆需求'+
     (v.arrived?' · 平均行程 '+v.meanTime+' 秒':'');
   trafficReplayRunning=true;button.disabled=true;compare.disabled=true;out.textContent='正在重放同一批出行，观察 '+(options.duration??180)+' 秒…';
   try{
-    const map=baseline&&challengeMode?BottleneckChallenge.map():unpack(snapshot()),result=await Traffic.compare(map.roads,map.parcels,requests,map.signals,map.laneRules,map.priorities,
+    const map=unpack(snapshot()),result=await Traffic.compare(map.roads,map.parcels,requests,map.signals,map.laneRules,map.priorities,
       map.signalPlans,map.stopSigns,map.laneArrows,interval,{...options,ringFootbridges:map.ringFootbridges});
     if(!baseline&&options.limit!=null&&JSON.stringify(result.departures)!==JSON.stringify(demandBaseline.result.departures))
       throw Error('replay departure schedule changed');
@@ -13738,7 +14220,6 @@ async function compareTraffic(baseline){
     const road=state.roads.find(r=>r.id===result.slow);
     out.dataset.road=road?.id||'';out.textContent=lines.join('\n');
     renderQueueComparison(demandBaseline.result,baseline?null:result);
-    if(challengeMode)BottleneckChallenge.report(demandBaseline.result,baseline?null:result);
     return result;
   }catch(err){out.textContent='比较未完成，请重新记录原方案';console.error(err);return null;}
   finally{trafficReplayRunning=false;button.disabled=false;compare.disabled=!demandBaseline;}
@@ -14116,6 +14597,7 @@ function commitRoadsideAddition(before,plan){
   try{prepared=unpack(after);}catch{flash('新增车道无法保留这条路的现有连接');return;}
   if(occupiedCrossingChanges(prepared,activeJunctionCrossings())){flash('请等行人走完斑马线再施工');return;}
   if(occupiedFootbridgeChanges(prepared,activeFootbridges())){flash('请等行人下桥后再施工');return;}
+  if(!authorizeEconomyRoads(prepared.roads))return;
   const forward=new Map([[host.id,parts.map(p=>({id:p.road.id,lo:p.lo,hi:p.hi,shift:-p.lo}))]]);
   const reverse=new Map(parts.map(p=>[p.road.id,[{id:host.id,lo:0,hi:p.road.length,shift:p.lo}]]));
   history.push(before);if(history.length>64)history.shift();future=[];
@@ -14397,6 +14879,7 @@ function editSection(hit,remove=state.shape==='bulldoze'){
   if(bridges.length&&occupiedFootbridgeChanges(unpack(after),bridges)){
     flash('请等行人下桥后再改道路');return;
   }
+  if(cityEconomy&&!authorizeEconomyRoads(unpack(after).roads))return;
   nextId+=fragments.length;history.push(before);if(history.length>64)history.shift();future=[];
   if(World.edgeJoins(r).length||state.roads.some(branch=>World.edgeJoins(branch).some(m=>m.host===r.id))){
     const moves=fragments.map(fragment=>{
@@ -14436,6 +14919,10 @@ function roadClick(x,y,shown=null){
   }
   if(occupiedFootbridgeChanges({...state,roads:[...state.roads,...roads]},activeFootbridges())){
     state.cursor=p;preview();flash('请等行人下桥后再施工');return;
+  }
+  if(cityEconomy){
+    state.cursor=p;
+    if(!postEconomyRoads([...state.roads,...roads],before)){preview();return;}
   }
   state.roads.push(...roads);nextId+=roads.length;
   state.traffic.setRoads(state.roads,state.parcels);
@@ -15229,7 +15716,9 @@ function updateRoadSpeedWarning(){
   output.hidden=!warning;output.textContent=warning;
 }
 function applyNetworkEdit(before,after){
+  if(cityEconomy&&!authorizeEconomyRoads(unpack(after).roads))return false;
   history.push(before);if(history.length>64)history.shift();future=[];applyWhenClear(after);
+  return true;
 }
 function validSignalPlan(p){
   return !!p&&[p.main,p.cross,p.offset,p.walk??0].every(Number.isFinite)&&
@@ -16221,11 +16710,18 @@ function showRoadTraffic(road){
 function bindValley(){
   $('timedDemand').checked=state.timed;
   $('timedDemand').onchange=()=>{state.timed=$('timedDemand').checked;state.traffic.useSchedule=state.timed;state.traffic.setRoads(state.roads);save();};
-  if(valleyMode)$('valley').textContent='定位当前排队';
-  $('valley').onclick=()=>{
-    if(!valleyMode){location.search='valley=1';return;}
+  if(valleyMode){
+    document.querySelector('.mapname h1').textContent='河谷工业区';
+    document.querySelector('.maplabel').textContent='河谷工业区 · 自由示例';
+    $('guide').open=true;
+    $('valleyExample').hidden=true;
+    $('roadExampleReturn').hidden=false;
+    $('flatGuide').hidden=$('normalGuide').hidden=true;
+  }
+  $('locateQueue').onclick=()=>{
     const g=state.traffic.diagnosis()[0];
     if(!g){showRoadTraffic();return;}
+    manualCamera();
     view.center=World.at(g.head.arc.r,g.head.s);view.zoom=Math.max(view.zoom,1.55);
     state.inspectedRoad=g.head.arc.r;cameraChanged();showRoadTraffic(g.head.arc.r);
   };
@@ -17083,7 +17579,8 @@ function rampComponent(points){
 
 function installRampComponent(plan){
   const before=snapshot(),after=rampComponentRecords(plan);
-  nextId=plan.nextId;applyNetworkEdit(before,after);
+  if(!applyNetworkEdit(before,after))return;
+  nextId=plan.nextId;
   if(!pending)flash('匝道组件已接通');
 }
 
@@ -17463,6 +17960,9 @@ function resolveRampEdit(){
     updateUI();return;
   }
   const transfers=rampEditTransfers(scope.seam,prepared.roads);
+  if(historyStep?!markEconomyHistory(target,current,historyStep.undo):!authorizeEconomyRoads(prepared.roads)){
+    cancelRampEdit();return;
+  }
   cancelRampEdit();
   if(historyStep){historyStep.from.pop();historyStep.to.push(current);}
   else{history.push(current);if(history.length>64)history.shift();future=[];}
@@ -19184,6 +19684,1244 @@ function bindLaneDiagnosis(){
 }
 
 </script>
+<script data-source="city-economy.js">
+'use strict';
+
+const CityEconomy = (() => {
+  const company = account => account.type === 'shop' || account.type === 'factory';
+  const isAmount = value => Number.isSafeInteger(value) && value >= 0;
+  const positive = value => isAmount(value) && value > 0;
+  const isId = value => typeof value === 'string' && value.length > 0 && value.length <= 200 &&
+    !Object.hasOwn(Object.prototype, value) && value !== 'prototype';
+  const emptyPeriod = () => ({ sales: 0, cost: 0, expenses: 0, expensesByCategory: {}, inputVat: 0, outputVat: 0, missingStock: 0 });
+  const multiplyByRate = (value, rate) => Number(BigInt(value) * BigInt(rate) / 10000n);
+  const emptyStock = () => ({ quantity: 0, cost: 0, reserved: 0 });
+
+  function requireValid(condition, reason) {
+    if (!condition) throw new RangeError(reason);
+  }
+
+  function makeAccount(seed) {
+    requireValid(['shop', 'factory', 'resident', 'outside'].includes(seed.type) && isAmount(seed.cash), 'invalid account');
+    const stock = {};
+    for (const [product, entry] of Object.entries(seed.stock || {})) {
+      requireValid(isId(product) && isAmount(entry.quantity) && isAmount(entry.cost) &&
+        (entry.quantity > 0 || entry.cost === 0), 'invalid opening stock');
+      stock[product] = { quantity: entry.quantity, cost: entry.cost, reserved: 0 };
+    }
+    return {
+      type: seed.type, name: seed.name || '', cash: seed.cash, reservedCash: 0, stock,
+      bills: [], taxDue: { vat: 0, incomeTax: 0 }, taxPaid: { vat: 0, incomeTax: 0 },
+      loss: 0, vatCredit: 0, distressedMonths: 0, suspended: false, period: emptyPeriod(), report: null
+    };
+  }
+
+  function create(config, seed) {
+    const settings = {
+      vatRate: 1000, incomeRate: 2500, vatCityShare: 5000, incomeCityShare: 4000,
+      monthlyAid: 0, monthlyMaintenance: 0, buildLimit: null, reserve: 0, ...config
+    };
+    for (const key of ['vatRate', 'incomeRate', 'vatCityShare', 'incomeCityShare']) {
+      requireValid(isAmount(settings[key]) && settings[key] <= 10000, 'invalid tax rate');
+    }
+    requireValid(
+      [settings.monthlyAid, settings.monthlyMaintenance, settings.reserve, seed.cityCash].every(isAmount) &&
+      (settings.buildLimit === null || isAmount(settings.buildLimit)), 'invalid city budget'
+    );
+    const accounts = {};
+    for (const [id, opening] of Object.entries(seed.accounts)) {
+      requireValid(isId(id), 'invalid account identity');
+      accounts[id] = makeAccount(opening);
+    }
+    return {
+      config: settings, month: 0, accounts, orders: {}, events: {},
+      city: {
+        cash: seed.cityCash, maintenanceDue: 0, commitments: 0, spentOnBuild: 0, projects: {},
+        nationalTax: 0, maintenancePaid: 0, aidReceived: 0,
+        report: { month: 0, vat: 0, incomeTax: 0, aid: 0, maintenance: 0 }
+      }
+    };
+  }
+
+  function account(state, id) {
+    requireValid(isId(id) && Object.hasOwn(state.accounts, id), 'unknown account');
+    return state.accounts[id];
+  }
+
+  function balance(account) {
+    return account.cash - account.reservedCash;
+  }
+
+  function take(stock, quantity) {
+    const cost = Number(BigInt(stock.cost) * BigInt(quantity) / BigInt(stock.quantity));
+    stock.quantity -= quantity;
+    stock.cost -= cost;
+    return cost;
+  }
+
+  function receive(account, product, quantity, cost) {
+    const stock = account.stock[product] ??= emptyStock();
+    requireValid(isAmount(stock.quantity + quantity) && isAmount(stock.cost + cost), 'stock limit exceeded');
+    stock.quantity += quantity;
+    stock.cost += cost;
+  }
+
+  function moveCash(payer, payee, amount) {
+    requireValid(isAmount(amount) && balance(payer) >= amount && isAmount(payee.cash + amount), 'insufficient usable cash');
+    payer.cash -= amount;
+    payee.cash += amount;
+  }
+
+  function reserve(state, event, orderId) {
+    const seller = account(state, event.seller);
+    const buyer = account(state, event.buyer);
+    const { product, quantity, unitPrice } = event;
+    requireValid(isId(product) && isId(orderId) && !Object.hasOwn(state.orders, orderId) &&
+      seller !== buyer && positive(quantity) && positive(unitPrice), 'invalid order');
+    const stock = seller.stock[product];
+    requireValid(stock && stock.quantity - stock.reserved >= quantity, 'out of stock');
+    const subtotal = quantity * unitPrice;
+    requireValid(isAmount(subtotal), 'order value too large');
+    const vat = seller.type === 'resident' ? 0 : multiplyByRate(subtotal, state.config.vatRate);
+    const total = subtotal + vat;
+    requireValid(isAmount(total) && balance(buyer) >= total, 'insufficient usable cash');
+    stock.reserved += quantity;
+    buyer.reservedCash += total;
+    state.orders[orderId] = {
+      id: orderId, seller: event.seller, buyer: event.buyer, product, quantity,
+      subtotal, vat, total, status: 'reserved', month: state.month,
+      ...(event.route ? { route: event.route } : {})
+    };
+  }
+
+  function release(state, orderId, delivered) {
+    requireValid(isId(orderId) && Object.hasOwn(state.orders, orderId), 'unknown order');
+    const order = state.orders[orderId];
+    requireValid(order.status === 'reserved', 'order already closed');
+    const seller = account(state, order.seller);
+    const buyer = account(state, order.buyer);
+    const stock = seller.stock[order.product];
+    stock.reserved -= order.quantity;
+    buyer.reservedCash -= order.total;
+    order.status = delivered ? 'delivered' : 'cancelled';
+    if (!delivered) return;
+
+    const cost = take(stock, order.quantity);
+    moveCash(buyer, seller, order.total);
+    if (buyer.type !== 'resident') receive(buyer, order.product, order.quantity, order.subtotal);
+    if (company(seller)) {
+      seller.period.sales += order.subtotal;
+      seller.period.cost += cost;
+      seller.period.outputVat += order.vat;
+    }
+    if (company(buyer)) buyer.period.inputVat += order.vat;
+    order.cost = cost;
+    order.closedMonth = state.month;
+  }
+
+  function produce(state, event) {
+    const factory = account(state, event.factory);
+    const { input, inputQuantity, output, quantity } = event;
+    requireValid(factory.type === 'factory' && isId(input) && isId(output) &&
+      input !== output && positive(inputQuantity) && positive(quantity), 'invalid production');
+    const stock = factory.stock[input];
+    requireValid(stock && stock.quantity - stock.reserved >= inputQuantity, 'insufficient raw materials');
+    receive(factory, output, quantity, take(stock, inputQuantity));
+  }
+
+  function expense(state, event) {
+    const payer = account(state, event.account);
+    account(state, event.payee);
+    requireValid(company(payer) && event.account !== event.payee && positive(event.amount) && isId(event.category), 'invalid expense');
+    payer.period.expenses += event.amount;
+    const categories = payer.period.expensesByCategory ??= {};
+    categories[event.category] = (categories[event.category] ?? 0) + event.amount;
+    payer.bills.push({ payee: event.payee, category: event.category, amount: event.amount });
+    payBills(state, payer);
+  }
+
+  function payBills(state, payer) {
+    for (const bill of payer.bills) {
+      const payment = Math.min(bill.amount, balance(payer));
+      if (!payment) break;
+      moveCash(payer, account(state, bill.payee), payment);
+      bill.amount -= payment;
+    }
+    payer.bills = payer.bills.filter(bill => bill.amount > 0);
+  }
+
+  function settleTax(state, company, kind, rate) {
+    const amount = Math.min(company.taxDue[kind], balance(company));
+    company.taxDue[kind] -= amount;
+    company.cash -= amount;
+    const oldPaid = company.taxPaid[kind];
+    const newPaid = company.taxPaid[kind] += amount;
+    const local = multiplyByRate(newPaid, rate) - multiplyByRate(oldPaid, rate);
+    state.city.cash += local;
+    state.city.nationalTax += amount - local;
+    state.city.report[kind] += local;
+    return { paid: amount, local, unpaid: company.taxDue[kind] };
+  }
+
+  function closeMonth(state, event) {
+    requireValid(event.month === state.month + 1, 'month already settled or out of sequence');
+    const { config, city } = state;
+    state.month = event.month;
+    city.report = { month: state.month, vat: 0, incomeTax: 0, aid: config.monthlyAid, maintenance: 0 };
+    city.spentOnBuild = 0;
+    for (const entity of Object.values(state.accounts)) {
+      if (!company(entity)) continue;
+      const period = entity.period;
+      const profit = period.sales - period.cost - period.expenses;
+      const payableVat = period.outputVat - period.inputVat - entity.vatCredit;
+      entity.vatCredit = Math.max(0, -payableVat);
+      const vatAssessed = Math.max(0, payableVat);
+      const incomeAssessed = multiplyByRate(Math.max(0, profit - entity.loss), config.incomeRate);
+      entity.taxDue.vat += vatAssessed;
+      entity.taxDue.incomeTax += incomeAssessed;
+      entity.loss = Math.max(0, entity.loss - profit);
+      payBills(state, entity);
+      const taxes = {
+        vat: { assessed: vatAssessed, ...settleTax(state, entity, 'vat', config.vatCityShare) },
+        incomeTax: { assessed: incomeAssessed, ...settleTax(state, entity, 'incomeTax', config.incomeCityShare) }
+      };
+      const unpaid = entity.bills.length > 0 || entity.taxDue.vat > 0 || entity.taxDue.incomeTax > 0;
+      entity.distressedMonths = balance(entity) === 0 && unpaid ? (entity.distressedMonths || 0) + 1 : 0;
+      entity.suspended = entity.distressedMonths >= 2;
+      entity.report = { ...period, profit, month: state.month, taxes };
+      entity.period = emptyPeriod();
+    }
+    city.cash += config.monthlyAid;
+    city.aidReceived += config.monthlyAid;
+    const maintenanceDue = event.maintenance ?? config.monthlyMaintenance;
+    requireValid(isAmount(maintenanceDue), 'invalid maintenance charge');
+    city.maintenanceDue += maintenanceDue;
+    const maintenance = Math.min(city.maintenanceDue, city.cash);
+    city.cash -= maintenance;
+    city.maintenanceDue -= maintenance;
+    city.maintenancePaid += maintenance;
+    city.report.maintenance = maintenance;
+  }
+
+  function enterpriseStatement(state, id, previous = false) {
+    const entity = state.accounts[id];
+    if (!entity || !company(entity)) return null;
+    const { config, city } = state;
+    const period = previous ? entity.report : entity.period;
+    const monthIndex = previous ? state.month - 1 : state.month;
+    const factory = entity.type === 'factory';
+    const totals = () => ({ quantity: 0, amount: 0 });
+    const bought = totals(), sold = totals(), local = totals(), exported = totals();
+    const shops = new Map();
+    const add = (bucket, order) => {
+      bucket.quantity += order.quantity;
+      bucket.amount += order.total;
+    };
+    if (period) for (const order of Object.values(state.orders)) {
+      if (order.status !== 'delivered' || order.closedMonth !== monthIndex) continue;
+      if (order.buyer === id && (!factory || order.product === 'raw')) {
+        add(bought, order);
+      } else if (order.seller === id) {
+        const buyerType = state.accounts[order.buyer]?.type;
+        if (factory && buyerType === 'shop') {
+          add(local, order);
+          if (!shops.has(order.buyer)) shops.set(order.buyer, totals());
+          add(shops.get(order.buyer), order);
+        } else if (factory && buyerType === 'outside') add(exported, order);
+        else if (!factory && buyerType === 'resident') add(sold, order);
+      }
+    }
+    const production = { input: 0, output: 0 };
+    if (factory && period) {
+      let month = 0;
+      // Close events delimit the production entries already kept in existing saves.
+      for (const event of Object.values(state.events)) {
+        if (event.type === 'close') {
+          month = event.month;
+          if (month > monthIndex) break;
+        } else if (month === monthIndex && event.type === 'produce' && event.factory === id) {
+          production.input += event.inputQuantity;
+          production.output += event.quantity;
+        }
+      }
+    }
+    const sum = values => values.vat + values.incomeTax;
+    return {
+      period, month: previous ? entity.report?.month : state.month + 1, bought, sold, local, exported, shops, production,
+      stockCost: Object.values(entity.stock).reduce((total, stock) => total + stock.cost, 0),
+      unpaidBills: entity.bills.reduce((total, bill) => total + bill.amount, 0),
+      paidTaxes: sum(entity.taxPaid), unpaidTaxes: sum(entity.taxDue),
+      localTaxes: multiplyByRate(entity.taxPaid.vat, config.vatCityShare) + multiplyByRate(entity.taxPaid.incomeTax, config.incomeCityShare),
+      lastTaxes: entity.report?.taxes, credit: entity.vatCredit, loss: entity.loss,
+      city: { ...budgetSummary(state), tax: city.report.vat + city.report.incomeTax,
+        maintenance: city.report.maintenance, construction: city.spentOnBuild, month: city.report.month }
+    };
+  }
+
+  function shopStatement(state, id, previous = false) {
+    return state.accounts[id]?.type === 'shop' ? enterpriseStatement(state, id, previous) : null;
+  }
+
+  function budgetSummary(state) {
+    const { city, config } = state;
+    const committed = city.maintenanceDue + city.commitments + config.reserve;
+    const usable = Math.max(0, city.cash - committed);
+    const remaining = config.buildLimit === null ? usable : config.buildLimit - city.spentOnBuild;
+    return {
+      received: city.report.vat + city.report.incomeTax + city.report.aid,
+      paidOrCommitted: city.report.maintenance + city.spentOnBuild + committed,
+      available: Math.max(0, Math.min(usable, remaining))
+    };
+  }
+
+  const handlers = {
+    reserve: (state, event) => reserve(state, event, event.orderId),
+    deliver(state, event) {
+      release(state, event.orderId, true);
+      if (event.freightCost) {
+        const order = state.orders[event.orderId];
+        const payer = company(account(state, order.seller)) ? order.seller : order.buyer;
+        expense(state, { account: payer, payee: event.freightPayee, amount: event.freightCost, category: 'freight' });
+      }
+    },
+    cancel: (state, event) => release(state, event.orderId, false),
+    purchase(state, event) {
+      reserve(state, event, event.id);
+      release(state, event.id, true);
+    },
+    produce, expense,
+    openAccount(state, event) {
+      requireValid(isId(event.account) && !Object.hasOwn(state.accounts, event.account) && isAmount(event.capital), 'invalid opening account');
+      const entity = makeAccount({ type: event.accountType, name: event.name, cash: 0 });
+      moveCash(account(state, event.fundedBy), entity, event.capital);
+      state.accounts[event.account] = entity;
+    },
+    unmetDemand(state, event) {
+      const entity = account(state, event.account);
+      requireValid(entity.type === 'shop', 'invalid retail demand');
+      entity.period.missingStock++;
+    },
+    construct(state, event) {
+      const { project, amount } = event;
+      requireValid(isId(project) && positive(amount) && budgetSummary(state).available >= amount, 'insufficient construction budget');
+      const previous = state.city.projects[project];
+      requireValid(!previous || !previous.active && previous.amount === amount, 'project already posted');
+      state.city.cash -= amount;
+      state.city.spentOnBuild += amount;
+      state.city.projects[project] = { amount, active: true, month: state.month };
+    },
+    reverseConstruction(state, event) {
+      requireValid(isId(event.project), 'unknown project');
+      const project = state.city.projects[event.project];
+      requireValid(project?.active && isAmount(state.city.cash + project.amount), 'project was not posted');
+      project.active = false;
+      state.city.cash += project.amount;
+      if (project.month === state.month) state.city.spentOnBuild -= project.amount;
+    },
+    close: closeMonth
+  };
+
+  function applyEvent(state, event) {
+    if (!event || !isId(event.id) || !Object.hasOwn(handlers, event.type)) return { ok: false, reason: 'invalid event' };
+    if (Object.hasOwn(state.events, event.id)) {
+      const old = state.events[event.id];
+      const duplicate = JSON.stringify(old) === JSON.stringify(event);
+      return { ok: duplicate, duplicate, reason: duplicate ? undefined : 'event id already used' };
+    }
+
+    // A rejected event must leave every party's cash and stock intact.
+    const next = structuredClone({
+      ...state, config: null, events: null
+    });
+    next.config = state.config;
+    try {
+      handlers[event.type](next, event);
+    } catch (error) {
+      if (error instanceof RangeError) return { ok: false, reason: error.message };
+      throw error;
+    }
+    next.events = state.events;
+    next.events[event.id] = structuredClone(event);
+    Object.assign(state, next);
+    return { ok: true };
+  }
+
+  return { create, applyEvent, budgetSummary, shopStatement, enterpriseStatement };
+})();
+
+if (typeof module === 'object') module.exports = CityEconomy;
+
+</script>
+<script data-source="city-economy-construction.js">
+'use strict';
+
+const CityConstruction = (() => {
+  function rate(road) {
+    const lanes = World.lanes(road, 1) + World.lanes(road, -1);
+    const structure = road.structure === 'tunnel' ? 4 : road.bridge ? 3 : road.ramp?.physical ? 2 : 1;
+    return 5 * lanes * structure;
+  }
+
+  function sameGeometry(a, b) {
+    return a === b || a && b && Math.abs(a.length - b.length) < .05 &&
+      a.pts.length === b.pts.length && a.pts.every((p, i) =>
+        World.dist(p, b.pts[i]) < .05 && Math.abs(p.z - b.pts[i].z) < .05);
+  }
+
+  function bounds(road) {
+    return road.pts.reduce((box, { x, y }) => ({
+      left: Math.min(box.left, x), right: Math.max(box.right, x),
+      top: Math.min(box.top, y), bottom: Math.max(box.bottom, y)
+    }), { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity });
+  }
+
+  function overlaps(box, p) {
+    return p.x >= box.left - .35 && p.x <= box.right + .35 && p.y >= box.top - .35 && p.y <= box.bottom + .35;
+  }
+
+  function quote(before, after) {
+    const byId = new Map(before.map(road => [road.id, road]));
+    const matching = new Map();
+    let newCost = 0;
+    for (const road of after) {
+      const old = byId.get(road.id);
+      const unit = rate(road);
+      if (sameGeometry(old, road)) {
+        newCost += Math.max(0, unit - rate(old)) * road.length;
+        continue;
+      }
+      const samples = Math.max(1, Math.ceil(road.length / 3));
+      const span = road.length / samples;
+      let remaining = 0;
+      for (let i = 0; i < samples; i++) {
+        const p = World.at(road, (i + .5) * span);
+        let priorRate = 0;
+        for (const prior of before) {
+          if (!matching.has(prior)) matching.set(prior, bounds(prior));
+          if (!overlaps(matching.get(prior), p)) continue;
+          const q = World.nearest(prior, p);
+          if (q.distance > .35 || Math.abs(q.z - p.z) > .32) continue;
+          const direction = World.at(prior, q.s);
+          if (Math.abs(direction.dx * p.dx + direction.dy * p.dy) >= .96) priorRate = Math.max(priorRate, rate(prior));
+        }
+        remaining += Math.max(0, unit - priorRate);
+      }
+      newCost += remaining * span;
+    }
+    return {
+      price: Math.round(newCost),
+      addedMaintenance: Math.max(0, maintenance(after) - maintenance(before))
+    };
+  }
+
+  function maintenance(roads) {
+    return Math.round(roads.reduce((total, road) => total + rate(road) * road.length, 0) / 100);
+  }
+
+  function asset(road) {
+    return { price: Math.round(rate(road) * road.length), maintenance: maintenance([road]) };
+  }
+
+  function amount(value) {
+    return new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(value / 100);
+  }
+
+  function checkRecord(data) {
+    const money = n => Number.isSafeInteger(n) && n >= 0;
+    const record = v => v && typeof v === 'object' && !Array.isArray(v);
+    return record(data) && money(data.month) && money(data.sequence) &&
+      Number.isFinite(data.clock) && data.clock >= 0 &&
+      record(data.city) && money(data.city.cash) && money(data.city.spentOnBuild) &&
+      money(data.city.maintenanceDue) && money(data.city.commitments) && record(data.city.report) &&
+      record(data.city.projects) && record(data.config) &&
+      ['vatRate','incomeRate','vatCityShare','incomeCityShare'].every(key => money(data.config[key]) && data.config[key] <= 10000) &&
+      ['monthlyAid','monthlyMaintenance','reserve'].every(key => money(data.config[key])) &&
+      (data.config.buildLimit === null || money(data.config.buildLimit)) &&
+      record(data.orders) && record(data.events) && record(data.accounts) && record(data.accounts.outside) &&
+      Object.values(data.accounts).every(account =>
+        record(account) && money(account.cash) && money(account.reservedCash) && account.reservedCash <= account.cash &&
+        record(account.stock) && record(account.taxDue) && record(account.taxPaid) && record(account.period) && Array.isArray(account.bills) &&
+        Object.values(account.stock).every(stock => record(stock) && money(stock.quantity) && money(stock.cost) &&
+          money(stock.reserved) && stock.reserved <= stock.quantity)
+      );
+  }
+
+  return { quote, maintenance, asset, amount, checkRecord };
+})();
+
+</script>
+<script data-source="city-economy-runtime.js">
+'use strict';
+
+class CityEconomyRuntime {
+  static monthSeconds = 240;
+  static outside = 'outside';
+  static types = { home: 'resident', shop: 'shop', works: 'factory' };
+  static prices = { raw: 110, wholesale: 420, export: 480, retail: 660 };
+  static monthlyRent = { shop: 750, factory: 1400 };
+  static opening = { resident: 8500, shop: 28000, factory: 36000 };
+
+  static newState() {
+    const state = CityEconomy.create({ monthlyAid: 1500 }, {
+      cityCash: 120000,
+      accounts: {
+        outside: { type: 'outside', cash: 100000000, stock: { raw: { quantity: 200000, cost: 18000000 } } }
+      }
+    });
+    state.clock = 0;
+    state.sequence = 0;
+    return state;
+  }
+
+  constructor(traffic, roads, parcels, ledger = CityEconomyRuntime.newState(), changed = () => {}) {
+    this.traffic = traffic;
+    this.state = ledger;
+    this.changed = changed;
+    this.manageFreight = true;
+    this.byVehicle = new WeakMap();
+    this.activeOrders = new Set();
+    this.waiting = new Map();
+    this.nextReview = this.state.clock;
+    traffic.economyEvents = this;
+    traffic.setRoads(roads, parcels, traffic.access);
+    this.sync(parcels);
+    this.rebuildWaiting();
+  }
+
+  record(type, data, id) {
+    const event = { id: id || 'economy/' + ++this.state.sequence, type, ...data };
+    const result = CityEconomy.applyEvent(this.state, event);
+    if (result.ok && !result.duplicate) this.changed();
+    return result.ok;
+  }
+
+  sync(parcels) {
+    this.lots = new Map();
+    for (const parcel of parcels) {
+      const accountType = CityEconomyRuntime.types[parcel.type];
+      if (!accountType || parcel.frontageStyle) continue;
+      const id = accountType + ':' + parcel.id;
+      if (!Object.hasOwn(this.state.accounts, id)) {
+        const name = Districts.description(parcel).name;
+        if (!this.record('openAccount', {
+          account: id, accountType, name, fundedBy: CityEconomyRuntime.outside,
+          capital: CityEconomyRuntime.opening[accountType]
+        }, 'opened/' + id)) continue;
+      }
+      this.lots.set(parcel.id, id);
+    }
+    const active = new Set([...this.lots.values(), CityEconomyRuntime.outside]);
+    for (const order of Object.values(this.state.orders)) {
+      if (order.status === 'reserved' && (!active.has(order.seller) || !active.has(order.buyer))) {
+        this.activeOrders.delete(order.id);
+        this.record('cancel', { orderId: order.id }, 'cancel/' + order.id);
+      }
+    }
+  }
+
+  accountFor(parcel) {
+    const id = this.lots.get(parcel?.id);
+    return id ? this.state.accounts[id] : null;
+  }
+
+  rebuildWaiting() {
+    this.waiting.clear();
+    for (const order of Object.values(this.state.orders)) {
+      if (order.status !== 'reserved' || !order.route || this.activeOrders.has(order.id)) continue;
+      if (!this.waiting.has(order.route)) this.waiting.set(order.route, order.id);
+      const trip = this.traffic.freightTrips.get(order.route);
+      if (trip && !trip.counts.waiting) trip.counts.waiting = 1;
+    }
+  }
+
+  allowTrip(trip) {
+    return !['配送','原料采购','对外销售'].includes(trip.kind) || this.waiting.has(trip.key);
+  }
+
+  departed(car) {
+    const id = this.waiting.get(car.trip.key);
+    if (!id) return;
+    this.byVehicle.set(car, id);
+    this.activeOrders.add(id);
+    this.waiting.delete(car.trip.key);
+  }
+
+  requeued(car) {
+    const id = this.byVehicle.get(car);
+    if (!id) return;
+    this.byVehicle.delete(car);
+    this.activeOrders.delete(id);
+    this.rebuildWaiting();
+  }
+
+  deliver(car) {
+    const id = this.byVehicle.get(car);
+    if (!id || this.state.orders[id]?.status !== 'reserved') return;
+    const duration = Math.max(0, this.traffic.clock - (car.departed ?? this.traffic.clock));
+    const freightCost = Math.min(250, Math.floor(duration * 0.6));
+    if (this.record('deliver', { orderId: id, freightCost, freightPayee: CityEconomyRuntime.outside }, 'delivered/' + id)) {
+      this.byVehicle.delete(car);
+      this.activeOrders.delete(id);
+    }
+  }
+
+  shopUnloaded(car) {
+    if (car.trip.kind === '配送') this.deliver(car);
+  }
+
+  factoryUnloaded(car) {
+    if (car.trip.kind === '原料采购') this.deliver(car);
+  }
+
+  arrived(car) {
+    const { trip } = car;
+    if (trip.kind === '对外销售' || trip.kind === '原料采购' && !car.industrialJob) {
+      this.deliver(car);
+    } else if (trip.kind === '购物') {
+      const buyer = this.lots.get(trip.a.id);
+      const seller = this.lots.get(trip.b.id);
+      if (!buyer || !seller) return;
+      const shop = this.state.accounts[seller];
+      const product = 'food', unitPrice = CityEconomyRuntime.prices.retail;
+      const stock = shop.stock[product];
+      if (!stock || stock.quantity === stock.reserved) {
+        this.record('unmetDemand', { account: seller });
+      } else {
+        this.record('purchase', { buyer, seller, product, unitPrice, quantity: 1 });
+      }
+    }
+  }
+
+  dispatch(trip, seller, buyer, product, quantity, unitPrice) {
+    if (!trip || Object.values(this.state.orders).some(order =>
+      order.status === 'reserved' && order.seller === seller && order.buyer === buyer && order.product === product)) return false;
+    const orderId = 'order/' + (this.state.sequence + 1);
+    if (this.record('reserve', { orderId, seller, buyer, product, quantity, unitPrice, route: trip.key })) {
+      this.rebuildWaiting();
+      return true;
+    }
+    return false;
+  }
+
+  plan() {
+    const outside = CityEconomyRuntime.outside;
+    const price = CityEconomyRuntime.prices;
+    const trips = this.traffic.trips;
+    const byRoute = (kind, lot, from) => trips.filter(trip => trip.kind === kind && (from ? trip.a : trip.b).id === lot)
+      .sort((a, b) => Number(!a.path.length) - Number(!b.path.length) || a.path.length - b.path.length);
+    const works = [...this.lots].filter(([, id]) => this.state.accounts[id].type === 'factory');
+    for (const [lot, id] of works) {
+      const entity = this.state.accounts[id];
+      if (entity.suspended) continue;
+      if ((entity.stock.raw?.quantity ?? 0) < 8) {
+        this.dispatch(byRoute('原料采购', lot, false)[0], outside, id, 'raw', 16, price.raw);
+      }
+      if ((entity.stock.food?.quantity ?? 0) < 16 && entity.stock.raw?.quantity >= 8) {
+        this.record('produce', { factory: id, input: 'raw', output: 'food', inputQuantity: 8, quantity: 8 });
+      }
+    }
+    const hasStock = (id, quantity) => {
+      const stock = this.state.accounts[id].stock.food;
+      return stock && stock.quantity - stock.reserved >= quantity;
+    };
+    const customers = new Set(trips.filter(trip => trip.kind === '购物' && trip.path.length).map(trip => trip.b.id));
+    const pendingStores = new Set(Object.values(this.state.orders).filter(order =>
+      order.status === 'reserved' && order.product === 'food').map(order => order.buyer));
+    for (const [lot, id] of this.lots) {
+      const shop = this.state.accounts[id];
+      if (!customers.has(lot) || shop.type !== 'shop' || shop.suspended || shop.stock.food?.quantity >= 5 ||
+        pendingStores.has(id) || shop.cash - shop.reservedCash < price.wholesale * 7) continue;
+      const preferred = byRoute('配送', lot, false).find(trip => trip.returnKey && trip.path.length &&
+        this.lots.has(trip.a.id) && hasStock(this.lots.get(trip.a.id), 6));
+      if (preferred && this.dispatch(preferred, this.lots.get(preferred.a.id), id, 'food', 6, price.wholesale)) continue;
+      for (const [factory, source] of works) {
+        if (!hasStock(source, 6)) continue;
+        const route = this.traffic.requestShopDelivery(factory, lot);
+        if (this.dispatch(route, source, id, 'food', 6, price.wholesale)) break;
+      }
+    }
+    // Local shelves are supplied first. The factory can export what it has not promised.
+    for (const [lot, id] of works) {
+      if (hasStock(id, 8)) this.dispatch(byRoute('对外销售', lot, true)[0], id, outside, 'food', 4, price.export);
+    }
+    this.rebuildWaiting();
+  }
+
+  settleMonth(roads) {
+    const month = this.state.month + 1;
+    for (const [lot, id] of this.lots) {
+      const entity = this.state.accounts[id];
+      if (entity.type === 'resident') {
+        const employer = this.lots.get(this.traffic.jobAssignments.get(lot));
+        if (employer && !this.state.accounts[employer].suspended)
+          this.record('expense', { account: employer, payee: id, amount: 2200, category: 'wage' }, 'wage/' + month + '/' + id);
+      } else {
+        this.record('expense', {
+          account: id, payee: CityEconomyRuntime.outside, amount: CityEconomyRuntime.monthlyRent[entity.type], category: 'rent'
+        }, 'rent/' + month + '/' + id);
+      }
+    }
+    this.record('close', { month, maintenance: CityConstruction.maintenance(roads) }, 'month/' + month);
+  }
+
+  advance(seconds, parcels, roads) {
+    this.state.clock += seconds;
+    if (this.state.clock >= (this.state.month + 1) * CityEconomyRuntime.monthSeconds) this.settleMonth(roads);
+    if (this.state.clock < this.nextReview) return;
+    this.nextReview = this.state.clock + 2;
+    this.sync(parcels);
+    this.plan();
+  }
+}
+
+</script>
+<script data-source="shop-economy-card.js">
+'use strict';
+
+const ShopEconomyCard = (() => {
+  const labels = {
+    waiting: '补货待发', blocked: '配送路线待恢复', transit: '补货在途',
+    unloading: '到店待卸货', delivered: '补货已入库', cancelled: '补货已取消'
+  };
+  const money = value => CityConstruction.amount(value) + ' 币';
+  const signed = value => (value > 0 ? '+' : '') + money(value);
+  let panel, leader, progress, trackButton, shelf, steps;
+  let selected = null, displayed = null, watch = null;
+  let metrics = {width: 0, height: 0};
+  let placement = '', ledgerPage = 'trade', previousMonth = false;
+
+  function text(id, value) {
+    const node = $(id);
+    if (node.textContent !== value) node.textContent = value;
+  }
+
+  function setDetails(open) {
+    $('shopCardDetails').hidden = !open;
+    $('shopCardMore').setAttribute('aria-expanded', String(open));
+  }
+
+  function init() {
+    panel = $('shopEconomyCard');
+    leader = $('shopCardLeader');
+    progress = $('shopDeliveryProgress');
+    trackButton = $('shopCardTrack');
+    shelf = [...$('shopCardShelf').children];
+    steps = [...progress.querySelectorAll('li')];
+    new ResizeObserver(() => {
+      metrics = {width: panel.offsetWidth, height: panel.offsetHeight};
+      placement = '';
+      place();
+    }).observe(panel);
+    $('shopCardClose').onclick = close;
+    $('shopCardMore').onclick = () => {
+      setDetails($('shopCardDetails').hidden);
+      CityEconomyUI.update();
+    };
+    for (const button of panel.querySelectorAll('[data-shop-ledger]')) {
+      button.onclick = () => {
+        showLedgerPage(button.dataset.shopLedger);
+        CityEconomyUI.update();
+      };
+    }
+    $('shopLedgerPrevious').onclick = () => {
+      previousMonth = !previousMonth;
+      CityEconomyUI.update();
+    };
+    trackButton.onclick = () => {
+      if (!displayed) return;
+      if (panel.dataset.kind === 'factory') { CityEconomyUI.showOrder(displayed.order); return; }
+      if (watch?.camera) releaseCamera();
+      else start(displayed.order);
+      CityEconomyUI.update();
+    };
+  }
+
+  function delivery(order, shopId, knownCar) {
+    const sim = state.traffic;
+    const trip = sim.freightTrips.get(order.route);
+    if (order.status !== 'reserved') return {phase: order.status, trip};
+    const matches = car => car && cityEconomy.byVehicle.get(car) === order.id;
+    const receipt = sim.freightAtShop.get(shopId);
+    if (receipt?.atBay != null && matches(receipt.car)) return {phase: 'unloading', trip, car: receipt.car};
+    const car = matches(knownCar) ? knownCar :
+      cityEconomy.activeOrders.has(order.id) ? sim.cars.find(matches) : null;
+    if (car && !car.done && car.industrialJob?.phase !== 'dispatchWait') {
+      return {phase: 'transit', trip, car};
+    }
+    return {phase: trip?.path.length ? 'waiting' : 'blocked', trip};
+  }
+
+  function releaseCamera() {
+    if (!watch?.camera) return;
+    watch.camera = false;
+    state.followCamera = false;
+    if (state.watchedCar === watch.car) state.watchedCar = null;
+    dirty = true;
+  }
+
+  function clear() {
+    if (!watch) return;
+    releaseCamera();
+    watch = null;
+    state.economyRoute = null;
+    progress.hidden = true;
+    dirty = true;
+  }
+
+  function close() {
+    if (!panel || panel.hidden) return false;
+    clear();
+    state.inspectedLot = null;
+    state.parcelTripMarkers = null;
+    state.parcelRouteShown = false;
+    state.highlight = null;
+    $('inspection').textContent = '点击设施查看行业与出行，点击道路查看或更改车道。';
+    updateUI();
+    canvas.focus({preventScroll: true});
+    dirty = true;
+    return true;
+  }
+
+  function start(order) {
+    const previous = watch?.id === order.id ? watch.car : null;
+    clear();
+    const current = delivery(order, selected.parcel.id, previous);
+    manualCamera();
+    state.watchedCar = null;
+    state.parcelRouteShown = false;
+    state.highlight = null;
+    state.visibleLayer = 'all';
+    $('layerView').textContent = '全部层';
+    watch = {id: order.id, carrier: state.traffic, camera: order.status === 'reserved', car: current.car};
+    state.followCamera = watch.camera;
+    view.zoom = Math.max(view.zoom, view.w < 600 ? 3.5 : 4);
+    const target = current.car ? state.traffic.pose(current.car) :
+      order.status === 'delivered' ? state.traffic.shopReceiving.get(selected.parcel.id)?.bay ?? current.trip?.b.point :
+      current.trip?.a.point;
+    if (target) {
+      view.center = {x: target.x, y: target.y};
+      view.orbitHeight = target.z ?? World.height(target.x, target.y);
+    }
+    view.dirty = true;
+    dirty = true;
+    frame();
+  }
+
+  function showProgress(phase) {
+    progress.hidden = !watch;
+    if (!watch) return;
+    const step = steps.find(item => item.dataset.phase === phase);
+    for (const item of steps) {
+      if (item === step && !item.hasAttribute('aria-current')) item.setAttribute('aria-current', 'step');
+      else if (item !== step && item.hasAttribute('aria-current')) item.removeAttribute('aria-current');
+    }
+    text('shopDeliveryStatus', state.paused && phase !== 'delivered' ? '模拟已暂停' : step ? '' : labels[phase] ?? '');
+  }
+
+  function update(parcel, entity, reason) {
+    if (!panel) return;
+    if (!parcel) {
+      clear();
+      selected = null;
+      displayed = null;
+      panel.hidden = true;
+      leader.hidden = true;
+      return;
+    }
+    const factory = entity.type === 'factory';
+    if (panel.dataset.kind !== entity.type || selected?.parcel.id !== parcel.id || watch && watch.carrier !== state.traffic) {
+      panel.dataset.kind = entity.type;
+      panel.style.setProperty('--lot-border-color', Districts.types[parcel.type].color);
+      clear();
+      setDetails(false);
+      previousMonth = false;
+      showLedgerPage('trade');
+      placement = '';
+    }
+    selected = {parcel, point: Districts.center(parcel)};
+    panel.hidden = false;
+    updatePortrait(factory, parcel);
+    if (factory) {
+      updateFactory(parcel, entity, reason);
+      return;
+    }
+    text('shopCardStockLabel', '现有库存');
+    const id = cityEconomy.lots.get(parcel.id);
+    const {accounts, orders} = cityEconomy.state;
+    const incoming = Object.values(orders).filter(order => order.buyer === id && order.route && order.product === 'food');
+    const order = orders[watch?.id] ?? incoming.findLast(order => order.status === 'reserved') ??
+      incoming.findLast(order => order.status === 'delivered');
+    const current = order && delivery(order, parcel.id, watch?.car);
+    const phase = current?.phase ?? '';
+    displayed = current && {order, ...current};
+    panel.dataset.phase = phase;
+
+    const {period} = entity;
+    const stock = entity.stock.food?.quantity ?? 0;
+    text('shopCardTitle', entity.name || Districts.description(parcel).name);
+    text('shopCardStatus', labels[phase] ?? (stock ? '营业中' : '等待补货'));
+    text('shopCardSource', order ? (accounts[order.seller]?.name || current.trip?.a.name || '供应商') + ' · ' + order.quantity + ' 件' : reason);
+    text('shopCardStock', stock + ' 件');
+    text('shopCardProfit', signed(period.sales - period.cost - period.expenses));
+    text('shopCardCash', money(entity.cash - entity.reservedCash));
+    shelf.forEach((cell, index) => cell.toggleAttribute('data-full', stock > index));
+    text('shopCardBusiness', '本期未税销售 '+money(period.sales)+' · 经营费用 '+money(period.expenses));
+    text('shopCardPaymentLabel', phase === 'delivered' ? '本单已付' : '本单预留款');
+    text('shopCardPayment', order && phase !== 'cancelled' ? money(order.total) : '—');
+    if (!$('shopCardDetails').hidden) renderLedger(id, parcel, entity, phase, reason);
+    trackButton.disabled = !order || phase === 'cancelled';
+    text('shopCardTrack', phase === 'delivered' ? '定位收货点' : watch?.camera ? '停止跟车' :
+      watch ? '继续跟车' : order ? '看这批货' : '暂无补货');
+    showProgress(phase);
+    place();
+  }
+
+  function updatePortrait(factory, parcel) {
+    const shop = $('shopCardPortrait'), plant = $('factoryCardPortrait');
+    shop.hidden = factory;
+    plant.hidden = !factory;
+    if (!factory) {
+      if (!shop.hasAttribute('src')) shop.src = shop.dataset.src;
+      return;
+    }
+    const density = parcel.density ?? 'low';
+    if (plant.dataset.density === density) return;
+    plant.dataset.density = density;
+    const ctx = plant.getContext('2d');
+    ctx.clearRect(0, 0, plant.width, plant.height);
+    const thumbnail = {
+      scale: 3.5, onScreen: () => true, trace: MapView.prototype.trace,
+      project: (x, y, z) => ({x: 190 + 3.5*(.82*x+.68*(y-32)),
+        y: 149 + 3.5*(-.42*x+.54*(y-32)-.87*z)})
+    };
+    IndustrialAssets.draw(thumbnail, ctx, (x,y,z) => ({x,y,z}), density);
+  }
+
+  function updateFactory(parcel, entity, reason) {
+    const id = cityEconomy.lots.get(parcel.id);
+    const {orders, accounts} = cityEconomy.state;
+    const relevant = Object.values(orders).filter(order => order.route && (order.buyer === id || order.seller === id));
+    const pending = relevant.findLast(order => order.status === 'reserved');
+    const order = pending ?? relevant.findLast(order => order.status === 'delivered');
+    displayed = order && {order};
+    const {period} = entity;
+    const raw = entity.stock.raw?.quantity ?? 0, goods = entity.stock.food?.quantity ?? 0;
+    const committed = entity.stock.food?.reserved ?? 0;
+    panel.dataset.phase = '';
+    text('shopCardTitle', entity.name || Districts.description(parcel).name);
+    text('shopCardStatus', entity.suspended ? '暂缓采购与生产' :
+      !state.traffic.access.has(parcel.id) ? '厂区入口待接通' : committed ? '成品待交付' :
+      raw ? '原料已入库' : goods ? '成品可销售' : '等待原料到厂');
+    const other = order && accounts[order.buyer === id ? order.seller : order.buyer];
+    text('shopCardSource', order ? (order.buyer === id ? '原料采购' : other?.type === 'outside' ? '对外销售' : '给商店供货') +
+      ' · '+(other?.name || '外地市场')+' · '+order.quantity+' 件' : reason);
+    text('shopCardStockLabel', '成品库存');
+    text('shopCardStock', goods+' 件');
+    text('shopCardProfit', signed(period.sales - period.cost - period.expenses));
+    text('shopCardCash', money(entity.cash - entity.reservedCash));
+    shelf.forEach((cell, index) => cell.toggleAttribute('data-full', goods > index));
+    text('shopCardBusiness', '原料 '+raw+' 件 · 可售成品 '+(goods-committed)+' 件');
+    trackButton.disabled = !order;
+    text('shopCardTrack', order ? '定位订单' : '暂无订单');
+    if (!$('shopCardDetails').hidden) renderLedger(id, parcel, entity, '', reason);
+    place();
+  }
+
+  function renderFactoryTrade(statement, entity) {
+    const {bought, production, local, exported, shops} = statement;
+    const raw = entity.stock.raw, goods = entity.stock.food;
+    const trade = ({quantity, amount}) => quantity+' 件 · '+money(amount);
+    const stock = item => (item?.quantity ?? 0)+' 件 · '+money(item?.cost ?? 0);
+    text('factoryLedgerNote', '原料签收入库，投入生产后转为成品。交付完成才确认销售。');
+    text('factoryLedgerBought', trade(bought));
+    text('factoryLedgerProduced', production.input+' 件 → '+production.output+' 件');
+    text('factoryLedgerLocal', trade(local));
+    text('factoryLedgerCustomers', [...shops].map(([id, total]) =>
+      (cityEconomy.state.accounts[id]?.name || '商店')+' '+total.quantity+' 件').join(' · ') || '—');
+    text('factoryLedgerExport', trade(exported));
+    text('factoryLedgerRaw', stock(raw));
+    text('factoryLedgerGoods', stock(goods));
+    text('factoryLedgerReserved', (goods?.reserved ?? 0)+' 件 / '+((goods?.quantity ?? 0)-(goods?.reserved ?? 0))+' 件');
+  }
+
+  function showLedgerPage(page) {
+    ledgerPage = page;
+    for (const button of panel.querySelectorAll('[data-shop-ledger]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.shopLedger === page));
+    }
+    const factory = panel.dataset.kind === 'factory';
+    $('shopLedgerTrade').hidden = page !== 'trade' || factory;
+    $('factoryLedgerTrade').hidden = page !== 'trade' || !factory;
+    const trade = panel.querySelector('[data-shop-ledger="trade"]');
+    const label = factory ? '生产与销售' : '进货与销售';
+    if (trade.textContent !== label) trade.textContent = label;
+    $('shopLedgerProfit').hidden = page !== 'profit';
+    $('shopLedgerTax').hidden = page !== 'tax';
+    $('shopLedgerPeriod').hidden = page === 'tax';
+  }
+
+  function renderLedger(id, parcel, entity, phase, reason) {
+    const previous = previousMonth && ledgerPage !== 'tax' && !!entity.report;
+    const statement = CityEconomy.enterpriseStatement(cityEconomy.state, id, previous);
+    const {period} = statement;
+    const changePeriod = $('shopLedgerPrevious');
+    changePeriod.disabled = !entity.report;
+    changePeriod.setAttribute('aria-pressed', String(previous));
+    text('shopLedgerPrevious', previous ? '回到本期' : '看上次月结');
+    text('shopLedgerMonth', '第 '+statement.month+' 月 · '+(previous ? '已结算' : '进行中'));
+
+    const factory = entity.type === 'factory';
+    if (ledgerPage === 'trade' && factory) {
+      renderFactoryTrade(statement, entity);
+      return;
+    }
+
+    if (ledgerPage === 'trade') {
+      const detail = phase === 'unloading' ? '货已到店，完成卸货后入库并付款。' :
+        phase === 'waiting' || phase === 'transit' ? '下单先预留货款，卸货完成才入库并实付。' :
+        period.missingStock ? '居民到店遇到缺货，记为未成交。' : reason;
+      text('shopLedgerTradeNote', detail);
+      text('shopLedgerBought', statement.bought.quantity+' 件 · '+money(statement.bought.amount));
+      text('shopLedgerSold', statement.sold.quantity+' 件 · '+money(statement.sold.amount));
+      text('shopLedgerLost', period.missingStock+' 次');
+      text('shopLedgerStockCost', money(statement.stockCost));
+      text('shopCardWholesale', money(CityEconomyRuntime.prices.wholesale));
+      text('shopCardRetail', money(CityEconomyRuntime.prices.retail));
+      return;
+    }
+
+    if (ledgerPage === 'profit') {
+      const categories = period.expensesByCategory ?? {};
+      const names = { rent: '租金', wage: '工资', freight: '运费' };
+      const breakdown = Object.entries(categories).map(([key, amount]) => (names[key] || '其他')+' '+money(amount));
+      const unspecified = period.expenses - Object.values(categories).reduce((sum, amount) => sum + amount, 0);
+      if (unspecified > 0) breakdown.push('无分项记录 '+money(unspecified));
+      const profit = period.sales - period.cost - period.expenses;
+      const area = Math.max(1, Districts.area(parcel));
+      text('shopLedgerProfitNote', profit < 0 ? '销售额低于已售成本和经营费用。' :
+        '库存随采购占用现金，卖掉的货才结转成本。');
+      text('shopCardSales', money(period.sales));
+      text('shopCardCost', money(period.cost));
+      text('shopCardExpenses', money(period.expenses));
+      text('shopLedgerExpenseDetail', breakdown.join(' · ') || '—');
+      text('shopLedgerNet', signed(profit));
+      text('shopLedgerCash', money(entity.cash));
+      text('shopLedgerReserved', money(entity.reservedCash));
+      text('shopLedgerAvailable', money(entity.cash - entity.reservedCash));
+      text('shopLedgerUnpaidBills', money(statement.unpaidBills));
+      text('shopCardRentLabel', factory ? '厂房月租' : '铺面月租');
+      text('shopCardAssetsLabel', factory ? '厂房与设备估价' : '铺面与设备估价');
+      text('shopCardRent', money(CityEconomyRuntime.monthlyRent[entity.type]));
+      text('shopCardAssets', money(area * (factory ? 12000 : 8000)) + ' / ' + money(area * (factory ? 6000 : 1500)));
+      return;
+    }
+
+    const describeTax = detail => detail ?
+      '计提 '+money(detail.assessed)+' · 实缴 '+money(detail.paid)+' · 入市库 '+money(detail.local) :
+      entity.report ? '旧档保留累计实缴' : '等待首次月结';
+    const {city} = statement;
+    text('shopLedgerTaxNote', '税款在月结时实缴，地方分成到账后进入市库。');
+    text('shopLedgerVatFlow', money(entity.period.outputVat)+' / '+money(entity.period.inputVat));
+    text('shopLedgerVatCredit', money(statement.credit));
+    text('shopLedgerLoss', money(statement.loss));
+    text('shopLedgerVat', describeTax(statement.lastTaxes?.vat));
+    text('shopLedgerIncome', describeTax(statement.lastTaxes?.incomeTax));
+    const prefix = factory ? '本厂' : '本店';
+    text('shopLedgerLocalLabel', prefix+'累计入市库');
+    text('shopLedgerPaidLabel', prefix+'累计实缴');
+    text('shopLedgerDueLabel', prefix+'当前欠税');
+    text('shopLedgerPaid', money(statement.paidTaxes));
+    text('shopLedgerDue', money(statement.unpaidTaxes));
+    text('shopLedgerLocal', money(statement.localTaxes));
+    text('shopLedgerCityMonth', (city.month ? '最近结算 · 第 '+city.month+' 月' : '尚未月结')+' · 先付养护，再算可建额度');
+    text('shopLedgerCityTax', money(city.tax));
+    text('shopLedgerCityReceived', money(city.received));
+    text('shopLedgerMaintenance', money(city.maintenance));
+    text('shopLedgerConstruction', money(city.construction));
+    text('shopLedgerBuild', money(city.available));
+  }
+
+  function place() {
+    if (!selected || !view.w || !metrics.width) return;
+    const {width,height} = metrics;
+    const {point} = selected;
+    const anchor = view.project(point.x, point.y, World.height(point.x, point.y));
+    const padding = 12, right = view.w - width - padding;
+    const onMap = view.onScreen(anchor, -12);
+    const dock = !!watch || !onMap || view.w < width + 170;
+    const x = Math.round(dock ? Math.max(padding,right) : World.clamp(
+      anchor.x + width + 38 < view.w ? anchor.x + 34 : anchor.x - width - 34, padding, right));
+    const top = view.h > 430 ? 67 : 13;
+    const topAligned = dock || (panel.dataset.kind === 'factory' && !$('shopCardDetails').hidden);
+    const y = Math.round(topAligned ? top : World.clamp(anchor.y - 126, top, Math.max(top, view.h - 328)));
+    const inside = anchor.x >= x && anchor.x <= x + width && anchor.y >= y && anchor.y <= y + height;
+    const key = [x,y,Math.round(anchor.x),Math.round(anchor.y),!onMap || inside].join('/');
+    if (key === placement) return;
+    placement = key;
+    panel.style.left = x + 'px';
+    panel.style.top = y + 'px';
+    panel.style.setProperty('--shop-card-top', y + 'px');
+    leader.hidden = !onMap || inside;
+    if (!leader.hidden) {
+      const dx = World.clamp(anchor.x, x, x + width) - anchor.x;
+      const dy = World.clamp(anchor.y, y + 12, y + height - 10) - anchor.y;
+      leader.style.left = anchor.x + 'px';
+      leader.style.top = anchor.y + 'px';
+      leader.style.width = Math.hypot(dx,dy) + 'px';
+      leader.style.transform = 'rotate('+Math.atan2(dy,dx)+'rad)';
+    }
+  }
+
+  function frame() {
+    if (!watch || !selected) return;
+    const order = cityEconomy.state.orders[watch.id];
+    if (!order || watch.carrier !== state.traffic) { clear(); return; }
+    const {car, trip, phase} = delivery(order, selected.parcel.id, watch.car);
+    if (phase === 'delivered' || phase === 'cancelled') releaseCamera();
+    if (watch.camera && state.watchedCar !== car) state.watchedCar = car ?? null;
+    watch.car = car;
+    const route = phase === 'cancelled' ? null : car?.path ?? trip?.path ?? null;
+    if (state.economyRoute !== route) { state.economyRoute = route; dirty = true; }
+    if (watch.camera && car) {
+      const p = state.traffic.pose(car);
+      const key = [p.x,p.y,p.z,view.w,view.h,view.zoom,metrics.width].join('/');
+      if (watch.position !== key) {
+        watch.position = key;
+        view.center = {x: p.x, y: p.y};
+        view.orbitHeight = p.z;
+        const wide = view.w > metrics.width + 260;
+        view.pinCamera(p, {x: wide ? (view.w - metrics.width) * .58 : view.w * .43,
+          y: view.h * (wide ? .54 : .76)});
+        dirty = true;
+      }
+    }
+    if (panel.dataset.phase !== phase) CityEconomyUI.update();
+  }
+
+  return {init, update, frame, place, close, releaseCamera};
+})();
+
+</script>
+<script data-source="city-economy-ui.js">
+'use strict';
+
+const CityEconomyUI = (() => {
+  const amount = value => CityConstruction.amount(value) + ' 币';
+  const geometry = new WeakMap();
+
+  function text(id, content) {
+    const output = $(id);
+    if (output.textContent !== content) output.textContent = content;
+  }
+
+  function init() {
+    const entry = $('cityEconomyEntry');
+    const target = new URL('index.html', location.href);
+    if (!World.flat) target.searchParams.set('terrain', 'original');
+    if (eastDistrictReview || fourEdgesReview) target.searchParams.set('plain-review', plainReview);
+    if (!cityEconomyMode) target.searchParams.set('economy', '1');
+    entry.hidden = !cityEconomyAvailable;
+    entry.href = target.href;
+    entry.textContent = cityEconomyMode ? '返回自由建造' : '经营这座城';
+    $('cityBudget').hidden = !cityEconomy;
+    if (cityEconomy) {
+      ShopEconomyCard.init();
+      document.querySelector('.maplabel').textContent = '城市经营 · ' + (World.flat ? '平原' : '丘陵');
+    }
+    update();
+  }
+
+  function updateBudget() {
+    const economy = cityEconomy.state, budget = CityEconomy.budgetSummary(economy);
+    const month = economy.month;
+    text('cityBudgetPeriod', month ? '最近结算 · 第 ' + month + ' 月' : '等待第一个经营月结算');
+    text('cityBudgetReceived', amount(budget.received));
+    text('cityBudgetCommitted', amount(budget.paidOrCommitted));
+    text('cityBudgetAvailable', amount(budget.available));
+  }
+
+  function reason(entity, parcel, period, profit, stock) {
+    if (!state.traffic.access.has(parcel.id)) return '入口未接通，顾客或货车暂时无法到达';
+    const accounts = cityEconomy.state.accounts, id = cityEconomy.lots.get(parcel.id);
+    if (entity.suspended) return '连续两月现金紧张，暂停常规采购与生产';
+    if (entity.cash <= entity.reservedCash && entity.bills.length) return '现金紧张，还有到期支出待付';
+    if (entity.type === 'shop' && stock === 0) {
+      const orders = Object.values(cityEconomy.state.orders);
+      if (orders.some(order => order.buyer === id && order.status === 'reserved')) return '没有库存，正在等补货订单';
+      return '没有库存，正在等工厂补货';
+    }
+    if (entity.type === 'factory' && !entity.stock.raw?.quantity && stock === 0) return '原料未到，正在等厂区收货';
+    if (!period.sales) return entity.type === 'shop' ? '本期尚无销售，等待顾客' : '本期尚无销售，等待订单交付';
+    if (profit < 0) return period.expenses > period.cost ? '工资、租金和运费超过销售留下的金额' : '已售成本和当期支出超过销售额';
+    if (period.missingStock) return '有顾客到店时缺货，部分需求未成交';
+    if (accounts[id].taxDue.vat || accounts[id].taxDue.incomeTax) return '有税款等待后续现金支付';
+    return '按订单正常经营';
+  }
+
+  function showOrder(order) {
+    const sim = state.traffic;
+    const trip = sim.freightTrips.get(order.route);
+    const car = sim.cars.find(vehicle => cityEconomy.byVehicle.get(vehicle) === order.id);
+    const destination = trip?.b.id;
+    const p = car ? sim.pose(car) : sim.shopReceiving.get(destination)?.bay ?? trip?.b.point;
+    if (!p) { flash('这笔订单的原路线已改变'); return; }
+    manualCamera();
+    view.center = { x: p.x, y: p.y };
+    view.orbitHeight = p.z ?? World.height(p.x,p.y);
+    view.zoom = Math.max(4, view.zoom);
+    state.parcelRouteShown = false;
+    state.highlight = trip?.path ?? null;
+    cameraChanged();
+    flash(car ? '已定位在途货车' : '已定位订单目的地');
+  }
+
+  function updateEnterprise() {
+    const parcel = state.parcels.find(p => p.id === state.inspectedLot);
+    const entity = cityEconomy.accountFor(parcel);
+    if (state.mode !== 'look' || state.gateOptions || !entity || entity.type === 'resident') {
+      ShopEconomyCard.update();
+      return;
+    }
+    const period = entity.period, profit = period.sales - period.cost - period.expenses;
+    const stock = entity.stock.food?.quantity ?? 0;
+    ShopEconomyCard.update(parcel, entity, reason(entity, parcel, period, profit, stock));
+  }
+
+  function updateQuote() {
+    const output = $('cityConstructionQuote');
+    const road = state.draftRoad;
+    const building = ['road','bridge','ramp'].includes(state.mode);
+    output.hidden = !building || !road || !!state.invalid;
+    if (output.hidden) return;
+    let quote = geometry.get(road);
+    if (!quote || quote.roads !== state.roads || quote.count !== state.roads.length) {
+      const after = state.edgeConstruction?.roads ??
+        [...state.roads, road, ...state.extraDrafts.filter(r => r !== road)];
+      quote = { ...CityConstruction.quote(state.roads, after), roads: state.roads, count: state.roads.length };
+      geometry.set(road, quote);
+    }
+    const shortage = Math.max(0, quote.price - CityEconomy.budgetSummary(cityEconomy.state).available);
+    text('cityConstructionQuote','造价 '+amount(quote.price)+' · 新增养护 '+amount(quote.addedMaintenance)+'/月'+
+      (shortage ? ' · 还差 '+amount(shortage) : ''));
+  }
+
+  function update() {
+    if (!cityEconomy) return;
+    updateBudget();
+    updateEnterprise();
+    updateQuote();
+    const road = state.mode === 'look' && state.inspectedRoad;
+    $('cityRoadAsset').hidden = !road;
+    if (road) {
+      const value = CityConstruction.asset(road);
+      text('cityRoadAsset', '重建估价 '+amount(value.price)+' · 养护 '+amount(value.maintenance)+'/月');
+    }
+  }
+
+  return { init, update, showOrder };
+})();
+
+</script>
 <script data-source="app.js">
 'use strict';
 const $=id=>document.getElementById(id);
@@ -19194,7 +20932,6 @@ const state={timed:false,priorities:{},stopSigns:{},signalPlans:{},laneRules:[],
 const initialIds=state.roads.map(r=>r.id);
 let fullMapStore=null,fullMapReady=false;
 const expansionMode=new URLSearchParams(location.search).get('experiment')==='regions';
-const challengeMode=World.flat&&!World.extended&&new URLSearchParams(location.search).get('challenge')==='bottleneck';
 const valleyMode=new URLSearchParams(location.search).has('valley');
 const rampGalleryMode=new URLSearchParams(location.search).has('ramp-gallery');
 const rampDemoMode=new URLSearchParams(location.search).has('ramp-demo');
@@ -19218,16 +20955,130 @@ const signalDemo=pairedDemo||groupDemo||fourWayDemo&&signalExample==='stages';
 const junctionPreset=junctionDemo&&new URLSearchParams(location.search).get('demo');
 const hillsSample=new URLSearchParams(location.search).get('hill-work');
 const hillsReview=['fast-edge-rebuild','fast-edge-entry','fast-edge-practice','fast-edge-merge','fast-edge-add','64-edge-merge','64-edge-add','64-edge-practice','64-edge-demo','33-player','integrated-roads','88-split','88-aux','33-split','33-aux','homes','districts','density','home-density','shop-density','industry-density','industry-mixed','zone-brush','frontage','detours','lot-trips','river','river-start','diagonal','diagonal-freight','diagonal-start'].includes(hillsSample)&&!World.extended;
-const terrainStorageKey=challengeMode?'lingjian.challenge.bottleneck.v1':hillsReview?'lingjian.hills.central.'+hillsSample+'.v1':expansionMode?'lingjian.region-experiment.v1':fourWayDemo&&signalExample==='paired'?'lingjian.crossroads.paired.v1':fourWayDemo&&signalExample==='stages'?'lingjian.crossroads.stages.v1':nearbyDemo?'lingjian.crossroads.nearby.v1':fourWayDemo?(footbridgeDemo?'lingjian.crossroads.footbridges.v1':tuneDemo?'lingjian.crossroads.tune.v1':groupDemo?'lingjian.crossroads.group.v1':signalDemo?'lingjian.crossroads.signals.v1':parallelDemo?'lingjian.crossroads.parallel.v1':'lingjian.crossroads.v1'):corridorStarter?'lingjian.stacked-ground.v1':junctionDemo?('lingjian.junction.'+(junctionPreset==='signal'?'signal.':junctionPreset==='stop'?'stop.':'')+'v1'):corridorWalk?'lingjian.stacked-walk.v1':corridorForward?'lingjian.stacked-forward.v1':corridorReview?'lingjian.stacked-review.v1':corridorMode?'lingjian.stacked-corridor.v1':shanghaiGalleryMode?'lingjian.shanghai-gallery':rampGalleryMode?'lingjian.ramp-gallery':rampDemoMode?'lingjian.ramp-demo':valleyMode?'lingjian.valley.v5':narrowingMode?'lingjian.narrowing.v1':roadExampleMode?'lingjian.road-example.v1':'lingjian.hills.v3';
+const terrainStorageKey=hillsReview?'lingjian.hills.central.'+hillsSample+'.v1':expansionMode?'lingjian.region-experiment.v1':fourWayDemo&&signalExample==='paired'?'lingjian.crossroads.paired.v1':fourWayDemo&&signalExample==='stages'?'lingjian.crossroads.stages.v1':nearbyDemo?'lingjian.crossroads.nearby.v1':fourWayDemo?(footbridgeDemo?'lingjian.crossroads.footbridges.v1':tuneDemo?'lingjian.crossroads.tune.v1':groupDemo?'lingjian.crossroads.group.v1':signalDemo?'lingjian.crossroads.signals.v1':parallelDemo?'lingjian.crossroads.parallel.v1':'lingjian.crossroads.v1'):corridorStarter?'lingjian.stacked-ground.v1':junctionDemo?('lingjian.junction.'+(junctionPreset==='signal'?'signal.':junctionPreset==='stop'?'stop.':'')+'v1'):corridorWalk?'lingjian.stacked-walk.v1':corridorForward?'lingjian.stacked-forward.v1':corridorReview?'lingjian.stacked-review.v1':corridorMode?'lingjian.stacked-corridor.v1':shanghaiGalleryMode?'lingjian.shanghai-gallery':rampGalleryMode?'lingjian.ramp-gallery':rampDemoMode?'lingjian.ramp-demo':valleyMode?'lingjian.valley.v5':narrowingMode?'lingjian.narrowing.v1':roadExampleMode?'lingjian.road-example.v1':'lingjian.hills.v3';
+const freePlain=World.flat&&!World.extended&&terrainStorageKey==='lingjian.hills.v3';
+if(freePlain)World.openFreePlain();
+const plainReview=freePlain?new URLSearchParams(location.search).get('plain-review'):null;
+const fourEdgesReview=plainReview==='four-edges';
+const eastDistrictReview=plainReview==='east-district';
 const zoningRouteReview=hillsSample==='zone-brush'&&new URLSearchParams(location.search).get('focus')==='routes';
 const eastLoopReview=hillsSample==='industry-mixed'&&new URLSearchParams(location.search).get('focus')==='east-loop';
 const movedGatesReview=hillsSample==='industry-mixed'&&new URLSearchParams(location.search).get('focus')==='moved-gates';
-const storageKey="lingjian.friends.v1."+(World.flat?terrainStorageKey+".flat":terrainStorageKey)+(zoningRouteReview?".routes":eastLoopReview?".east-loop":movedGatesReview?".moved-gates":"");
+const normalStorageKey=(document.documentElement.dataset.savePrefix??'')+(World.flat?terrainStorageKey+'.flat':terrainStorageKey)+(eastDistrictReview?'.east-district':fourEdgesReview?'.four-edges':zoningRouteReview?'.routes':eastLoopReview?'.east-loop':movedGatesReview?'.moved-gates':'');
+const cityEconomyAvailable=typeof CityEconomyRuntime!=='undefined'&&!World.extended&&!hillsReview&&!valleyMode&&!expansionMode&&
+  !rampGalleryMode&&!rampDemoMode&&!shanghaiGalleryMode&&!roadExampleMode&&!corridorMode&&!fourWayDemo;
+const cityEconomyMode=cityEconomyAvailable&&new URLSearchParams(location.search).get('economy')==='1';
+const storageKey=normalStorageKey+(cityEconomyMode?'.economy.v1':'');
+let cityEconomy=null, savedEconomy=null, economySaveTimer=null;
+const cityBuildHistory=new WeakMap(), cityHistorySteps=new WeakMap();
+
+function saveRecords(raw, economy=cityEconomyMode){
+  const records=JSON.parse(raw);
+  if(!economy)return {map:records,economy:null};
+  if(records?.version!==1||!CityConstruction.checkRecord(records.economy))throw Error('invalid economy save');
+  return records;
+}
+
+function serializedMap(){
+  const map=snapshot();
+  return JSON.stringify(cityEconomyMode?{version:1,map,economy:cityEconomy?.state}:map);
+}
+
+function scheduleEconomySave(){
+  if(economySaveTimer||mapSaveBlock)return;
+  economySaveTimer=setTimeout(()=>{
+    economySaveTimer=null;
+    if(cityEconomy)save();
+  },100);
+}
+
+function economyDraftPoint(point){
+  if(!point)return null;
+  const {r,...geometry}=point;
+  return {...geometry,...(r?{roadId:r.id}:{})};
+}
+
+function saveEconomyDraft(){
+  if(!cityEconomy||!['road','bridge','ramp'].includes(state.mode))return;
+  const manual=state.manualBridge;
+  cityEconomy.state.draft={
+    mode:state.mode,shape:state.shape,height:state.roadHeight,
+    points:state.points.map(economyDraftPoint),cursor:economyDraftPoint(state.cursor),
+    controls:Object.fromEntries(['layout','structure','lift','ra','rb','rampPreset','rampLanes'].map(id=>[id,$(id)?.value])),
+    ...(manual?{manual:{height:manual.height,legs:manual.legs.map(leg=>({...leg,
+      start:economyDraftPoint(leg.start),end:economyDraftPoint(leg.end)}))}}:{})
+  };
+  save();
+}
+
+function restoreEconomyDraft(){
+  const draft=cityEconomy?.state.draft;
+  if(!draft||!['road','bridge','ramp'].includes(draft.mode)||!Array.isArray(draft.points)||
+    !draft.points.every(p=>p&&World.within(p)))return;
+  const restorePoint=p=>{
+    if(!p||!World.within(p))return null;
+    const {roadId,...geometry}=p,r=state.roads.find(road=>road.id===roadId);
+    return {...geometry,...(r?{r}:{})};
+  };
+  changeMode(draft.mode);
+  for(const [id,value] of Object.entries(draft.controls||{}))if($(id)&&value!=null)$(id).value=value;
+  state.shape=draft.shape;state.roadHeight=draft.height||0;
+  if(draft.manual)state.manualBridge={...draft.manual,legs:draft.manual.legs.map(leg=>({...leg,
+    start:restorePoint(leg.start),end:restorePoint(leg.end)}))};
+  state.points=draft.points.map(restorePoint);state.cursor=restorePoint(draft.cursor);
+  preview();updateUI();
+}
+
+function economyFunds(amount){
+  if(!cityEconomy||!amount)return true;
+  const available=CityEconomy.budgetSummary(cityEconomy.state).available;
+  if(!mapSaveBlock&&available>=amount)return true;
+  if(!mapSaveBlock)saveEconomyDraft();
+  flash(mapSaveBlock||'预算不足 · 还差 '+CityConstruction.amount(amount-available)+' 游戏币 · 草稿保留');
+  return false;
+}
+
+function authorizeEconomyRoads(roads){
+  return !cityEconomy||economyFunds(CityConstruction.quote(state.roads,roads).price);
+}
+
+function postEconomyRoads(roads,before){
+  if(!cityEconomy)return true;
+  const {price}=CityConstruction.quote(state.roads,roads);
+  if(!price)return true;
+  if(!economyFunds(price))return false;
+  const entry={project:'construction/'+(cityEconomy.state.sequence+1),amount:price};
+  if(!cityEconomy.record('construct',entry))return false;
+  if(before)cityBuildHistory.set(before,entry);
+  cityEconomy.state.draft=null;
+  return true;
+}
+
+function markEconomyHistory(records,current,undo){
+  if(!cityEconomy)return true;
+  const entry=cityBuildHistory.get(records);
+  if(entry&&(mapSaveBlock||!undo&&!economyFunds(entry.amount)))return false;
+  cityHistorySteps.set(records,{entry,current,undo});
+  return true;
+}
+
+function settleEconomySnapshot(records,target){
+  const step=cityHistorySteps.get(records);
+  if(!step)return postEconomyRoads(target.roads,history.at(-1));
+  cityHistorySteps.delete(records);
+  if(!step.entry)return true;
+  const {entry,undo,current}=step;
+  const ok=undo?cityEconomy.record('reverseConstruction',{project:entry.project}):
+    economyFunds(entry.amount)&&cityEconomy.record('construct',entry);
+  if(ok)cityBuildHistory.set(current,entry);
+  return ok;
+}
+
 if(World.flat)document.querySelector('.maplabel').textContent='平原自由建造';
 else{
   document.querySelector('.mapname h1').textContent='丘陵地带';
   document.title='岭间 · 丘陵道路沙盘';
-  $('guide').querySelector('summary').textContent='丘陵试玩路线';
+  $('valleyExample').href='index.html?terrain=original&valley=1';
   $('terrainSwitch').textContent='切换到默认平原';$('terrainSwitch').href='index.html';
   $('flatGuide').hidden=true;$('normalGuide').hidden=false;
   $('roadExampleReturn').textContent='返回我的丘陵地图';$('roadExampleReturn').href='index.html?terrain=original';
@@ -19365,7 +21216,7 @@ function unpack(data){
   return {roads,parcels,laneRules,laneArrows,ringFootbridges,priorities,signalPlans,stopSigns,timed:data.timed??valleyMode,signals:Array.isArray(data.signals)?data.signals.filter(s=>typeof s==='string'):[]};
 }
 let savedMapRaw,mapSaveBlock='',saveConflict=false;
-const recoveryEnabled=terrainStorageKey==='lingjian.hills.v3'&&!World.extended&&!challengeMode;
+const recoveryEnabled=terrainStorageKey==='lingjian.hills.v3'&&!World.extended;
 const saveJournalPrefix=storageKey+'.pending.';
 let saveJournal=null,latestJournalReady=false;
 const refreshSaveKey=storageKey+'.refresh';
@@ -19385,7 +21236,7 @@ function resumeRefreshSave(){
   let entry;
   try{entry=JSON.parse(sessionStorage.getItem(refreshSaveKey));}catch{return false;}
   if(typeof entry?.next!=='string'||entry.base!==savedMapRaw)return false;
-  try{unpack(JSON.parse(entry.next));}catch{return false;}
+  try{unpack(saveRecords(entry.next).map);}catch{return false;}
   navigator.locks.request(storageKey,()=>{
     if(saveRevision)return;
     if(localStorage.getItem(storageKey)!==entry.base){offerSavedRecovery();return;}
@@ -19411,14 +21262,13 @@ function journalSave(next){
   return journal;
 }
 function save(){
-  if(challengeMode)return;
   if(World.extended){
     if(fullMapReady)saveCandidate();
     return;
   }
   if(mapSaveBlock){
     if(saveConflict)try{
-      mapSaveBlock=journalSave(JSON.stringify(snapshot()))?
+      mapSaveBlock=journalSave(serializedMap())?
         '另一个窗口已更新存档。本页改动未保存，可在下次打开时选择恢复。':
         '另一个窗口已更新存档。本页最新改动无法保留，请勿关闭本页。';
       $('notice').textContent=mapSaveBlock;flashUntil=0;
@@ -19428,9 +21278,12 @@ function save(){
     }
     return;
   }
-  const unavailable=()=>flash('浏览器存储不可用，本次路网仅保留在页面中');
+  const unavailable=()=>{
+    if(cityEconomy)mapSaveBlock='经营档写入失败，经营已暂停。已保存的地图和账务仍保留。';
+    flash(mapSaveBlock||'浏览器存储不可用，本次路网仅保留在页面中');
+  };
   try{
-    const next=JSON.stringify(snapshot()),journal=journalSave(next);
+    const next=serializedMap(),journal=journalSave(next);
     const revision=++saveRevision;
     if(navigator.locks)rememberRefreshSave(next);
     const write=()=>{
@@ -19453,22 +21306,31 @@ function save(){
         clearSaveJournal(journal);localStorage.setItem(storageKey,next);
       }
       savedMapRaw=next;clearSaveJournal(journal);clearRefreshSave(next);
+      return true;
     };
     // Serialize the check/write across tabs where Web Locks is available.
     if(navigator.locks)return navigator.locks.request(storageKey,write).catch(unavailable);
-    write();
+    return write();
   }catch{unavailable();}
 }
 let loadWarning='',mapRaw=null;
 try{
-  if(!World.extended&&!challengeMode)savedMapRaw=localStorage.getItem(storageKey);
-  mapRaw=World.extended||rampDemoMode||challengeMode?null:savedMapRaw??(World.flat||hillsReview||expansionMode||fourWayDemo||corridorMode||valleyMode||roadExampleMode||rampGalleryMode||shanghaiGalleryMode?null:localStorage.getItem('lingjian.hills.v2')??localStorage.getItem('lingjian.hills.v1'));
+  if(!World.extended)savedMapRaw=localStorage.getItem(storageKey);
+  if((fourEdgesReview||eastDistrictReview)&&savedMapRaw===null&&localStorage.getItem(normalStorageKey)===null){
+    const loader=new URL('four-edges.html',location.href);
+    if(eastDistrictReview)loader.searchParams.set('district','east');
+    if(cityEconomyMode)loader.searchParams.set('economy','1');
+    mapSaveBlock='正在读取示例地图…';
+    location.replace(loader);
+  }
+  mapRaw=World.extended||rampDemoMode?null:savedMapRaw??(cityEconomyMode?localStorage.getItem(normalStorageKey):null)??
+    (World.flat||hillsReview||expansionMode||fourWayDemo||corridorMode||valleyMode||roadExampleMode||rampGalleryMode||shanghaiGalleryMode?null:localStorage.getItem('lingjian.hills.v2')??localStorage.getItem('lingjian.hills.v1'));
   if(mapRaw!==null){
-    const records=JSON.parse(mapRaw);
+    const {map:records,economy}=saveRecords(mapRaw,cityEconomyMode&&savedMapRaw!==null);
     if(expansionMode)World.setRegions(records.regions??1);
     Object.assign(state,unpack(records));
+    savedEconomy=economy;
   }
-  else if(challengeMode)Object.assign(state,BottleneckChallenge.map());
   else if(fourWayDemo){
     const map=nearbyDemo?nearbyJunctionScenario():fourWayJunctionScenario(parallelDemo,signalDemo,groupDemo,pairedDemo);
     if(footbridgeDemo){
@@ -19492,16 +21354,13 @@ try{
   if(mapRaw!==null)mapSaveBlock='无法读取本地路网。原存档已保留；本页在底图上的改动不会保存。';
   else loadWarning='无法读取本地路网，已打开底图';
 }
-const exampleRequests=challengeMode?BottleneckChallenge.requests():nearbyDemo?nearbyJunctionDemand():fourWayDemo?fourWayJunctionDemand(groupDemo||pairedDemo):corridorMode?stackedCorridorDemand(junctionDemo):narrowingMode?narrowingDemand():roadExampleMode?JSON.parse(JSON.stringify(ROAD_EXAMPLE.requests)):null;
+const exampleRequests=nearbyDemo?nearbyJunctionDemand():fourWayDemo?fourWayJunctionDemand(groupDemo||pairedDemo):corridorMode?stackedCorridorDemand(junctionDemo):narrowingMode?narrowingDemand():roadExampleMode?JSON.parse(JSON.stringify(ROAD_EXAMPLE.requests)):null;
 state.traffic=new Traffic(state.roads,state.parcels,exampleRequests,state.signals,state.laneRules,state.priorities,state.timed,state.laneArrows);
 state.traffic.signalPlans=state.signalPlans||{};state.traffic.stopSigns=state.stopSigns||{};
-if(challengeMode){
-  Object.assign(view,{top:true,center:{x:420,y:470},zoom:2.1});
-  state.markers=$('markers').checked=false;state.traffic.departureInterval=BottleneckChallenge.interval;
-  state.traffic.departureLimit=BottleneckChallenge.options.limit;
-  state.queuePlaceNames={[BottleneckChallenge.key]:'练习路口'};state.queueWatchPoints={[BottleneckChallenge.key]:{x:420,y:470,z:0}};
+if(cityEconomyMode&&!mapSaveBlock){
+  cityEconomy=new CityEconomyRuntime(state.traffic,state.roads,state.parcels,savedEconomy||undefined,scheduleEconomySave);
 }
-else if(fourWayDemo)state.traffic.departureInterval=nearbyDemo?5:2.8;
+if(fourWayDemo)state.traffic.departureInterval=nearbyDemo?5:2.8;
 else if(junctionDemo)state.traffic.departureInterval=1.8;
 if(typeof Walking!=='undefined'){
   state.walking=new Walking(state.roads,state.traffic.graph,state.traffic.signalPlans,state.traffic.signals,state.ringFootbridges);
@@ -19554,6 +21413,16 @@ if(roadExampleMode){
     document.querySelector('.maplabel').innerHTML='<i></i> 拥堵缩道';
     $('roadExampleHelp').textContent='右侧主线从三车道缩到两车道。跟车可看外侧车寻找空隙，点「匝道接头」可查看分流处路缘。';
   }
+}
+if(fourEdgesReview){
+  view.top=true;view.zoom=.53;view.center={x:800,y:500};
+  state.markers=false;$('markers').checked=false;
+  document.querySelector('.maplabel').textContent='四向续铺 · 独立试玩存档';
+}
+if(eastDistrictReview){
+  view.top=true;view.zoom=1.25;view.center={x:4550,y:770};
+  state.markers=false;$('markers').checked=false;
+  document.querySelector('.maplabel').textContent='东边新城区';
 }
 function flash(text){$('notice').textContent=mapSaveBlock?mapSaveBlock+' '+text:text;flashUntil=performance.now()+3500;}
 function refreshWalking(){
@@ -19763,6 +21632,7 @@ function finish(){
     if(pierDraft)plan.bridge.piers=[...pierDraft];
     const roads=[...state.roads.filter(r=>!plan.removed.has(r.id)),...plan.parts.map(p=>p.road)];
     const issue=constructionIssue(plan.bridge,roads);if(issue){flash(issue);return;}
+    if(!authorizeEconomyRoads(roads))return;
     const before=snapshot(),after=rampComponentRecords(plan);
     nextId=plan.nextId;resetDraft();applyNetworkEdit(before,after);
     if(!pending)flash('原路中段已架起，车道在地面和桥面连续');
@@ -19790,6 +21660,7 @@ function finish(){
     flash('请等行人下桥后再施工');return;
   }
   const before=snapshot(),oldGraph=state.traffic.graph;
+  if(!postEconomyRoads([...roads,r],before))return;
   if(stacked)clearStackDraft();
   nextId++;
   if(roads!==state.roads)state.roads=roads;
@@ -19872,6 +21743,10 @@ function pierChange(add){
   dirty=true;updateUI();
 }
 function applySnapshot(records,prepared=null,sectionOnly=false,transfers=null,access,affected=null){
+  if(cityEconomy){
+    prepared??=unpack(records);
+    if(!settleEconomySnapshot(records,prepared))return null;
+  }
   const selection=state.inspectedRoad?.id,oldGraph=state.traffic.graph;
   state.traffic.editHold.clear();
   state.traffic.shopEditHold?.clear();
@@ -20005,9 +21880,10 @@ function historyAction(undo){
     flash('请等行人下桥后再'+(undo?'撤销':'重做'));return;
   }
   if(rampEdit){
-    requestRampEdit(current,records,rampEdit,{from,to,records});
+    requestRampEdit(current,records,rampEdit,{from,to,records,undo});
     return;
   }
+  if(!markEconomyHistory(records,current,undo))return;
   from.pop();to.push(current);state.sectionEdit=null;
   const edit=typeof mapRemovalHistory==='undefined'?null:mapRemovalHistory.get(records);
   if(edit){
@@ -20021,6 +21897,7 @@ function historyAction(undo){
   }
 }
 function applyWhenClear(records,target=unpack(records)){
+  if(!cityHistorySteps.has(records)&&!authorizeEconomyRoads(target.roads))return null;
   const crossing=activeJunctionCrossings(),roadCrossing=activeRoadCrossings(),bridges=activeFootbridges();
   const junctionChanged=occupiedCrossingChanges(target,crossing);
   const changedRoadCrossings=roadCrossing.filter(g=>occupiedRoadCrossingChanges(target,[g]));
@@ -20147,6 +22024,7 @@ function updateCompass(){
   }
 }
 function updateUI(){
+  if(cityEconomy)CityEconomyUI.update();
   const building=['road','bridge','ramp'].includes(state.mode),bridge=state.mode==='bridge';
   if(expansionMode){
     $('mapExpansion').hidden=false;$('expandEast').disabled=!!pending;
@@ -20507,6 +22385,11 @@ canvas.addEventListener('pointerleave',()=>{if(!drag){if(!state.zonePlan?.ready)
 canvas.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);if(e.deltaY)zoom(Math.exp(-e.deltaY*.0014),p);},{passive:false});
 let terrainSettle;
 function manualCamera(continuous=false){
+  const watch=state.parcelJourney;
+  if(state.followCamera&&state.watchedCar===watch?.car&&watch?.car&&!watch.car.done){
+    $('resumeParcelCar').hidden=false;
+  }
+  if(cityEconomy)ShopEconomyCard.releaseCamera();
   view.assetReferencePerspective=0;
   state.lotTripReview=null;
   state.followWalk=false;
@@ -20546,11 +22429,11 @@ function zoom(f,p){
   manualCamera(!!p);
   const hit=p&&closestScreen(p.x,p.y);
   const height=hit?.distance<=12?hit.z:null;
-  const anchor=p&&view.ground(p.x,p.y,height),minZoom=expansionMode?Math.min(.72,1600/World.W):.72;
+  const anchor=p&&view.ground(p.x,p.y,height),minZoom=expansionMode?Math.min(.72,1600/World.W):freePlain?.5:.72;
   view.zoom=World.clamp(view.zoom*f,minZoom,view.maxZoom??(narrowingMode?14:6));
   if(anchor){const after=view.ground(p.x,p.y,height);view.center.x+=anchor.x-after.x;view.center.y+=anchor.y-after.y;}
   cameraChanged();}
-function cameraChanged(){view.dirty=true;state.cursor=null;preview();dirty=true;updateUI();}
+function cameraChanged(){view.dirty=true;if(!cityEconomy?.state.draft)state.cursor=null;preview();dirty=true;updateUI();}
 $('tools').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)b.dataset.mode==='bridge'?beginManualBridge():changeMode(b.dataset.mode);};
 bindPlanning();
 $('shapes').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;
@@ -20560,7 +22443,6 @@ $('shapes').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;
   const anchor=state.points[0];resetDraft();state.shape=b.dataset.shape;
   if(anchor&&!editingRoad())state.points=[anchor];preview();updateUI();};
 bindRoadTools();BuildAid.bind();bindValley();bindRampComponents();
-if(challengeMode)BottleneckChallenge.bind();
 $('cancelRampWork').onclick=()=>cancelRampEdit(pendingRampEdit?.scope.structure?'已取消调线，原线形继续通行':'已取消匝道改造，旧匝道继续通行');
 $('markers').onchange=()=>{state.markers=$('markers').checked;dirty=true;};
 $('expandEast').onclick=()=>{
@@ -20660,7 +22542,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,sele
     }else selectMapContextTab('remove');
     return;
   }
-  if(e.key==='Escape'){if(watchingLanes){toggleLaneDiagnosis(false);return;}if(drag?.type==='structure'){cancelStructureDrag();return;}if(endStructureEditor())return;if(drag?.type==='built-ramp'){clearBuiltRampDrag();return;}if(state.turnPicking){$('mapTurns').click();return;}if(state.laneArrowTool||mapContext.key){closeMapContext();return;}if(drag?.type==='shape'){cancelShapeDrag();return;}state.gateOptions=null;if(drag?.type==='zone'){drag=null;state.zonePreview=null;}if(drag?.type==='ramp-contact')drag=null;resetDraft();updateUI();}
+  if(e.key==='Escape'){if(watchingLanes){toggleLaneDiagnosis(false);return;}if(drag?.type==='structure'){cancelStructureDrag();return;}if(endStructureEditor())return;if(drag?.type==='built-ramp'){clearBuiltRampDrag();return;}if(state.turnPicking){$('mapTurns').click();return;}if(state.laneArrowTool||mapContext.key){closeMapContext();return;}if(drag?.type==='shape'){cancelShapeDrag();return;}if(cityEconomy&&!state.gateOptions&&ShopEconomyCard.close())return;state.gateOptions=null;if(drag?.type==='zone'){drag=null;state.zonePreview=null;}if(drag?.type==='ramp-contact')drag=null;resetDraft();updateUI();}
   if(e.key==='Enter'&&e.target===canvas&&state.mode==='zone'&&state.zonePlan){e.preventDefault();confirmZoning();return;}
   if(e.key==='Enter'&&e.target===canvas&&(state.manualBridge?!$('manualBridgeFinish').disabled:
     !$('finish').disabled&&(state.mode==='bridge'||freeRampMode())))finish();
@@ -20682,8 +22564,9 @@ function frame(now){
   if(!document.hidden&&view.w){
     if(view.screenPixelRatio!==(devicePixelRatio||1)){view.resize();cameraChanged();}
     const dt=lastFrame?Math.min((now-lastFrame)/1000,.15):0;
-    if(!state.paused&&dt){let left=dt*state.speed;while(left>.00001){const step=Math.min(.09,left);state.traffic.step(step);state.walking?.step(step,state.traffic);left-=step;}dirty=true;}
+    if(!state.paused&&dt){let left=dt*state.speed;while(left>.00001){const step=Math.min(.09,left);state.traffic.step(step);state.walking?.step(step,state.traffic);if(cityEconomy&&!mapSaveBlock)cityEconomy.advance(step,state.parcels,state.roads);left-=step;}dirty=true;}
     if(now-lastInspect>550){
+      if(cityEconomy)CityEconomyUI.update();
       if(state.inspectedLot)refreshInspection();
       if($('flowPanel').open&&state.inspectedRoad)showRoadTraffic(state.inspectedRoad);
       lastInspect=now;
@@ -20709,7 +22592,13 @@ function frame(now){
     if(updateNarrowingWatch)updateNarrowingWatch();
     if(state.walking)updateWalkingWatch();
     if(mapContext.tab==='vehicle'&&state.inspectedJunction)updateVehicleCycleReadout(state.inspectedJunction);
-    if(dirty||view.dirty||view.terrainRefining){if(view.dirty&&typeof placeMapContext==='function')placeMapContext();view.render(state);dirty=false;}
+    if(cityEconomy)ShopEconomyCard.frame();
+    if(dirty||view.dirty||view.terrainRefining){
+      if(view.dirty&&typeof placeMapContext==='function')placeMapContext();
+      view.render(state);
+      if(cityEconomy)ShopEconomyCard.place();
+      dirty=false;
+    }
     const cars=String(state.traffic.cars.length),passes=String(state.traffic.bridgePasses);
     if($('cars').textContent!==cars)$('cars').textContent=cars;if($('passes').textContent!==passes)$('passes').textContent=passes;
     if(flashUntil&&now>flashUntil){$('notice').textContent=mapSaveBlock;flashUntil=0;}
@@ -20800,7 +22689,7 @@ function offerSavedRecovery(){
   }).then(found=>{
     if(!found.length||mapSaveBlock)return;
     const available=[];
-    for(const item of found)try{item.records=JSON.parse(item.entry.next);item.recovered=unpack(item.records);available.push(item);}catch{}
+    for(const item of found)try{item.records=saveRecords(item.entry.next).map;item.recovered=unpack(item.records);available.push(item);}catch{}
     if(!available.length)return;
     list.replaceChildren();message.textContent='';
     $('save-recovery-current').textContent='当前地图：自建路 '+state.roads.filter(r=>r.built).length+' 段 · 地块 '+state.parcels.length+' 处。';
@@ -20834,6 +22723,9 @@ $('save-recovery-keep')?.addEventListener('click',()=>$('save-recovery')?.close(
 if(mapSaveBlock)$('notice').textContent=mapSaveBlock;
 else if(loadWarning)flash(loadWarning);
 if(!resumeRefreshSave())offerSavedRecovery();
+if(cityEconomy){restoreEconomyDraft();if(savedMapRaw===null)save();}
+if(typeof CityEconomyUI!=='undefined')CityEconomyUI.init();
+$('enterpriseMore')?.addEventListener('toggle',()=>{if(cityEconomy)CityEconomyUI.update();});
 requestAnimationFrame(frame);
 
 </script>
@@ -22111,9 +24003,14 @@ if(World.extended){
 </script>
 <script>
 $('keepMap').onclick=async()=>{
-  const expected=JSON.stringify(snapshot());
-  await save();
-  if(!mapSaveBlock&&savedMapRaw===expected)flash('地图已保存，下次用这个浏览器打开即可继续');
+  while(true){
+    const revision=saveRevision+1;
+    if(await save()){
+      flash('地图已保存，下次用这个浏览器打开即可继续');
+      return;
+    }
+    if(mapSaveBlock||saveRevision<=revision)return;
+  }
 };
 </script><script>
 (()=>{

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-save-prefix="lingjian.friends.v1."><head><meta charset="utf-8"><meta name="lingjian-release" content="9"><meta name="lingjian-feedback-endpoint" content=""><meta name="lingjian-feedback-form" content="https://lilac-fold-f53.notion.site/422e6b6e420e81bcade9d813ff821c24?pvs=105"><style>#playtest-feedback{max-width:min(36rem,calc(100vw - 3rem));width:100%;border:1px solid #b2c3ad;border-radius:.8rem;padding:1rem 1.2rem;background:#f9faef;color:#263c32}#playtest-feedback::backdrop{background:#25372977}#feedback-form{display:grid;gap:.65rem}#feedback-fields:not([hidden]){display:grid;gap:.65rem}#feedback-form-link:not([hidden]){display:inline-flex;align-items:center;padding:.4rem .7rem;background:#305235;color:#fff;border-radius:.35rem}#feedback-form h2,#feedback-form p{margin:0}#feedback-message{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;resize:vertical}#feedback-status{min-height:1.2em;font-weight:650}.feedback-actions{display:flex;justify-content:flex-end;gap:.5rem}</style>
+<html lang="zh-CN" data-save-prefix="lingjian.friends.v1."><head><meta charset="utf-8"><meta name="lingjian-release" content="10"><meta name="lingjian-feedback-endpoint" content=""><meta name="lingjian-feedback-form" content="https://lilac-fold-f53.notion.site/422e6b6e420e81bcade9d813ff821c24?pvs=105"><style>#playtest-feedback{max-width:min(36rem,calc(100vw - 3rem));width:100%;border:1px solid #b2c3ad;border-radius:.8rem;padding:1rem 1.2rem;background:#f9faef;color:#263c32}#playtest-feedback::backdrop{background:#25372977}#feedback-form{display:grid;gap:.65rem}#feedback-fields:not([hidden]){display:grid;gap:.65rem}#feedback-form-link:not([hidden]){display:inline-flex;align-items:center;padding:.4rem .7rem;background:#305235;color:#fff;border-radius:.35rem}#feedback-form h2,#feedback-form p{margin:0}#feedback-message{box-sizing:border-box;width:100%;font:inherit;padding:.6rem;resize:vertical}#feedback-status{min-height:1.2em;font-weight:650}.feedback-actions{display:flex;justify-content:flex-end;gap:.5rem}</style>
 <style>
 .playtest-version{display:inline-flex;gap:.45em;align-items:center;white-space:nowrap;flex:none}#playtest-release{color:#e2efda;font-size:.8rem;font-variant-numeric:tabular-nums}@media(max-width:570px){body>header{height:auto;min-height:48px;padding-block:5px;gap:4px;flex-wrap:wrap}body>header .sim{gap:4px;flex-wrap:wrap}}#playtest-update:not([hidden]){display:inline-flex;align-items:center;gap:.3em;font-size:.8rem;font-weight:650;white-space:nowrap;color:#305235;background:#e1efd5;border:1px solid #b8cea9;border-radius:999px;padding:.15em .48em}
 #playtest-update i{height:.5em;width:.5em;border-radius:50%;background:currentColor;animation:playtest-update-dot 1.65s ease-in-out infinite}
@@ -11,7 +11,7 @@
  if(example==='four-edges'||example==='east-district')clean.searchParams.set('plain-review',example);
  if(url.searchParams.get('economy')==='1')clean.searchParams.set('economy','1');
  if(url.search!==clean.search)history.replaceState(null,'',clean.pathname+clean.search+url.hash);
-})();</script><link rel="stylesheet" href="style.css?v=release-9"></head>
+})();</script><link rel="stylesheet" href="style.css?v=release-10"></head>
 <body>
 <header><div class="brand"><span class="logo" aria-hidden="true">川</span><strong>岭间</strong><span class="divider"></span><span class="subtitle">道路与桥梁沙盘</span><span class="playtest-version"><span id="playtest-release">试玩版</span><span id="playtest-update" role="status" title="请先保存地图，再刷新此页载入新版本" hidden><i aria-hidden="true"></i>可更新</span></span></div>
 <div class="sim">
@@ -55,7 +55,26 @@
 <label for="rampArrivalLength">接入段长度 <output id="rampArrivalLengthOut">64 m</output></label>
 <input id="rampArrivalLength" type="range" min="12" max="150" value="64" disabled>
 </div><p id="rampComponentNote" role="status"></p><p id="rampHelp">点两端道路，中途可点空地定弯。两端都是快速路或高架时，第一端是参考主线。预览箭头指向行车方向。</p><button id="applyRamp" hidden>应用匝道改造</button><p id="rampEditHint" hidden></p></div>
-<div id="zoneOptions" hidden><div class="seg"><button data-zoning="front">沿街地块</button><button data-zoning="free">自由预留</button></div><div class="zone-types"><button data-zone="home">住宅</button><button data-zone="shop">商业</button><button data-zone="works">工业</button><button data-zone="erase">擦除</button></div><div id="zoneDensity" class="seg" role="group" aria-label="建筑密度"><button data-density="low">低密度</button><button data-density="medium">中密度</button><button data-density="high">高密度</button></div><div id="zoneSizes" class="seg" role="group" aria-label="占地方式"><button data-zone-size="auto" aria-pressed="true">自选范围</button><button data-zone-size="1x1" aria-pressed="false">1×1</button><button data-zone-size="2x2" aria-pressed="false">2×2</button><button data-zone-size="4x2" aria-pressed="false">4×2</button><button data-zone-size="3x3" aria-pressed="false">3×3</button></div><div class="seg" id="zoneBrushes"><button data-paint="box">框选</button><button data-paint="brush">涂刷</button><button data-paint="fill">填充</button></div><p id="zoneHint" role="status">拖出占地范围，松开后确认。</p></div>
+<div id="zoneOptions" hidden>
+  <div class="seg" role="group" aria-label="地块定位"><button type="button" data-zoning="front">沿街地块</button><button type="button" data-zoning="free">自由预留</button></div>
+  <div class="zone-types" role="group" aria-label="土地用途"><button type="button" data-zone="home">住宅</button><button type="button" data-zone="shop">商业</button><button type="button" data-zone="works">工业</button></div>
+  <div id="zoneDensity" class="zone-density-cards" role="group" aria-label="建筑密度">
+    <button type="button" data-density="low"><canvas width="150" height="108" aria-hidden="true"></canvas><strong>低密度</strong></button>
+    <button type="button" data-density="medium"><canvas width="150" height="108" aria-hidden="true"></canvas><strong>中密度</strong></button>
+    <button type="button" data-density="high"><canvas width="150" height="108" aria-hidden="true"></canvas><strong>高密度</strong></button>
+  </div>
+  <div id="zoneFootprints"><label id="zoneSizeLabel">占地</label>
+    <div id="zoneSizes" class="seg" role="group" aria-labelledby="zoneSizeLabel">
+      <button type="button" data-zone-size="auto" aria-pressed="true">自选范围</button><button type="button" data-zone-size="1x1" aria-pressed="false">1×1</button><button type="button" data-zone-size="2x2" aria-pressed="false">2×2</button><button type="button" data-zone-size="4x2" aria-pressed="false">4×2</button><button type="button" data-zone-size="3x3" aria-pressed="false">3×3</button>
+    </div>
+  </div>
+  <div class="zone-paint-cards" id="zoneBrushes" role="group" aria-label="画法">
+    <button type="button" data-paint="box"><canvas width="88" height="58" aria-hidden="true"></canvas>框选</button>
+    <button type="button" data-paint="brush"><canvas width="88" height="58" aria-hidden="true"></canvas>涂刷</button>
+    <button type="button" data-paint="fill"><canvas width="88" height="58" aria-hidden="true"></canvas>填充</button>
+    <button type="button" data-zone="erase"><canvas width="88" height="58" aria-hidden="true"></canvas>擦除</button>
+  </div><p id="zoneHint" role="status">拖出占地范围，松开后确认。</p>
+</div>
 <button id="cycleHit" hidden>切换捕捉目标 · Tab</button><button id="stackRoad" hidden>沿这条路架高架</button><button id="mapCenterTransfer" type="button" hidden>用现有内侧道接高架</button><button id="liftRoadSection" hidden>在路中选段起桥</button><button id="showTrip" hidden>查看行程路线</button><button id="signal" hidden>设置信号灯</button><button id="mapTurns" hidden>在地图连接车道</button><button id="followLotTrip" hidden>跟这趟车</button><output id="lotFollowStatus" aria-live="polite" hidden></output><button id="chooseGate" hidden>指定临街道路</button>
 <div id="ordinarySignalSettings" hidden><p id="ordinarySignalAxes"></p>
 <button id="usePairedSignals" type="button" hidden>切换为双向轮放</button>
@@ -88,13 +107,21 @@
 <div class="ramps"><label>起端引桥 <output id="raOut"></output><input id="ra" type="range" min="12" max="46" value="26"></label>
 <label>末端引桥 <output id="rbOut"></output><input id="rb" type="range" min="12" max="46" value="26"></label></div>
 <canvas id="profile" aria-label="地面与桥面侧视图"></canvas><small id="grade"></small></div>
-<div id="pierOptions" hidden><p id="pierInfo">点击一座玩家建造的桥，选中或拖动桥墩。</p><div class="row"><button id="addPier">增加桥墩</button><button id="delPier">移除选中墩</button></div></div>
+<div id="pierOptions" hidden>
+<figure id="pierSection" hidden><canvas width="320" height="134" aria-hidden="true"></canvas><figcaption></figcaption></figure>
+<p id="pierInfo" role="status">点击桥面或墩身。</p>
+<div class="row"><button id="addPier">增加桥墩</button><button id="delPier">移除选中墩</button></div></div>
 <div class="draft-console"><p id="draftInfo" role="status"></p><div class="row" id="draftButtons" hidden><button id="back">退一点</button><button id="finish" class="primary">确认落成</button></div></div></section>
 <details><summary>键盘与鼠标</summary><p>R 修路，B 架桥，V 切换俯视和斜视，Tab 切换重叠道路或吸附对象。WASD 平移，Q/E 转图，T/G 调俯仰。中键左右转动、上下俯仰，Shift＋中键平移。滚轮围绕光标缩放。左键点终点即铺设，右键退一点或结束续建。Page Up/Down 调标高（Mac 可用 Fn＋↑/↓）。Enter 确认，Esc 退一步或退出当前操作。空格暂停，1/2/3 切速度，Ctrl/⌘＋Z 撤销，加 Shift 重做。点路口中心选路口，按住 Shift 点可优先选车。</p></details>
 <details id="flowPanel"><summary>交通与改造对比</summary><label class="toggle"><input id="trafficOverlay" type="checkbox">显示各方向缓行路段</label><div class="row"><button id="baseline">记录原方案</button><button id="compare" disabled>复测改造</button></div><button id="locateQueue" type="button">定位当前排队</button><label class="toggle"><input id="timedDemand" type="checkbox">分时通勤与货运</label><p id="dayPeriod"></p><p id="trafficDetail"></p><p id="flowResult" role="status">两次测试均从空路网车流开始，重放同一批出行 180 秒。</p><div id="queueComparison" hidden></div></details>
 <details id="guide"><summary>地图与玩法</summary><p><a id="cityEconomyEntry" href="index.html?economy=1" hidden>经营这座城</a><a href="four-edges.html">四向续铺</a><a href="four-edges.html?district=east">东边新城区</a><a href="index.html">我的平原</a></p><p id="roadExampleHelp" hidden></p><a hidden id="roadExampleReturn" href="./">返回平地</a><p id="flatGuide" hidden></p><ol id="normalGuide"><li>选「修路」，在地图上点起点和终点。右键结束续建。</li><li>选「架桥」，点起点后用升降按钮调整下一段高度。铺完引桥后点「落成」。</li><li>道路完工会自动保存。下次用同一个浏览器打开此链接即可继续。</li></ol><label class="toggle"><input type="checkbox" id="markers" checked>显示参考点位</label></details>
 </aside>
 <div class="maparea"><canvas id="map" tabindex="0" aria-label="地图，点击选择或建造，拖动平移"></canvas>
+<div id="mapPierActions" hidden>
+  <button type="button" data-add-pier aria-label="在前跨增加桥墩" hidden>＋</button>
+  <button type="button" data-add-pier aria-label="在后跨增加桥墩" hidden>＋</button>
+  <button type="button" id="mapRemovePier" aria-label="移除选中墩" hidden>移除</button>
+</div>
 <button id="mapLotGate" type="button" hidden>调整出入口</button>
 <span id="shopCardLeader" aria-hidden="true" hidden></span>
 <aside id="shopEconomyCard" aria-labelledby="shopCardTitle" hidden>
@@ -350,15 +377,6 @@
   <div id="demoResult" role="status"></div>
 </section>
 <section id="rampGallery" hidden><label>组件 <select id="galleryCase"></select></label> <button id="galleryRun">从头跑</button> <button id="galleryPlayAll">依次跑六种</button><div id="galleryTrace" role="status"></div></section><div id="roadPalette" hidden></div><div id="connectDock" hidden><button id="snapQuick" type="button">道路吸附</button><span id="connectStatus" role="status"></span></div><button id="assistJump" hidden aria-controls="assistPanel">施工辅助 ⌖</button><button id="resumeParcelCar" type="button" hidden>继续跟这辆车</button><div id="narrowWatch" hidden><output id="narrowStatus"></output><div role="group" aria-label="缩道观察"><button id="watchClosingCar">跟一辆车</button><button id="showClosingLane">缩道口</button><button id="showRampEdge">匝道接头</button><button id="showGroundRamp">地面匝道口</button></div></div><div class="maplabel"><i></i> 青溪河谷</div>
-<section id="medianBridgeTray" aria-label="中央双向高架" hidden>
-  <strong>中央双向高架</strong>
-  <div class="seg"><button data-median-method="split">原道分流</button><button data-median-method="aux">另加辅助道</button></div>
-  <div class="seg"><button data-deck-lanes="1">桥面 1＋1</button><button data-deck-lanes="2">桥面 2＋2</button></div>
-  <label>桥面抬高 <input id="medianLift" type="number" min="1" step="1" value="12"> 米</label>
-  <label><input id="medianOffsetFeet" type="checkbox"> 单独选反向坡脚</label>
-  <output id="medianStatus" aria-live="polite"></output>
-  <button id="medianBack">退一点</button><button id="medianCancel">取消</button><button class="primary" id="medianFinish">落成高架</button>
-</section>
 <div id="constructionTray" hidden>
   <div id="roadActions">
     <div id="roadClasses" role="group" aria-label="道路类别">
@@ -378,21 +396,69 @@
     <button type="button" data-edge-return="merge" aria-pressed="false">并入外道</button>
     <button type="button" data-edge-return="add" aria-pressed="false">新增外道</button>
   </div>
-  <button id="startBankBridge" hidden>从当前路端逐段架桥</button><div id="bridgeAlignment" role="group" aria-label="逐段架桥" hidden>
-    <button id="medianFromBridge" type="button">从路中央起高架</button>
-    <button id="manualBridgeGuide" type="button">选桥下路</button>
-    <button id="manualBridgeSupport" type="button" title="切换桥墩的位置" hidden></button>
-    <div class="bridge-height">
-      <button id="manualBridgeLower" type="button" aria-label="降低下一点" title="Page Down">−</button>
-      <output id="manualBridgeHeight" aria-label="下一点标高">贴地</output>
-      <button id="manualBridgeRaise" type="button" aria-label="抬高下一点" title="Page Up">＋</button>
-      <button id="manualBridgeGround" type="button" title="下一点落到地面">贴地</button>
-    </div>
-    <output id="manualBridgeMeasure" aria-label="施工测量"></output>
-    <button id="manualBridgeBack" type="button">退一步</button>
-    <button id="manualBridgeFinish" type="button" class="primary">落成桥梁</button>
+  <div id="bridgeSections" hidden>
+    <div><canvas aria-hidden="true"></canvas><span><strong>桥下道路</strong><small></small></span></div>
+    <div><canvas aria-hidden="true"></canvas><span><strong>拟建高架</strong><small></small></span></div>
   </div>
-  <div id="rampQuick" role="group" aria-label="常用匝道组件" hidden><div class="choices free-ramp-choices" role="group" aria-label="自建主线匝道"><button data-free-ramp="direct-link">并入既有车道</button><button data-free-ramp="continuing-link">延续为新增车道</button><button id="freeRampOther" hidden>其他匝道工具</button></div><div class="choices terminal-ramp-choices" role="group" aria-label="地面路口匝道"><button data-terminal-preset="center-up">中央上匝</button><button data-terminal-preset="center-down">中央下匝</button><button data-terminal-preset="roadside-up">路侧上匝</button><button data-terminal-preset="roadside-down">路侧下匝</button><button data-terminal-preset="local-merge">信号路口上匝</button><button data-terminal-preset="aux-local">信号路口下匝</button><button data-terminal-preset="up-yield">右转让行上匝</button><button data-terminal-preset="down-yield">右转让行下匝</button></div></div>
+  <button id="startBankBridge" hidden>从当前路端逐段架桥</button>
+  <div id="bridgeAlignment" role="group" aria-label="逐段架桥" hidden>
+    <div class="bridge-route">
+      <button id="medianFromBridge" type="button">从路中央起高架</button>
+      <button id="manualBridgeGuide" type="button">选桥下路</button>
+      <button id="manualBridgeSupport" type="button" title="切换桥墩的位置" hidden></button>
+    </div>
+    <div class="bridge-profile" role="group" aria-label="下一段高度">
+      <button id="manualBridgeRaise" type="button" data-profile="up" title="Page Up">抬高</button>
+      <button id="manualBridgeHold" type="button" data-profile="deck">保持高度</button>
+      <button id="manualBridgeLower" type="button" data-profile="down" title="Page Down">降低</button>
+      <button id="manualBridgeGround" type="button" data-profile="ground" title="下一点落到地面">贴地</button>
+    </div>
+    <div class="bridge-readout"><output id="manualBridgeHeight" aria-label="下一点标高">贴地</output>
+      <output id="manualBridgeMeasure" aria-label="施工测量"></output>
+      <button id="manualBridgeBack" type="button">退一步</button>
+      <button id="manualBridgeFinish" type="button" class="primary">落成桥梁</button></div>
+  </div>
+  <section id="medianBridgeTray" aria-label="中央双向高架" hidden>
+    <div class="bridge-methods" role="group" aria-label="地面接法">
+      <button type="button" data-median-method="split"><canvas width="360" height="104" aria-hidden="true"></canvas><strong>原道分流</strong><small></small></button>
+      <button type="button" data-median-method="aux"><canvas width="360" height="104" aria-hidden="true"></canvas><strong>另加辅助道</strong><small></small></button>
+    </div>
+    <div class="bridge-profile" role="group" aria-label="在地图上选坡脚和桥面接点">
+      <button type="button" data-profile="up" data-median-station="0">起坡</button>
+      <button type="button" data-profile="deck" data-median-station="1">进入桥面</button>
+      <button type="button" data-profile="down" data-median-station="2">开始降坡</button>
+      <button type="button" data-profile="ground" data-median-station="3">落地</button>
+    </div>
+    <div class="bridge-readout">
+      <label>桥面抬高 <input id="medianLift" type="number" min="1" step=".5" value="12"> 米</label>
+      <label><input id="medianOffsetFeet" type="checkbox"> 单独选反向坡脚</label>
+      <button type="button" id="medianBack">退一步</button><button type="button" id="medianCancel">取消</button><button type="button" class="primary" id="medianFinish">落成高架</button>
+      <output id="medianStatus" aria-live="polite"></output>
+    </div>
+  </section>
+  <div id="rampQuick" aria-label="匝道施工" hidden>
+    <div class="ramp-card-options">
+      <div class="ramp-card-group" role="group" aria-label="出口接法"><strong>出口</strong>
+        <button type="button" data-ramp-exit="drop">原外道分出</button>
+        <button type="button" data-ramp-exit="aux">另加减速道</button>
+      </div>
+      <div class="ramp-card-group" role="group" aria-label="入口接法"><strong>入口</strong>
+        <button type="button" data-ramp-entry="merge" data-free-ramp="direct-link">加速后并入</button>
+        <button type="button" data-ramp-entry="add" data-free-ramp="continuing-link">延续成新增道</button>
+      </div>
+      <button id="rampTerminalCards" type="button" aria-controls="rampTerminalChoices" aria-expanded="false">地面接驳</button>
+      <div class="choices terminal-ramp-choices" id="rampTerminalChoices" role="group" aria-label="地面路口匝道"><button data-terminal-preset="center-up">中央上匝</button><button data-terminal-preset="center-down">中央下匝</button><button data-terminal-preset="roadside-up">路侧上匝</button><button data-terminal-preset="roadside-down">路侧下匝</button><button data-terminal-preset="local-merge">信号路口上匝</button><button data-terminal-preset="aux-local">信号路口下匝</button><button data-terminal-preset="up-yield">右转让行上匝</button><button data-terminal-preset="down-yield">右转让行下匝</button></div>
+    </div>
+    <div class="ramp-card-actions">
+      <span id="rampLaneSlot"></span>
+      <button id="foldRampCards" type="button" aria-expanded="true">收起图卡</button>
+      <button id="rampCycleLayer" type="button" hidden>切换道路 · Tab</button>
+      <button id="freeRampOther" type="button" hidden>自选参数</button>
+      <button id="rampCardBack" type="button">退一步</button>
+      <button id="rampCardFinish" type="button" class="primary">落成匝道</button>
+    </div>
+    <output id="rampCardStatus" aria-live="polite"></output>
+  </div>
 </div>
 <div id="roadClassLegend" role="group" aria-label="道路分类图例" hidden>
   <span data-road-key="street">普通道路</span><span data-road-key="express">城市快速路</span><span data-road-key="highway">高速公路</span>
@@ -3751,6 +3817,15 @@ const Districts = (() => {
     const door=doors.reduce((a,b)=>distance(a)<=distance(b)?a:b);
     return [asset.point(door.x,door.y,door.z),asset.point(door.x,.15,.04)];
   }
+  function walkEntrance(lot,drive,road,leaving=true){
+    if(!drive||!road)return null;
+    const mouth=drive.frontageGate,side=mouth.side;
+    if(!Walking.hasSide(road,side))return null;
+    const s=World.nearest(road,mouth).s;
+    const approach={x:mouth.x-mouth.dy*side*2.1,y:mouth.y+mouth.dx*side*2.1,z:mouth.z+.14};
+    const entry=[...lotDoor(lot,drive),approach];
+    return {id:road.id,s,side,entry:leaving?entry:entry.reverse()};
+  }
   function shopFootprints(lot,drive){
     const asset=fixedBuilding(lot,drive);
     return BuildingAssets.commercialBuildings(asset.density).map(({x,y,w,d})=>
@@ -3847,7 +3922,7 @@ const Districts = (() => {
     }
     ctx.restore();
   }
-  return {parts,landOverlaps,covers,polygonCovered,validTiles,directlyFronts,homeShape,remapGateAnchors,constructionThreatensHomeGate,lotDoor,shopFootprints,drawFixedBuilding,blocksHome,cell,span,moduleSizes,validSize,gateNames,gateMouth,blocksEntrance,fastRoadBlocksGate,drawGate,area,corners,overlaps,contains,projected,frontagePlots,accessChoices,types,key,parcel,locate,center,description,occupied,placeable,entrances,accesses,initial,draw};
+  return {parts,landOverlaps,covers,polygonCovered,validTiles,directlyFronts,homeShape,remapGateAnchors,constructionThreatensHomeGate,lotDoor,walkEntrance,shopFootprints,drawFixedBuilding,blocksHome,cell,span,moduleSizes,validSize,gateNames,gateMouth,blocksEntrance,fastRoadBlocksGate,drawGate,area,corners,overlaps,contains,projected,frontagePlots,accessChoices,types,key,parcel,locate,center,description,occupied,placeable,entrances,accesses,initial,draw};
 })();
 
 </script>
@@ -10064,7 +10139,10 @@ class MapView {
       const first=points[0],last=points.at(-1);
       if(Math.hypot(last.x-first.x,last.y-first.y)>52){
         const p=points[Math.floor(count/2)];
-        this.label(ctx,label,{x:p.x,y:p.y-20},12,color,'#264137');
+        const a=World.at(road,from),b=World.at(road,to);
+        const grade=100*Math.abs(b.z-a.z)/Math.max(1,to-from);
+        this.label(ctx,label+' · '+b.z.toFixed(1)+' m · '+grade.toFixed(1)+'%',
+          {x:p.x,y:p.y-20},11,color,'#264137');
       }
     }
     for(const [i,fraction] of road.piers.entries()){
@@ -10388,7 +10466,7 @@ class MapView {
         if(!this.top){
           const floor=r.pts.map(p=>this.project(p.x+3,p.y+5,World.height(p.x,p.y)));
           stroke(floor,'#43503f40',(width+4)*s);
-          for(const fraction of r.piers){
+          for(const fraction of typeof visiblePierFractions==='function'?visiblePierFractions(r):r.piers){
             const at=World.at(r,fraction*r.length),feet=World.supportFeet(r,fraction);
             const soffit=at.z-World.deckDepth(r),cap=r.portalHalfSpan?1.1:r.medianPier?1.3:0;
             for(const p of feet){
@@ -10413,7 +10491,7 @@ class MapView {
             const floor=base.map(p=>this.project(p.x+2,p.y+3,World.height(p.x,p.y)));
             ctx.lineCap='butt';stroke(floor,'#43503f36',width*s);
           }
-          for(const fraction of r.piers){
+          for(const fraction of typeof visiblePierFractions==='function'?visiblePierFractions(r):r.piers){
             const p=World.at(r,fraction*r.length);
             const bottom=this.project(p.x,p.y,World.height(p.x,p.y)),top=this.project(p.x,p.y,p.z-World.deckDepth(r));
             stroke([bottom,top],'#626b65',Math.max(2,3*s));
@@ -12496,90 +12574,7 @@ class MapView {
       }
       ctx.restore();
     }
-    if(state.zonePreview)for(const p of state.zonePreview)Districts.draw(this,ctx,p,false,false,true);
-    for(const {lot,gate,issue,traffic} of zonePlan?.entries??[]){
-      const terrain=gate?.pts[0].z;
-      const project=p=>this.project(p.x,p.y,terrain??World.height(p.x,p.y));
-      const ring=Districts.corners(lot).map(project);
-      ctx.save();
-      if(!issue&&gate){
-        ctx.globalAlpha=.84;
-        Districts.draw(this,ctx,lot,true,false,false,terrain,gate);
-        const road=this.frameRoads.get(gate.service);
-        if(road)Districts.drawGate(this,ctx,lot,gate,road,this.frameSections);
-        ctx.globalAlpha=1;
-      }
-      this.trace(ctx,ring);
-      ctx.closePath();
-      if(issue||!gate){ctx.fillStyle=issue?'#ae443b45':'#d9ad624a';ctx.fill();}
-      ctx.strokeStyle=issue?'#a93528':'#fdf3c2';
-      ctx.lineWidth=2;ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);
-      const gateLabels=[];
-      const center=Districts.center(lot),c=project(center);
-      if(gate&&!issue){
-        const yard=gate.industrialSite;
-        const links=yard&&yard.entry!==yard.exit?[[yard.entry,'进'],[yard.exit,'出']]:[[gate,yard?'进／出':'入口']];
-        for(const [drive,label] of links){
-          const a=this.project(drive.pts[0].x,drive.pts[0].y,drive.pts[0].z+.12);
-          const mouth=drive.frontageGate,b=this.project(mouth.x,mouth.y,mouth.z+.12);
-          const tint=label==='出'?'#85c8ff':'#b5edab';
-          this.trace(ctx,[a,b]);ctx.strokeStyle='#24463e';ctx.lineWidth=5;ctx.stroke();
-          this.trace(ctx,[a,b]);ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.stroke();
-          ctx.beginPath();ctx.arc(b.x,b.y,4,0,Math.PI*2);ctx.fillStyle=tint;ctx.fill();
-          ctx.strokeStyle='#24463e';ctx.lineWidth=1.5;ctx.stroke();
-          const dx=c.x-b.x,dy=c.y-b.y,length=Math.hypot(dx,dy);
-          const nx=length>1?dx/length:0,ny=length>1?dy/length:1;
-          gateLabels.push({
-            label,tint,road:drive.service,
-            from:{x:b.x+nx*8,y:b.y+ny*8},
-            at:{x:b.x+nx*34,y:b.y+ny*34}
-          });
-        }
-      }
-      for(const {enters,points} of traffic?.movements??[]){
-        const path=points.map(p=>this.project(p.x,p.y,p.z+.2));
-        const [a,b]=enters?path.slice(0,2):path.slice(1);
-        const angle=Math.atan2(b.y-a.y,b.x-a.x);
-        const position=enters?.26:.74;
-        const x=a.x+(b.x-a.x)*position,y=a.y+(b.y-a.y)*position;
-        const tip=World.clamp(Math.hypot(b.x-a.x,b.y-a.y)*.38,3,7);
-        this.trace(ctx,path);ctx.strokeStyle='#fff5df';ctx.lineWidth=5;ctx.stroke();
-        ctx.strokeStyle=enters?'#1b8255':'#2671c9';ctx.lineWidth=3;ctx.stroke();
-        ctx.beginPath();ctx.moveTo(x-tip*Math.cos(angle-.55),y-tip*Math.sin(angle-.55));ctx.lineTo(x,y);
-        ctx.lineTo(x-tip*Math.cos(angle+.55),y-tip*Math.sin(angle+.55));ctx.stroke();
-      }
-      const compact=gateLabels.length===2&&Math.hypot(
-        gateLabels[0].at.x-gateLabels[1].at.x,gateLabels[0].at.y-gateLabels[1].at.y)<118;
-      for(const {label,tint,road,from,at} of gateLabels){
-        const text=compact?label:label+' · '+state.traffic.roadName(road);
-        const half=Math.min(this.w/2,text.length*6+9);
-        const spot={x:World.clamp(at.x,half,this.w-half),y:World.clamp(at.y,14,this.h-14)};
-        this.trace(ctx,[from,spot]);ctx.strokeStyle='#24463e';ctx.lineWidth=1.5;ctx.stroke();
-        this.label(ctx,text,spot,11,tint,'#24463e');
-      }
-      const cut=traffic?.check?.cut;
-      if(cut){
-        const q=cut.point,p=this.project(q.x,q.y,q.z??World.height(q.x,q.y));
-        ctx.fillStyle='#9f3829';ctx.strokeStyle='#fff5df';ctx.lineWidth=2;
-        ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();ctx.stroke();
-        this.label(ctx,'断点',{x:p.x,y:p.y-16},12,'#9f3829');
-      }
-      const [w,d]=lot.size??[1,1];
-      const density=lot.density??'low';
-      const model=zoneModelNames[lot.type]?.[density];
-      const mouth=gate?.frontageGate;
-      const front=mouth?project(mouth):{x:c.x,y:c.y+1};
-      const dx=c.x-front.x,dy=c.y-front.y,length=Math.hypot(dx,dy)||1;
-      const normal={x:dx/length,y:dy/length};
-      const depth=Math.max(...ring.map(p=>(p.x-c.x)*normal.x+(p.y-c.y)*normal.y));
-      const distance=depth+18;
-      const label=issue?'不可放置':gate?(model??Districts.types[lot.type].name):'待接地面路';
-      this.label(ctx,label+' · '+w+'×'+d+' 格',{
-        x:World.clamp(c.x+normal.x*distance,92,this.w-92),
-        y:World.clamp(c.y+normal.y*distance,16,this.h-16)
-      },11,'#fff7dc',issue?'#8f3025':'#254f3f');
-      ctx.restore();
-    }
+    if(state.mode==='zone')ZoneCards.drawPreview(this,ctx,state,zonePlan);
     const centerDraft=state.draftRoad?.ramp?.centerAccess;
     if(centerDraft)for(const r of state.extraDrafts)this.road(ctx,r,true,!!state.invalid);
     if(edgeDraft && World.edgeJoins(edgeDraft).length)this.drawEdgeLanePreview(ctx,edgeDraft,renderRoads);
@@ -12628,6 +12623,7 @@ class MapView {
       this.drawRoadNoses(ctx,this.draftNoses);
       this.drawRoadNoses(ctx,this.draftNoses,true);
     }
+    drawRampCardMap(this,ctx);
     for(const {x,y,selected} of [...rampDraftHandles(),...builtRampHandles()]){
       ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.fillStyle=selected?'#ffca66':'#fff1cb';ctx.fill();
       ctx.strokeStyle='#31534c';ctx.lineWidth=2;ctx.stroke();
@@ -12709,13 +12705,7 @@ class MapView {
         this.label(ctx,name,this.project(x,y,World.height(x,y)+24),11,'#344d3c','#f0efdcde');
       }
     }
-    const editBridge=state.mode==='pier'?state.selectedBridge:state.mode==='bridge'&&!state.manualBridge&&state.points.length>=2?state.draftRoad:null;
-    if(editBridge){
-      const r=editBridge;
-      for(const [i,t] of r.piers.entries()){
-        const p=World.at(r,r.length*t),q=this.project(p.x,p.y,p.z);
-        ctx.fillStyle=i===state.pierIndex?'#c0773f':'#faf5d6';ctx.strokeStyle='#465c48';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q.x,q.y,6,0,7);ctx.fill();ctx.stroke();}
-    }
+    if(typeof drawPierEditor==='function')drawPierEditor(this,ctx);
     BuildAid.overlay(this,ctx,state);
     drawRampDraftDiagnostic(this,ctx);
     for(const p of state.points){
@@ -12916,33 +12906,45 @@ function constructionIssue(r,roads=state.roads,mark){
 }
 function planningControls(){
   const mode=state.mode,selected=state.inspectedRoad;
-  const drawing=mode==='road'||mode==='bridge',ramp=mode==='ramp';
+  const central=!!state.medianDraft,drawing=mode==='road'||mode==='bridge'||central,ramp=mode==='ramp';
   $('constructionTray').hidden=!(drawing||ramp);
   $('roadActions').hidden=!drawing||!!state.riseSource;
   $('rampQuick').hidden=!ramp;
-  $('roadClasses').hidden=editingRoad()||state.shape==='roundabout';
+  $('constructionTray').classList.toggle('drawing-ramp',ramp);
+  $('roadClasses').hidden=editingRoad()||mode==='road'&&state.shape==='roundabout';
+  $('shapes').hidden=central;
+  $('constructionTray').classList.toggle('central-bridge',central);
+  $('constructionTray').classList.toggle('drawing-bridge',!!state.manualBridge||central);
   for(const button of $('roadClasses').children){
     const chosen=button.dataset.roadClass===$('roadClass').value;
     button.setAttribute('aria-pressed',String(chosen));
   }
-  const picking=mode==='road'&&!state.riseSource;
-  const dock=mode==='bridge'&&window.innerWidth>=1040;
+  const picking=mode==='road'||!!state.manualBridge||central;
+  const dock=mode==='bridge'&&!picking&&window.innerWidth>=1040;
   const host=picking?$('roadLayoutShelf'):mode==='look'&&selected&&!selected.ramp&&$('mapRoadLayout')?$('mapRoadLayout'):dock?$('roadPalette'):$('layoutSlot');
-  $('roadSnapSlot').hidden=!picking||editingRoad();
-  $('roadPalette').hidden=!dock;$('roadLayoutShelf').hidden=!picking||state.shape==='bulldoze';
+  $('roadSnapSlot').hidden=!picking||central||editingRoad();
+  $('roadPalette').hidden=!dock;$('roadLayoutShelf').hidden=!picking||mode==='road'&&state.shape==='bulldoze';
   if($('layoutOptions').parentElement!==host)host.appendChild($('layoutOptions'));
   const lanes=World.layouts[$('layout').value];
   if($('layout').dataset.shown!==$('layout').value){
     $('forward').value=lanes[0];$('reverse').value=lanes[1];$('layout').dataset.shown=$('layout').value;
   }
   RoadPicker.sync(picking);
+  $('roadSettingsToggle').hidden=!(picking||(ramp||mode==='zone'||mode==='pier')&&window.innerWidth<=575);
   $('laneTitle').value=(lanes[0]+lanes[1])+' 车道';
   for(const b of document.querySelectorAll('[data-setting]')){
     const chosen=$(b.dataset.setting).value===b.dataset.value;
     b.classList.toggle('active',chosen);b.setAttribute('aria-pressed',chosen);
+    if(b.dataset.setting==='layout'){
+      const supported=['11','22'].includes(b.dataset.value);
+      b.hidden=central&&!supported;
+      if(central&&supported)b.dataset.deckLanes=b.dataset.value[0];
+      else delete b.dataset.deckLanes;
+      b.disabled=central&&Number(b.dataset.value[0])>state.medianDraft.available;
+    }
   }
   $('cycleHit').hidden=selectedRoadTargets().length>1||!(state.hitCount>1&&['look','road','bridge','ramp'].includes(mode));
-  $('layoutOptions').hidden=!!state.riseSource||(mode==='road'&&state.shape==='bulldoze')||(!['road','bridge'].includes(mode)&&!(mode==='look'&&selected&&!selected.ramp));
+  $('layoutOptions').hidden=!!state.riseSource||(mode==='road'&&state.shape==='bulldoze')||(!drawing&&!(mode==='look'&&selected&&!selected.ramp));
   $('replaceLayout').hidden=mode!=='look'||!selected||!!selected.ramp;
   const note=$('layoutChangeNote');
   let previewRoad=null,previewIssue=false,partialPreview=false;
@@ -13013,13 +13015,7 @@ function planningControls(){
   $('rampComponentControls').hidden=editingRamp;
   $('rampComponentNote').hidden=editingRamp;updateRampComponentNote();$('rampHelp').hidden=editingRamp;
   $('rampOptions').hidden=mode!=='ramp'&&!editingRamp;$('zoneOptions').hidden=mode!=='zone';
-  const module=!['auto','1x1'].includes(state.zoneSize)&&state.zoneType!=='erase';
-  $('zoneDensity').hidden=state.zoneType==='erase';
-  for(const b of $('zoneDensity').children)b.setAttribute('aria-pressed',String(b.dataset.density===state.zoneDensity));
-  $('zoneSizes').hidden=state.zoneType==='erase';$('zoneBrushes').hidden=module;
-  for(const b of $('zoneSizes').children){
-    b.setAttribute('aria-pressed',String(b.dataset.zoneSize===state.zoneSize));
-  }
+  if(mode==='zone')ZoneCards.sync(state,zoneModelNames);
   $('showTrip').hidden=mode!=='look'||!state.inspectedLot;
   $('chooseGate').hidden=$('showTrip').hidden;
   $('followLotTrip').hidden=$('lotFollowStatus').hidden=$('showTrip').hidden;
@@ -13027,10 +13023,6 @@ function planningControls(){
   $('chooseGate').disabled=!!pending;
   $('chooseGate').textContent=state.gateOptions?'取消调整':'调整出入口';
   $('gateReview').hidden=!state.gateOptions;
-  for(const b of document.querySelectorAll('[data-zone]'))b.classList.toggle('active',b.dataset.zone===state.zoneType);
-  for(const b of document.querySelectorAll('[data-zoning]'))b.classList.toggle('active',b.dataset.zoning===state.zoningStyle);
-  document.querySelector('[data-paint=fill]').hidden=state.zoningStyle!=='front';
-  for(const b of document.querySelectorAll('[data-paint]'))b.classList.toggle('active',b.dataset.paint===state.paint);
 }
 function mappedLayoutLane(oldRoad,newRoad,dir,lane){
   const desired=World.laneOffset(oldRoad,dir,lane),count=World.lanes(newRoad,dir);
@@ -13164,7 +13156,7 @@ function replaceLayout(){
 function selectRamp(r){
   const m=r.ramp;
   $('rampKind').value=m.kind;$('rampDir').value=m.dir;$('farDir').value=m.farDir||1;$('auxLength').value=m.requested??20;
-  $('rampEditHint').textContent='点端点固定视角。拖端点预览改线，松手应用，可撤销。';
+  $('rampEditHint').textContent='拖两端可改接点。选「锁接点调线」再拖中段圆点，接点会固定。';
 }
 function previewRampEdit(){
   const r=state.inspectedRoad,m=r?.ramp;if(state.mode!=='look'||!m)return false;
@@ -13256,6 +13248,15 @@ function zoneFootprints(cells,single){
   return footprints;
 }
 
+function zoneGateModel(entry,gate,freight){
+  entry.gate=gate??null;
+  entry.freight=freight;
+  if(gate&&entry.lot.type==='shop'){
+    const receiving=ShopReceiving.layout(entry.lot,gate,entry.lot.freightAnchor?freight:gate);
+    if(receiving)gate.shopReceiving=receiving;
+  }
+}
+
 function zoneOptionsFor(lots){
   const graph=state.traffic.graph,sections=graph.sections,existing=state.parcels;
   const replace=new Set(),entries=[];
@@ -13303,7 +13304,8 @@ function zoneOptionsFor(lots){
     else if(lot.type==='home'&&!lot.homeBuilt&&!gate)entry.issue='住宅必须紧贴普通道路并能直接接入口，请从临街第一排选格';
     if(lot.type==='works'&&!gate)entry.issue='厂区需要贴近够直的地面路，并为厂门留出接车空间';
     if(gate)lot.frontage=gate.service;
-    entry.gate=gate??null;
+    const freight=gate&&lot.freightAnchor?Districts.accesses([...neighbors,lot],state.roads,sections,[lot]).get(lot.id+'/freight'):null;
+    zoneGateModel(entry,gate,freight);
   }
   return {entries,replace,graph,existing,issue:entries.find(e=>e.issue)?.issue??''};
 }
@@ -13330,8 +13332,8 @@ function zoneModuleAt(q){
 }
 
 function clearZoneModulePreview(){
-  const changed=state.zonePlan||state.zonePreview;
-  state.zonePlan=null;state.zonePreview=null;
+  const changed=state.zonePlan||state.zonePreview||state.zonePreviewIssue;
+  state.zonePlan=null;state.zonePreview=null;state.zonePreviewIssue=null;
   $('zoneReview').hidden=true;
   if(changed){
     $('zoneHint').textContent='拖出占地范围，松开后确认。';
@@ -13373,7 +13375,7 @@ function zoneTrafficPreview(plan){
   }
   for(const entry of plan.entries){
     const {lot}=entry,gate=access.get(lot.id);
-    entry.gate=gate??null;
+    zoneGateModel(entry,gate,access.get(lot.id+'/freight'));
     if(!gate)continue;
     const exit=gate.industrialSite?.exit??gate;
     const movements=[];
@@ -13438,7 +13440,7 @@ const zoneModelNames={
 };
 
 function writeZonePreview(plan){
-  state.zonePlan=plan;
+  state.zonePlan=plan;state.zonePreviewIssue=null;
   if(plan.ready&&!plan.issue&&!plan.trafficChecked){zoneTrafficPreview(plan);plan.trafficChecked=true;}
   const entries=plan.entries;
   const gridCount=entries.reduce((n,{lot})=>n+Districts.area(lot),0);
@@ -13448,7 +13450,8 @@ function writeZonePreview(plan){
   $('zoneReviewTitle').textContent=title+' · '+zoneModelNames[state.zoneType][state.zoneDensity];
   $('zoneReviewDetails').textContent=shape+' · '+gridCount+' 格'+(entries.length===1?' · '+
     (entries[0].lot.size??[1,1]).map(n=>n*(entries[0].lot.plot?Districts.span:Districts.cell)).join('×')+' 米':'')+
-    (plan.issue?'\n'+plan.issue:'\n入口朝向 '+roads.join('、')+(plan.replace.size?' · 覆盖 '+plan.replace.size+' 处地块':'')+(plan.ready?'\n'+entries.map(zoneTrafficSummary).join('\n'):''));
+    (plan.issue?'\n'+plan.issue:'\n入口接 '+roads.join('、')+(entries.some(e=>e.gate)?' · 地面层':'')+
+      (plan.replace.size?' · 覆盖 '+plan.replace.size+' 处地块':'')+(plan.ready?'\n'+entries.map(zoneTrafficSummary).join('\n'):''));
   $('zoneApply').disabled=Boolean(plan.issue)||!entries.length;
   $('zoneReview').hidden=!plan.ready;
   $('zoneHint').textContent=plan.ready?(plan.issue||'在地图上确认分区，或按 Esc 取消。'):
@@ -13458,11 +13461,13 @@ function writeZonePreview(plan){
 
 function previewZoneModule(point){
   if(state.zonePlan?.ready||state.zoneSize==='auto'||state.zoneSize==='1x1'||state.zoneType==='erase')return;
-  const preview=zoneModuleAt(view.ground(point.x,point.y));
+  const world=view.ground(point.x,point.y);
+  const preview=zoneModuleAt(world);
   if(preview.plan){
     writeZonePreview(preview.plan);
   }else{
-    state.zonePlan=null;dirty=true;$('zoneHint').textContent=preview.issue;
+    state.zonePlan=null;state.zonePreviewIssue={point:world,message:preview.issue};
+    dirty=true;$('zoneHint').textContent=preview.issue;
   }
 }
 
@@ -13762,8 +13767,7 @@ function gameKey(e){
     e.preventDefault();
     const mode=k==='r'?'road':'bridge';
     if(!e.repeat&&!drag&&!pending&&state.mode!==mode){
-      if(mode==='bridge')beginManualBridge();
-      else changeMode(mode);
+      changeConstructionTool(mode);
       $('map').focus({preventScroll:true});
     }
     return true;
@@ -13835,6 +13839,7 @@ function showJunction(j){
 }
 function bindPlanning(){
   RoadPicker.bind();
+  bindBridgeProfiles();
   $('layoutTerminals')?.addEventListener('click',e=>{
     const id=e.target.closest('[data-edit-terminal]')?.dataset.editTerminal;
     if(!id||pending)return;
@@ -13874,7 +13879,12 @@ function bindPlanning(){
   for(const b of document.querySelectorAll('[data-setting]'))b.onclick=()=>{
     const input=$(b.dataset.setting);input.value=b.dataset.value;input.onchange();
   };
-  $('layout').onchange=()=>{if(state.sectionEdit)state.sectionEdit.layout=$('layout').value;preview();updateUI();dirty=true;};
+  $('layout').onchange=()=>{
+    if(state.medianDraft){refreshMedianBridge();return;}
+    if(state.manualBridge)state.manualBridge.pickedLayout=true;
+    if(state.sectionEdit)state.sectionEdit.layout=$('layout').value;
+    preview();updateUI();dirty=true;
+  };
   $('replaceLayout').onclick=replaceLayout;
   for(const key of ['rampDir','rampKind'])$(key).onchange=()=>{
     state.rampDir=Number($('rampDir').value);if(!previewRampEdit())preview();updateUI();
@@ -13888,7 +13898,12 @@ function bindPlanning(){
   for(const b of document.querySelectorAll('[data-zoning]'))b.onclick=()=>{
     state.zoningStyle=b.dataset.zoning;if(state.paint==='fill'&&state.zoningStyle==='free')state.paint='box';refreshZoneTool();
   };
-  for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>{state.zoneType=b.dataset.zone;refreshZoneTool();};
+  let zoneUse=state.zoneType;
+  for(const b of document.querySelectorAll('[data-zone]'))b.onclick=()=>{
+    state.zoneType=b.dataset.zone;
+    if(state.zoneType!=='erase')zoneUse=state.zoneType;
+    refreshZoneTool();
+  };
   for(const b of $('zoneDensity').children)b.onclick=()=>{
     state.zoneDensity=b.dataset.density;
     const previous=state.zonePlan;
@@ -13898,7 +13913,11 @@ function bindPlanning(){
     }else refreshZoneTool();
   };
   for(const b of $('zoneSizes').children)b.onclick=()=>{state.zoneSize=b.dataset.zoneSize;refreshZoneTool();};
-  for(const b of document.querySelectorAll('[data-paint]'))b.onclick=()=>{state.paint=b.dataset.paint;refreshZoneTool();};
+  for(const b of document.querySelectorAll('[data-paint]'))b.onclick=()=>{
+    state.paint=b.dataset.paint;state.zoneType=zoneUse;
+    if(!['auto','1x1'].includes(state.zoneSize))state.zoneSize='auto';
+    refreshZoneTool();
+  };
   $('zoneApply').onclick=confirmZoning;$('zoneCancel').onclick=refreshZoneTool;
   $('followLotTrip').onclick=()=>{
     const trips=lotTrips();followParcelTrip(trips[state.tripIndex%trips.length],$('lotFollowStatus'));
@@ -14052,7 +14071,7 @@ const RoadPicker=(()=>{
       let focus;
       if(cases.open){cases.open=false;focus=cases.querySelector('summary');}
       else if(active&&details.open&&(details.contains(e.target)||custom.contains(e.target))){details.open=false;focus=custom;}
-      else if(active&&toggle.getAttribute('aria-expanded')==='true'&&($('mapSidebar').contains(e.target)||e.target===toggle)){settings(false);focus=toggle;}
+      else if(!toggle.hidden&&toggle.getAttribute('aria-expanded')==='true'&&($('mapSidebar').contains(e.target)||e.target===toggle)){settings(false);focus=toggle;}
       if(focus){e.preventDefault();e.stopImmediatePropagation();focus.focus();}
     },true);
     custom.onclick=()=>{details.open=!details.open;if(details.open)forward.focus({preventScroll:true});};
@@ -14089,7 +14108,7 @@ const RoadPicker=(()=>{
     revealSelection();
     scrollButtons();
   }
-  return {bind,sync,settings};
+  return {bind,sync,settings,paint};
 })();
 
 </script>
@@ -14152,6 +14171,7 @@ function adjustRoadHeight(delta){
   refreshRoadCursor();
 }
 function refreshRoadCursor(){
+  if(state.medianDraft){refreshMedianBridge();return;}
   state.cursor=state.pointer?(state.riseSource?raisedSectionHit(state.pointer.x,state.pointer.y):target(state.pointer.x,state.pointer.y)):null;
   preview();dirty=true;updateUI();
 }
@@ -14274,29 +14294,23 @@ function bindRoadTools(){
     }
     button.prepend(can);button.title=forward+' 条正向车道，'+reverse+' 条反向车道';
   }
-  for(const button of $('rampQuick').querySelectorAll('[data-free-ramp],[data-terminal-preset]')){
+  for(const button of $('rampQuick').querySelectorAll('[data-terminal-preset]')){
     const preset=button.dataset.freeRamp||button.dataset.terminalPreset;
     const can=document.createElement('canvas');
     can.width=80;can.height=36;can.className='ramp-sample';can.setAttribute('aria-hidden','true');
     const ctx=can.getContext('2d');ctx.scale(2,2);
-    if(button.dataset.terminalPreset){
-      const up=preset.endsWith('-up')||preset==='local-merge'||preset==='up-yield';
-      const central=preset.startsWith('center-'),side=preset.startsWith('roadside-');
-      const ground=central?13:16,deck=central?4:6;
-      ctx.lineWidth=1;ctx.strokeStyle='#5f7c82';ctx.stroke(new Path2D('M1 3H39 M1 7H39'));
-      ctx.strokeStyle='#778372';ctx.stroke(new Path2D('M1 12H39 M1 17H39'));
-      const from=up?ground:deck,to=up?deck:ground;
-      ctx.strokeStyle='#346c59';ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.stroke(new Path2D(`M3 ${from}H10C16 ${from} 19 ${to} 27 ${to}H36 M32 ${to-2.2}L36 ${to}L32 ${to+2.2}`));
-      if(!central&&!side){
-        ctx.fillStyle=preset.endsWith('yield')?'#b37434':'#a34d41';
-        if(preset.endsWith('yield'))ctx.fill(new Path2D(`M${up?4:26} 10l2.4 3.8h-4.8Z`));
-        else ctx.fillRect(up?4:25,10,3,3);
-      }
-    }else{
-      ctx.strokeStyle='#73867c';ctx.lineWidth=1;ctx.stroke(new Path2D('M1 4H39 M1 9H39'));
-      ctx.strokeStyle='#4b806e';ctx.lineWidth=2;ctx.lineCap='round';
-      ctx.stroke(new Path2D(preset==='continuing-link'?'M4 16H12Q17 16 21 14H38':'M4 16H12Q17 16 21 12T34 9'));
+    const up=preset.endsWith('-up')||preset==='local-merge'||preset==='up-yield';
+    const central=preset.startsWith('center-'),side=preset.startsWith('roadside-');
+    const ground=central?13:16,deck=central?4:6;
+    ctx.lineWidth=1;ctx.strokeStyle='#5f7c82';ctx.stroke(new Path2D('M1 3H39 M1 7H39'));
+    ctx.strokeStyle='#778372';ctx.stroke(new Path2D('M1 12H39 M1 17H39'));
+    const from=up?ground:deck,to=up?deck:ground;
+    ctx.strokeStyle='#346c59';ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.stroke(new Path2D(`M3 ${from}H10C16 ${from} 19 ${to} 27 ${to}H36 M32 ${to-2.2}L36 ${to}L32 ${to+2.2}`));
+    if(!central&&!side){
+      ctx.fillStyle=preset.endsWith('yield')?'#b37434':'#a34d41';
+      if(preset.endsWith('yield'))ctx.fill(new Path2D(`M${up?4:26} 10l2.4 3.8h-4.8Z`));
+      else ctx.fillRect(up?4:25,10,3,3);
     }
     button.prepend(can);
   }
@@ -14306,6 +14320,7 @@ function bindRoadTools(){
     button.style.setProperty('--edge',style.rim);
     button.onclick=()=>{
       $('roadClass').value=button.dataset.roadClass;
+      if(state.manualBridge)state.manualBridge.pickedClass=true;
       refreshRoadCursor();
     };
   }
@@ -15103,10 +15118,12 @@ async function replayJunction(map,key,requests,walkers,interval){
 <script data-source="bridge-tools.js">
 'use strict';
 
-function beginManualBridge(anchor=null,layout=null){
-  if(state.manualBridge||drag?.type==='pier')return;
+function beginManualBridge(anchor=null,layout=null,keepDraft=false){
+  if(state.manualBridge||state.medianDraft||drag?.type==='pier')return;
+  if(keepDraft&&constructionDrafts.has('median')){changeMode('median',true);return;}
   const useDefaults=!anchor&&!constructionSettings.has('bridge');
-  changeMode('bridge');
+  changeMode('bridge',keepDraft);
+  if(keepDraft&&state.manualBridge)return;
   if(useDefaults||layout){
     $('roadClass').value='street';
     $('layout').value=layout??'22';
@@ -15132,6 +15149,7 @@ function stepManualBridge(delta){
   const draft=state.manualBridge,p=state.points[0]||draft.reference||state.cursor;
   if(draft.height===null&&!p){flash('先在地面点选起点');return;}
   draft.height=Math.max(0,(draft.height??p?.z)+delta);
+  draft.heightMode=delta>0?'up':'down';
   refreshRoadCursor();
 }
 
@@ -15286,7 +15304,7 @@ function clickManualBridge(point){
     draft.legs.push(leg);
     const tail=leg.coords.at(-2),d=World.dist(tail,point)||1;
     state.points=[{...point,continuation:{x:(point.x-tail.x)/d,y:(point.y-tail.y)/d}}];
-    draft.height=point.followGround?null:point.z;
+    draft.height=point.followGround?null:point.z;draft.heightMode=null;
   }
   state.cursor=null;
   preview();updateUI();
@@ -15297,7 +15315,7 @@ function backManualBridge(){
   if(state.points.length>1)state.points.pop();
   else if(draft.legs.length){
     const {start}=draft.legs.pop();
-    state.points=[start];draft.height=start.z;
+    state.points=[start];draft.height=start.followGround?null:start.z;draft.heightMode=null;
   }else resetDraft();
   state.cursor=null;preview();updateUI();
 }
@@ -15317,17 +15335,55 @@ function manualBridgeControls(){
   $('manualBridgeSupport').hidden=!reference;
   $('manualBridgeSupport').textContent=draft.support==='median'?'分隔带落墩':'两侧落墩';
   $('manualBridgeSupport').disabled=!reference||World.medianWidth(reference.r)<4;
-  $('manualBridgeHeight').value=height===null?'随地形':height.toFixed(1)+' m';
-  $('manualBridgeGround').setAttribute('aria-pressed',String(height===null));
+  const profile=height===null?'ground':draft.heightMode??'deck';
+  for(const button of $('bridgeAlignment').querySelectorAll('[data-profile]'))
+    button.setAttribute('aria-pressed',String(button.dataset.profile===profile));
+  $('manualBridgeHold').disabled=!state.points.length;
+  $('manualBridgeHeight').value=height===null?'随地形':'下一点 '+height.toFixed(1)+' m';
   $('manualBridgeBack').disabled=!state.points.length||!!pending;
   $('manualBridgeFinish').disabled=!draft.legs.length||state.points.length>1||!!pending;
   const gaps=state.crossMeasures.map(p=>p.gap).filter(Number.isFinite);
   const r=state.draftRoad,end=r?.pts.at(-1);
   const clearance=gaps.length?'最小净空 '+Math.min(...gaps).toFixed(1)+' m':end?
     '终点梁底离地 '+Math.max(0,end.z-World.height(end.x,end.y)-World.deckDepth(r)).toFixed(1)+' m':'';
-  const text=[draft.grade,clearance].filter(Boolean).join(' · ');
+  const text=state.invalid||[draft.grade,clearance].filter(Boolean).join(' · ');
+  $('manualBridgeMeasure').classList.toggle('error',!!state.invalid);
   $('manualBridgeMeasure').value=text||(draft.selectingGuide?'点击桥下的地面道路':reference&&!state.points.length?
     '升高至有净空后，点第一处桥面':'点击地图定点');
+}
+
+function bindBridgeProfiles(){
+  const paths={
+    up:'M4 22H17C25 22 33 7 41 7H56',
+    deck:'M4 17H56',
+    down:'M4 7H17C25 7 33 22 41 22H56',
+    ground:'M4 11C13 11 19 24 29 24H56'
+  };
+  for(const button of document.querySelectorAll('[data-profile]')){
+    const art=document.createElement('canvas');
+    art.width=120;art.height=60;art.setAttribute('aria-hidden','true');
+    const c=art.getContext('2d');
+    c.scale(2,2);c.lineCap='round';c.lineJoin='round';
+    c.fillStyle='#c5d0bc';c.fillRect(0,0,60,30);
+    c.strokeStyle='#899881';c.lineWidth=1;c.stroke(new Path2D('M3 26H57'));
+    c.strokeStyle='#4a626f';c.lineWidth=3.8;c.stroke(new Path2D(paths[button.dataset.profile]));
+    c.strokeStyle='#fff0b9';c.lineWidth=.8;c.stroke(new Path2D(paths[button.dataset.profile]));
+    button.prepend(art);
+  }
+}
+
+function syncBridgeSections(){
+  const panel=$('bridgeSections'),draft=state.manualBridge;
+  panel.hidden=!draft&&!state.medianDraft;
+  if(panel.hidden)return;
+  const ground=state.medianDraft?.road??draft?.reference?.r??draft?.legs[0]?.start.r??state.points[0]?.r;
+  const deck={layout:$('layout').value,roadClass:$('roadClass').value,sidewalk:state.sidewalkChoice};
+  for(const [i,road] of [ground?.bridge||ground?.ramp?null:ground,deck].entries()){
+    const card=panel.children[i],picture=card.querySelector('canvas');
+    picture.hidden=!road;
+    if(road)RoadPicker.paint(picture,road.roadClass,road.layout,road.sidewalk??'none');
+    card.querySelector('small').textContent=road?ROAD_TYPES[road.roadClass].name+' · '+World.layouts[road.layout].join('＋')+' 道':'在地图上选取';
+  }
 }
 
 </script>
@@ -15379,7 +15435,7 @@ const BuildAid=(()=>{
     });
     window.addEventListener('blur',()=>{api.bypass=false;});
     $('assistJump').onclick=()=>{
-      if(document.body.classList.contains('road-picking'))RoadPicker.settings(true);
+      if(document.body.classList.contains('road-picking')||state.mode==='ramp'&&window.innerWidth<=575)RoadPicker.settings(true);
       const panel=$('assistPanel');panel.open=true;panel.scrollIntoView({block:'start',behavior:'instant'});panel.querySelector('summary').focus({preventScroll:true});
     };
     bindNetworkEdit();
@@ -15449,16 +15505,26 @@ const BuildAid=(()=>{
         const a=World.at(r,n.s),eligible=atLevel(a);
         if(n.distance<radius+World.width(r)*view.scale)near.push({...a,r});
         if(isRamp&&freeRampMode()){
-          const roadside=roadsideRampMode()||center,firstRoad=state.points[0]?.r;
-          if(last?.r===r||(!r.bridge&&(roadside?r.roadClass!=='street'||r.ring:!['express','highway'].includes(r.roadClass)))||
-            roadside&&firstRoad?.bridge===r.bridge)continue;
+          const roadside=roadsideRampMode()||center,firstRoad=state.points[0]?.r,terminal=terminalRampMode();
+          const fast=r.bridge||['express','highway'].includes(r.roadClass);
+          if(last?.r===r)continue;
+          if(terminal){
+            const local=$('rampKind').value==='up'?!firstRoad:!!firstRoad;
+            if(local){
+              if(!fast&&r.roadClass==='street'&&!r.ring)
+                offer({...a,r,snap:true},'地面 '+Math.round(a.z)+' m · '+($('rampTerminal').value==='signal'?'信号端头':'右转让行端头'),3);
+              continue;
+            }
+            if(!fast||r.roadClass==='street')continue;
+          }else if((!r.bridge&&(roadside?r.roadClass!=='street'||r.ring:!fast))||roadside&&firstRoad?.bridge===r.bridge)continue;
           if(center&&r.bridge!==($('rampKind').value==='down'?!firstRoad:!!firstRoad))continue;
-          const lanes=Number($('rampLanes').value),add=!roadside&&!!last&&$('rampEntry').value==='add';
+          const lanes=Number($('rampLanes').value),add=mainlineRampMode()&&!!last&&$('rampEntry').value==='add';
+          const outside=roadside||terminal||mainlineRampMode()&&!last&&$('rampExit').value==='drop';
           for(const dir of [1,-1]){
             if(center&&last&&state.points[0].deckSide!==dir)continue;
             const count=World.lanes(r,dir);
             if(!count||center&&count<lanes)continue;
-            const first=center?0:add?count-1:roadside?count-lanes:0,limit=center?0:add?count-1:count-lanes;
+            const first=center?0:add?count-1:outside?count-lanes:0,limit=center?0:add?count-1:count-lanes;
             if(first<0)continue;
             for(let i=first;i<=limit;i++){
               const off=center?centerLaneCenter(r,dir,lanes,a.s):World.laneAtSection(r,dir,i,a.s);
@@ -15544,7 +15610,7 @@ const BuildAid=(()=>{
           }
         }
       }
-      if(active&&on('nodes'))for(const j of state.traffic.graph.junctions.values()){
+      if(active&&on('nodes')&&!(isRamp&&freeRampMode()))for(const j of state.traffic.graph.junctions.values()){
         const r=j.branches[0].r,p=World.nearest(r,j.point);
         if(atLevel(p))offer({...p,r,snap:true},'交叉口',0);
       }
@@ -15557,7 +15623,8 @@ const BuildAid=(()=>{
       const previous=state.cursor;
       const retained=!state.hitCycle&&previous?.snap&&unique.find(candidate=>
         candidate.r===previous.r&&candidate.label===previous.label&&candidate.deckSide===previous.deckSide);
-      const selected=retained&&retained.score<=unique[0].score+1.5?retained:unique[state.hitCycle%unique.length];
+      const layer=isRamp&&!state.hitCycle&&state.rampLayerChoice&&unique.find(candidate=>candidate.r?.id===state.rampLayerChoice);
+      const selected=layer||(retained&&retained.score<=unique[0].score+1.5?retained:unique[state.hitCycle%unique.length]);
       state.candidateIndex=unique.indexOf(selected);
       return final(selected);
     }
@@ -17031,9 +17098,15 @@ const medianSteps=['起坡','进入桥面','开始降坡','落地','反向落地
 
 function startMedianBridge(road){
   if(pending||!stackAllowed(road)||!World.lanes(road,1)||!World.lanes(road,-1))return;
-  changeMode('median');
+  const manual=state.manualBridge;
+  const chosen=Number($('layout').value[0]);
   const available=Math.min(World.lanes(road,1),World.lanes(road,-1));
-  state.medianDraft={road,stations:[],lanes:Math.min(2,available),method:available>2?'split':'aux',hover:null};
+  const useChosen=manual?.pickedLayout&&['11','22'].includes($('layout').value)&&chosen<=available;
+  const lanes=useChosen?chosen:Math.min(2,available);
+  const roadClass=manual?.pickedClass?$('roadClass').value:'express';
+  changeMode('median');
+  $('layout').value=String(lanes).repeat(2);$('roadClass').value=roadClass;
+  state.medianDraft={road,available,stations:[],lanes,method:available>lanes?'split':'aux',hover:null};
   $('medianLift').value=12;$('medianOffsetFeet').checked=false;
   $('medianBridgeTray').hidden=false;
   refreshMedianBridge();canvas.focus({preventScroll:true});
@@ -17055,8 +17128,9 @@ function pickMedianStation(x,y){
   const draft=state.medianDraft,s=medianStation({x,y});
   if(s===null){flash('请沿选中的地面道路点选位置');return;}
   const required=$('medianOffsetFeet').checked?6:4;
-  if(draft.stations.length===required)draft.stations.pop();
-  draft.stations.push(s);draft.hover=null;refreshMedianBridge();
+  const index=draft.editStation??Math.min(draft.stations.length,required-1);
+  draft.stations[index]=s;
+  draft.editStation=null;draft.hover=null;refreshMedianBridge();
 }
 
 // The four chosen stations describe physical changes in grade. The paved
@@ -17090,11 +17164,15 @@ function planMedianBridge(draft){
   const samples=[World.at(road,begin),...road.pts.filter(p=>p.s>begin+.25&&p.s<end-.25).map(p=>World.at(road,p.s)),World.at(road,end)];
   const offset=World.medianOffset(road);
   const coords=samples.map(p=>({x:p.x-p.dy*offset,y:p.y+p.dx*offset,z:p.z+rise}));
-  const bridge=World.road(allocate(),coords,{layout:lanes+''+lanes,roadClass:'express',bridge:true,
+  const bridge=World.road(allocate(),coords,{layout:lanes+''+lanes,roadClass:$('roadClass').value,bridge:true,
     levels:[coords[0].z,coords.at(-1).z],curved:false,built:true,alignmentBridge:true});
   bridge.controls=coords.map(cleanPoint);bridge.curved=false;
   bridge.sampleElevations=bridge.pts.map(p=>World.nearest(road,p).z+rise);
   World.profile(bridge);
+  const clearance=World.alignedClearance(bridge,road);
+  if(clearance?.gap<6.5)
+    return {issue:'梁底净空 '+clearance.gap.toFixed(1)+' m，至少需要 6.5 m · 请抬高桥面',
+      clearance,structures:[bridge]};
   if(World.medianWidth(road)>=4)bridge.medianPier=true;
   else{
     const extra=method==='aux'?Math.max(0,(lanes===2?18:10)-World.medianWidth(road))/2:0;
@@ -17137,33 +17215,51 @@ function planMedianBridge(draft){
     if(state.parcels.some(p=>!Districts.occupied(road,p)&&Districts.occupied(widened,p)))
       return {issue:'中央带拓宽后占用已有地块，请调整坡脚',structures:built};
   }
-  const gap=World.alignedClearance(bridge,road)?.gap??Math.min(...bridge.pts.map(p=>p.z-World.nearest(road,p).z))-World.deckDepth(bridge);
+  const gap=clearance?.gap??Math.min(...bridge.pts.map(p=>p.z-World.nearest(road,p).z))-World.deckDepth(bridge);
   const slopes=built.slice(1).map((r,i)=>({...ports[i],length:r.ramp.slopeLength,
     grade:Math.max(...r.pts.slice(1).map((p,j)=>Math.abs(p.z-r.pts[j].z)/(p.s-r.pts[j].s)))}));
   const grade=Math.max(...slopes.map(s=>s.grade));
   if(!Number.isFinite(grade)||!Number.isFinite(gap))return {issue:'当前线形无法测量，请调整接点'};
   const graph=World.network(roads,state.laneRules,[],state.laneArrows);
-  return {bridge,structures:built,transfer,nextId:id,gap,grade,slopes,roads,graph};
+  return {bridge,structures:built,transfer,nextId:id,gap,grade,slopes,roads,graph,clearance};
 }
 
 function refreshMedianBridge(){
-  const d=state.medianDraft,n=d.stations.length,count=$('medianOffsetFeet').checked?6:4;
+  const d=state.medianDraft;if(!d)return;
+  const n=d.stations.length,count=$('medianOffsetFeet').checked?6:4;
+  d.lanes=Number($('layout').value[0]);
+  if(d.lanes>=d.available&&d.method==='split')d.method='aux';
   const remain=[1,-1].map(dir=>World.lanes(d.road,dir)-(d.method==='split'?d.lanes:0));
   const summary=(d.method==='split'?'原道分流':'另加辅助道')+' · 地面 '+remain.join('＋')+' · 桥面 '+d.lanes+'＋'+d.lanes;
   d.plan=n===count?planMedianBridge(d):null;
   const info=d.plan;
-  $('medianStatus').textContent=info?(info.issue||summary+' · 最大坡度 '+(info.grade*100).toFixed(1)+'% · 梁底净空 '+info.gap.toFixed(1)+' m'+(info.grade>.08?' · 坡较陡，可拉长坡段':'')):
+  const status=$('medianStatus');
+  status.textContent=d.editStation!=null?'在地面路上重选「'+medianSteps[d.editStation]+'」':info?
+    (info.issue||summary+' · 最大坡度 '+(info.grade*100).toFixed(1)+'% · 梁底净空 '+info.gap.toFixed(1)+' m'+(info.grade>.08?' · 坡较陡，可拉长坡段':'')):
     '沿地面路点「'+medianSteps[n]+'」 · '+summary;
-  $('medianFinish').disabled=!info||!!info.issue;
+  status.classList.toggle('error',!!info?.issue&&d.editStation==null);
+  $('medianFinish').disabled=!info||!!info.issue||d.editStation!=null;
   $('medianBack').disabled=!n;
-  for(const b of document.querySelectorAll('[data-median-method]'))b.setAttribute('aria-pressed',String(d.method===b.dataset.medianMethod));
-  for(const b of document.querySelectorAll('[data-deck-lanes]'))b.setAttribute('aria-pressed',String(d.lanes===Number(b.dataset.deckLanes)));
-  dirty=true;
+  for(const b of $('medianBridgeTray').querySelectorAll('[data-median-method]')){
+    const method=b.dataset.medianMethod;
+    b.setAttribute('aria-pressed',String(d.method===method));
+    b.disabled=method==='split'&&d.lanes>=d.available;
+    const ground=[1,-1].map(dir=>World.lanes(d.road,dir)-(method==='split'?d.lanes:0));
+    b.querySelector('small').textContent=b.disabled?'每向须留一条直行道':'地面 '+ground.join('＋')+' · 桥面 '+d.lanes+'＋'+d.lanes;
+    paintMedianMethod(b.querySelector('canvas'),d,method);
+  }
+  for(const b of $('medianBridgeTray').querySelectorAll('[data-median-station]')){
+    const index=Number(b.dataset.medianStation);
+    b.disabled=index>n;
+    b.setAttribute('aria-pressed',String(index===(d.editStation??n)));
+    b.classList.toggle('placed',index<n);
+  }
+  updateUI();dirty=true;
 }
 
 function commitMedianBridge(){
   const d=state.medianDraft;
-  if(!d||pending||!d.plan||d.plan.issue)return;
+  if(!d||pending||$('medianFinish').disabled)return;
   const plan=planMedianBridge(d);
   if(plan.issue){d.plan=plan;refreshMedianBridge();return;}
   if(plan.transfer){
@@ -17180,6 +17276,74 @@ function commitMedianBridge(){
   changeMode('look');flash('中央高架已接通 · 可撤销整次建造');
 }
 
+function paintMedianMethod(canvas,draft,method){
+  const {road,lanes}=draft,key=road.layout+'/'+road.roadClass+'/'+lanes+'/'+method;
+  if(canvas.dataset.art===key)return;
+  canvas.dataset.art=key;
+  const c=canvas.getContext('2d'),aux=method==='aux';
+  c.setTransform(2,0,0,2,0,0);c.lineCap='round';c.lineJoin='round';
+  c.fillStyle='#c5d0bc';c.fillRect(0,0,180,52);
+  const count=Math.max(World.lanes(road,1),World.lanes(road,-1));
+  const step=Math.min(5,17/count);
+  for(const dir of [-1,1]){
+    const total=World.lanes(road,dir),base=aux?9:3;
+    c.fillStyle=ROAD_TYPES[road.roadClass].pavement;
+    c.fillRect(6,26+(dir>0?base:-base-total*step),168,total*step);
+    for(let i=0;i<total;i++){
+      const y=26+dir*(base+(i+.5)*step);
+      const start=dir>0?8:172,end=180-start;
+      const split=!aux&&i<lanes,shift=dir*(2+i*1.4);
+      c.beginPath();c.moveTo(start,y);
+      if(split)c.bezierCurveTo(86,y,86,26+shift,end,26+shift);
+      else c.lineTo(end,y);
+      c.strokeStyle=split?'#ffdc87':'#d4edce';c.lineWidth=1.1;c.stroke();
+      if(!split){c.beginPath();c.moveTo(end-dir*4,y-1.4);c.lineTo(end,y);c.lineTo(end-dir*4,y+1.4);c.stroke();}
+    }
+    for(let i=0;i<lanes;i++){
+      const end=dir>0?172:8,y=26+dir*(2+i*1.4);
+      c.beginPath();
+      if(aux){c.moveTo(dir>0?43:137,26+dir*(7-i*1.6));c.bezierCurveTo(84,y,100,y,end,y);}
+      c.moveTo(end-dir*5,y-1.3);c.lineTo(end,y);c.lineTo(end-dir*5,y+1.3);
+      c.strokeStyle='#ffe092';c.lineWidth=1.35;c.stroke();
+    }
+  }
+}
+
+function drawMedianApproach(ctx,draft,station,dir){
+  const {road,lanes,method}=draft,aux=method==='aux';
+  const start=Math.max(0,station-29),end=Math.min(road.length,station+29);
+  const samples=Array.from({length:13},(_,i)=>World.at(road,dir>0?start+(end-start)*i/12:end-(end-start)*i/12));
+  const project=(p,offset)=>view.project(p.x-p.dy*offset,p.y+p.dx*offset,p.z+.16);
+  const mark=(points,color,width,arrow=true)=>{
+    view.trace(ctx,points);ctx.strokeStyle='#294137';ctx.lineWidth=width+2;ctx.stroke();
+    view.trace(ctx,points);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+    if(!arrow)return;
+    const p=points[9],q=points[5],angle=Math.atan2(p.y-q.y,p.x-q.x);
+    view.trace(ctx,[{x:p.x-8*Math.cos(angle-.5),y:p.y-8*Math.sin(angle-.5)},p,
+      {x:p.x-8*Math.cos(angle+.5),y:p.y-8*Math.sin(angle+.5)}]);ctx.stroke();
+  };
+  const widened=draft.plan?.roads?.find(r=>r.id===road.id);
+  const previewWidth=p=>{
+    if(widened)return World.medianAt(widened,p.s)-World.medianWidth(road);
+    return Math.max(0,(lanes===2?18:10)-World.medianWidth(road));
+  };
+  if(aux){
+    const footprint=samples.map(p=>project(p,World.sectionEdge(road,p.s,dir)+dir*previewWidth(p)/2));
+    const edge=samples.map(p=>project(p,World.sectionEdge(road,p.s,dir)));
+    view.trace(ctx,[...footprint,...edge.reverse()]);ctx.closePath();ctx.fillStyle='#ffdd8666';ctx.fill();
+    mark(footprint,'#ffdc87',2,false);
+  }
+  for(let i=0;i<World.lanes(road,dir);i++){
+    const color=!aux&&i<lanes?'#ffdc87':'#c9f4c3';
+    const offset=World.laneOffset(road,dir,i);
+    mark(samples.map(p=>project(p,offset+(aux&&widened?dir*previewWidth(p)/2:0))),color,2);
+  }
+  if(aux)for(let i=0;i<lanes;i++){
+    const offset=World.medianOffset(road)+dir*(i+.6)*World.laneWidth(road);
+    mark(samples.map(p=>project(p,offset)),'#ffdc87',2);
+  }
+}
+
 function drawMedianBridge(ctx){
   const d=state.medianDraft,road=d.road;
   ctx.save();
@@ -17189,6 +17353,24 @@ function drawMedianBridge(ctx){
   }else if(!plan){
     ctx.strokeStyle='#f3c45e';ctx.lineWidth=2;ctx.setLineDash([6,5]);
     view.trace(ctx,road.pts.map(p=>view.project(p.x,p.y,p.z)));ctx.stroke();ctx.setLineDash([]);
+  }
+  const foot=d.stations[0]??d.hover;
+  if(foot!=null){
+    const forward=Math.sign((d.stations[1]??foot+1)-(d.stations[0]??foot))||1;
+    if(d.stations.length<4)for(const dir of [forward,-forward])drawMedianApproach(ctx,d,foot,dir);
+    else{
+      drawMedianApproach(ctx,d,d.stations[0],forward);
+      drawMedianApproach(ctx,d,d.stations[5]??d.stations[3],-forward);
+    }
+  }
+  if(plan?.clearance){
+    const {point,gap}=plan.clearance,p=view.project(point.x,point.y,point.z);
+    const color=gap<6.5?'#9c392d':'#344f48';
+    if(gap<6.5){
+      ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);
+      ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff2bd';ctx.lineWidth=2;ctx.stroke();
+    }
+    view.label(ctx,'梁底净空 '+gap.toFixed(1)+' m',{x:p.x,y:p.y-38},11,'#fff3d2',color);
   }
   if(plan?.slopes){
     for(const [i,slope] of plan.slopes.entries()){
@@ -17218,28 +17400,34 @@ function drawMedianBridge(ctx){
     const p=points[6];view.label(ctx,label,{x:p.x,y:p.y-20},12,'#a63a32');
   }
   const marks=[...d.stations];
-  if(d.hover!==null&&marks.length<($('medianOffsetFeet').checked?6:4))marks.push(d.hover);
+  if(d.hover!==null&&(d.editStation!=null||marks.length<($('medianOffsetFeet').checked?6:4)))
+    marks[d.editStation??marks.length]=d.hover;
   marks.forEach((s,i)=>{
     const p=World.at(road,s),q=view.project(p.x,p.y,p.z);
     ctx.fillStyle='#284d40';ctx.beginPath();ctx.arc(q.x,q.y,5,0,Math.PI*2);ctx.fill();
     ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.lineWidth=3;
     const labelY=q.y+(i>=4?17:-9);
-    ctx.strokeStyle='#f3f3dd';ctx.strokeText(medianSteps[i],q.x,labelY);ctx.fillText(medianSteps[i],q.x,labelY);
+    const height=i===1||i===2?p.z+Number($('medianLift').value):p.z;
+    const text=medianSteps[i]+' · '+height.toFixed(1)+' m';
+    ctx.strokeStyle='#f3f3dd';ctx.strokeText(text,q.x,labelY);ctx.fillText(text,q.x,labelY);
   });
   ctx.restore();
 }
 
 document.getElementById('medianBridgeTray').addEventListener('click',e=>{
-  const d=state.medianDraft;if(!d)return;
-  if(e.target.dataset.medianMethod)d.method=e.target.dataset.medianMethod;
-  else if(e.target.dataset.deckLanes)d.lanes=Number(e.target.dataset.deckLanes);
-  else if(e.target.id==='medianBack')d.stations.pop();
-  else if(e.target.id==='medianCancel'){changeMode('look');return;}
-  else if(e.target.id==='medianFinish'){commitMedianBridge();return;}
+  const d=state.medianDraft,target=e.target.closest('button');if(!d||!target)return;
+  if(target.dataset.medianMethod)d.method=target.dataset.medianMethod;
+  else if(target.dataset.medianStation!=null)d.editStation=Number(target.dataset.medianStation);
+  else if(target.id==='medianBack'){d.editStation=null;d.stations.pop();}
+  else if(target.id==='medianCancel'){changeMode('look');return;}
+  else if(target.id==='medianFinish'){commitMedianBridge();return;}
   else return;
   refreshMedianBridge();
+  if(d.editStation!=null)canvas.focus({preventScroll:true});
 });
-document.getElementById('medianOffsetFeet').onchange=()=>{state.medianDraft.stations.length=Math.min(4,state.medianDraft.stations.length);refreshMedianBridge();};
+document.getElementById('medianOffsetFeet').onchange=()=>{
+  const d=state.medianDraft;d.editStation=null;d.stations.length=Math.min(4,d.stations.length);refreshMedianBridge();
+};
 document.getElementById('medianLift').oninput=refreshMedianBridge;
 
 </script>
@@ -17260,7 +17448,7 @@ function updateRampComponentNote(){
     roadsideRampMode()?(up?'地面外侧车道 → 高架外侧车道':'高架外侧车道 → 地面外侧车道')+
       '；可加途经点绕开桥墩，确认后落成。':'';
   for(const button of document.querySelectorAll('[data-free-ramp]')){
-    const active=button.dataset.freeRamp===preset;
+    const active=mainlineRampMode()&&button.dataset.rampEntry===$('rampEntry').value;
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',String(active));
   }
@@ -17272,16 +17460,45 @@ function updateRampComponentNote(){
   if($('rampComponentNote').textContent!==message)$('rampComponentNote').textContent=message;
 }
 
+function mainlineRampMode(){return ['direct-link','continuing-link'].includes($('rampPreset').value);}
+function terminalRampMode(preset=$('rampPreset').value){return ['local-merge','aux-local','up-yield','down-yield'].includes(preset);}
 function freeRampMode(){
-  return state.mode==='ramp'&&(['direct-link','continuing-link'].includes($('rampPreset').value)||roadsideRampMode()||centerRampMode());
+  return state.mode==='ramp'&&(mainlineRampMode()||roadsideRampMode()||centerRampMode()||terminalRampMode());
 }
 function roadsideRampMode(){return ['roadside-up','roadside-down'].includes($('rampPreset').value);}
 
 function bindRampComponents(){
-  for(const button of document.querySelectorAll('[data-free-ramp]'))button.onclick=()=>{
-    $('rampPreset').value=button.dataset.freeRamp;
-    $('rampPreset').dispatchEvent(new Event('change'));
+  $('rampLaneSlot').append($('rampLanes').closest('label'));
+  for(const button of $('rampQuick').querySelectorAll('[data-ramp-exit],[data-ramp-entry]')){
+    const art=document.createElement('canvas');
+    art.width=280;art.height=96;art.setAttribute('aria-hidden','true');
+    const caption=document.createElement('small');
+    button.prepend(art);button.append(caption);
+    button.onclick=()=>{
+      const exit=button.dataset.rampExit??$('rampExit').value;
+      const entry=button.dataset.rampEntry??$('rampEntry').value;
+      const preset=entry==='add'?'continuing-link':'direct-link';
+      if(!mainlineRampMode()){
+        $('rampPreset').value=preset;
+        $('rampPreset').dispatchEvent(new Event('change'));
+      }else $('rampPreset').value=preset;
+      $('rampExit').value=exit;$('rampEntry').value=entry;
+      normalizeRampCardContacts();
+      refresh();
+    };
+  }
+  $('foldRampCards').onclick=()=>{
+    const folded=$('rampQuick').classList.toggle('ramp-cards-folded');
+    $('foldRampCards').setAttribute('aria-expanded',String(!folded));
+    $('foldRampCards').textContent=folded?'展开图卡':'收起图卡';
   };
+  $('rampTerminalCards').onclick=()=>{
+    const open=$('rampQuick').classList.toggle('ramp-terminal-open');
+    $('rampTerminalCards').setAttribute('aria-expanded',String(open));
+  };
+  $('rampCycleLayer').onclick=cycleRampLayer;
+  $('rampCardBack').onclick=()=>$('back').click();
+  $('rampCardFinish').onclick=()=>$('finish').click();
   for(const button of document.querySelectorAll('[data-terminal-preset]'))button.onclick=()=>{
     $('rampPreset').value=button.dataset.terminalPreset;
     $('rampPreset').dispatchEvent(new Event('change'));
@@ -17297,12 +17514,16 @@ function bindRampComponents(){
   let previousPreset=$('rampPreset').value;
   const syncPreset=()=>{
     const preset=$('rampPreset').value,central=centerRampMode();
-    if(preset!==previousPreset&&(central||previousPreset.startsWith('center-')))state.points=[];
+    const local=terminalRampMode(preset),wasLocal=terminalRampMode(previousPreset);
+    const terminalReversed=local&&wasLocal&&(['aux-local','down-yield'].includes(preset)!==['aux-local','down-yield'].includes(previousPreset));
+    if(preset!==previousPreset&&(central||previousPreset.startsWith('center-')||local!==wasLocal||terminalReversed))state.points=[];
+    state.rampLayerChoice=null;
     previousPreset=preset;
     $('rampOptions').classList.toggle('free-ramp',freeRampMode());
     $('freeRampOther').hidden=!freeRampMode();
-    $('rampArrivalSettings').hidden=!freeRampMode()||central;
-    const override=freeRampMode()&&!central&&$('rampArrivalOverride').checked;
+    const separateArrival=freeRampMode()&&!central&&!local;
+    $('rampArrivalSettings').hidden=!separateArrival;
+    const override=separateArrival&&$('rampArrivalOverride').checked;
     $('rampArrivalLength').disabled=!override;
     $('rampAuxLabel').textContent=override?'驶出段目标长度':'加减速段目标长度';
     $('rampArrivalLengthOut').value=$('rampArrivalLength').value+' m';
@@ -17311,7 +17532,9 @@ function bindRampComponents(){
   for(const id of ids)$(id).onchange=()=>{
     if(id!=='rampLanes'||!freeRampMode())$('rampPreset').value='';
     if(id==='rampLanes'&&centerRampMode())$('auxLength').value=Number($('rampLanes').value)===2?'40':'32';
-    syncPreset();refresh();
+    syncPreset();
+    if(id==='rampLanes'&&mainlineRampMode())normalizeRampCardContacts();
+    refresh();
   };
   $('rampPreset').onchange=()=>{
     const preset=$('rampPreset').value;
@@ -17327,6 +17550,101 @@ function bindRampComponents(){
     $('rampTurn').value='both';
     refresh();
   };
+}
+
+function normalizeRampCardContacts(){
+  const lanes=Number($('rampLanes').value);
+  const last=state.points.length-1;
+  for(const [i,point] of state.points.entries()){
+    if(!point.r||!point.deckSide)continue;
+    const outer=World.lanes(point.r,point.deckSide)-lanes;
+    if(i===0&&$('rampExit').value==='drop')point.selectedLane=Math.max(0,outer);
+    else if(i===last&&i>0&&$('rampEntry').value==='add')point.selectedLane=Math.max(0,outer);
+    else point.selectedLane=World.clamp(point.selectedLane??outer,0,Math.max(0,outer));
+  }
+}
+
+function rampLayerCandidates(){
+  return [...new Set((state.candidates||[]).filter(p=>p.r&&p.deckSide).map(p=>p.r.id))];
+}
+
+function cycleRampLayer(){
+  if(!state.pointer)return;
+  const candidates=rampLayerCandidates();
+  if(candidates.length<2)return;
+  const current=state.rampLayerChoice||state.cursor?.r?.id||state.candidates[state.candidateIndex]?.r?.id;
+  state.rampLayerChoice=candidates[(candidates.indexOf(current)+1)%candidates.length];
+  state.hitCycle=0;
+  refreshRoadCursor();canvas.focus({preventScroll:true});
+}
+
+function rampAnchorCaption(anchor,add=false){
+  if(!anchor?.r)return '';
+  const {r,deckSide:dir,selectedLane:lane}=anchor;
+  const layer=r.structure==='tunnel'?'隧道':r.bridge?'高架':'地面';
+  const direction=dir<0?'反向':'正向';
+  const laneText=add&&dir?'新增第 '+(World.lanes(r,dir)+1)+' 道':'第 '+(lane+1)+' 道';
+  return layer+' '+Math.round(anchor.z)+' m'+(dir?' · '+direction+laneText:' · '+ROAD_TYPES[r.roadClass].name);
+}
+
+function syncRampCards(){
+  const mainline=mainlineRampMode(),lanes=Number($('rampLanes').value),points=state.points;
+  const first=points[0],last=points.length>1&&points.at(-1).r?points.at(-1):null;
+  const hover=state.cursor?.r&&state.cursor,source=first||hover,target=last||(first?hover:null);
+  const controls=$('rampQuick');
+  for(const button of controls.querySelectorAll('[data-ramp-exit],[data-ramp-entry]')){
+    const exit=button.dataset.rampExit,kind=exit??button.dataset.rampEntry;
+    const anchor=exit?source:target,dir=anchor?.deckSide||1;
+    const count=anchor?.r&&anchor.deckSide?World.lanes(anchor.r,dir):exit?3:2;
+    const result=kind==='drop'?count-lanes:kind==='add'?count+lanes:count;
+    const caption=(dir<0?'← ':'→ ')+count+' → '+(result>0?result:'至少留 1')+' 道';
+    button.querySelector('small').textContent=caption;
+    button.setAttribute('aria-pressed',String(mainline&&kind===$(exit?'rampExit':'rampEntry').value));
+    paintRampCard(button.querySelector('canvas'),kind,count,lanes,dir);
+  }
+  $('rampCycleLayer').hidden=rampLayerCandidates().length<2||!freeRampMode();
+  $('rampCardBack').disabled=!points.length||!!pending;
+  $('rampCardFinish').disabled=$('finish').disabled||!freeRampMode();
+  const ramp=state.draftRoad?.ramp;
+  const data=ramp?' · '+Math.round(state.draftRoad.length)+' m · 加减速 '+Math.round(ramp.aux||0)+'／'+Math.round(ramp.farAux||0)+' m':'';
+  const status=state.invalid||(!freeRampMode()?'选出口、入口或地方路端头':!first?'在地图点选出口车道':
+    (rampAnchorCaption(first)||(first.r?'出口已选':''))+' → '+(rampAnchorCaption(target,mainline&&$('rampEntry').value==='add')||'点选接入车道')+data);
+  const output=$('rampCardStatus');
+  if(output.value!==status)output.value=status;
+  output.classList.toggle('error',!!state.invalid);
+}
+
+function paintRampCard(canvas,kind,count,lanes,dir){
+  const key=[kind,count,lanes,dir].join('/');
+  if(canvas.dataset.art===key)return;
+  canvas.dataset.art=key;
+  const c=canvas.getContext('2d');
+  c.setTransform(2,0,0,2,0,0);c.fillStyle='#c5d0bc';c.fillRect(0,0,140,48);
+  if(dir<0){c.translate(140,48);c.rotate(Math.PI);}
+  c.lineCap='round';c.lineJoin='round';
+  const step=Math.min(7,35/(count+lanes)),upper=8;
+  const line=(path,color,width,dash=[])=>{
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke(new Path2D(path));
+  };
+  const pavement='#4a626f',mark='#e6ead8',choice='#f8d77a';
+  const x=6,end=134,mid=72;
+  for(let i=0;i<count;i++){
+    const y=upper+(i+.5)*step;
+    const departing=kind==='drop'&&i>=count-lanes;
+    line(departing?`M${x} ${y}H${mid}Q97 ${y} ${end} ${y+step*1.8}`:`M${x} ${y}H${end}`,pavement,step+.2);
+    if(i>0)line(`M${x} ${y-step/2}H${departing?mid:end}`,mark,.55,[5,3]);
+    if(departing)line(`M${x} ${y}H${mid}Q97 ${y} ${end} ${y+step*1.8}`,choice,1.25);
+    else line(`M112 ${y-1.6}l4 1.6l-4 1.6m4 -1.6h-13`,mark,.9);
+  }
+  for(let i=0;i<lanes;i++){
+    const y=upper+(count+i+.5)*step;
+    const last=kind==='merge'?upper+(Math.max(0,count-lanes)+i+.5)*step:y;
+    const path=kind==='aux'?`M36 ${upper+(count-.5)*step}Q91 ${y-1} 134 ${y+step}`:
+      `M6 ${y+step*.7}Q${mid} ${y+step*.7} 99 ${last}H134`;
+    if(kind!=='drop'){line(path,pavement,step);line(path,choice,1.25);}
+    const tip=kind==='drop'?upper+(Math.max(0,count-lanes)+i+.5)*step+step*1.8:kind==='aux'?y+step:last;
+    line(`M128 ${tip-2}L133 ${tip}L128 ${tip+2}`,choice,1);
+  }
 }
 
 function roadSlice(original,lo,hi,id,options={}){
@@ -17498,10 +17816,9 @@ function rampComponent(points){
     ramp.piers=World.suggestRampPiers(ramp,state.roads);ramp.supportsStored=true;
     return {ramp,parts:[],removed:new Set(),nextId:nextId+1,issue:constructionIssue(ramp)};
   }
-  const terminalType=$('rampTerminal')?.value||'',preset=$('rampPreset').value;
-  if(!drop&&!add&&laneCount===1&&!terminalType&&!['direct-link','continuing-link'].includes(preset))return null;
+  const terminalType=$('rampTerminal')?.value||'';
+  if(!drop&&!add&&laneCount===1&&!terminalType&&!mainlineRampMode())return null;
   const kind=$('rampKind').value,first=points[0],last=points.at(-1),free=freeRampMode();
-  const dir=(free&&first.deckSide)||Number($('rampDir').value);
   const farDir=last.deckSide||Number($('farDir').value);
   if(kind!=='down'&&(drop||add))return {issue:'使用减道或增道组件时，先选驶离主线，再依次点选出口和入口'};
   let id=nextId;
@@ -17511,9 +17828,10 @@ function rampComponent(points){
   const fast=r=>controlled(r)||r?.bridge;
   const source=terminalType&&!controlled(first.r)&&controlled(last.r)?last:first;
   const localEnd=source===first?last:first;
+  const dir=(free&&source.deckSide)||Number($('rampDir').value);
   if(terminalType&&(!controlled(source.r)||fast(localEnd.r)||localEnd.r.ring))
     return {issue:'地面端头组件需接一条快速主线和一条普通地面道路'};
-  if(free&&(!fast(first.r)||!fast(last.r)))
+  if(mainlineRampMode()&&(!fast(first.r)||!fast(last.r)))
     return {issue:'定向联络需要两条快速主线'};
   if(first.r===last.r)return {issue:'请选择两条独立道路'};
   for(const [active,point,direction,change] of [[drop,first,dir,-laneCount],[add,last,farDir,laneCount]]){
@@ -17522,6 +17840,23 @@ function rampComponent(points){
     if(!fast(road))return {issue:'减道出口和增道入口须接快速路、高速公路或高架主线'};
     const splitIssue=splitRampIssue(road,point.s);
     if(splitIssue)return {issue:splitIssue};
+    const roadEnd=point.s<.45?-1:road.length-point.s<.45?1:0;
+    if(roadEnd){
+      const peer=state.traffic.graph.sections.get(road.id)?.[roadEnd];
+      const peerEnd=peer&&-roadEnd*peer.orientation;
+      const count=World.lanes(road,direction);
+      if(!peer||peer.rampLane||direction!==roadEnd||peer.orientation!==1||
+        World.lanes(peer.road,direction)!==count+change||
+        (change<0&&count<=laneCount))
+        return {issue:'这个接头的后续断面不匹配，请点连续的同向变道接头或改选路中'};
+      if(change<0)start={...point,...World.at(road,roadEnd>0?road.length:0)};
+      else{
+        entryAlignment=road;
+        const next=peer.road;
+        end={...World.at(next,peerEnd>0?next.length:0),r:next,deckSide:direction};
+      }
+      continue;
+    }
     const split=splitRampMainline(road,point.s,direction,change,allocate);
     if(!split)return {issue:'接点太近或所选断面车道不足，请调整位置和车道数'};
     parts.push(...split.parts);removed.add(road.id);
@@ -17532,10 +17867,10 @@ function rampComponent(points){
       const r=split.outgoing;end={...World.at(r,direction>0?0:r.length),r,deckSide:farDir};
     }
   }
-  const exitLane=free?first.selectedLane:undefined;
-  const entryLane=free?(add?World.lanes(entryAlignment,farDir):last.selectedLane):undefined;
+  const exitLane=free?source.selectedLane:undefined;
+  const entryLane=mainlineRampMode()?(add?World.lanes(entryAlignment,farDir):last.selectedLane):undefined;
   const arrivalRequested=free&&$('rampArrivalOverride').checked?Number($('rampArrivalLength').value):undefined;
-  const ramp=makeRamp([start,...points.slice(1,-1),end],allocate(),kind,dir,{laneCount,laneDrop:drop,laneAdd:add,farDir,entryAlignment,exitLane,entryLane,arrivalRequested,earlyMerge:free&&!add,s5Markings:free,terminal:terminalType?{control:terminalType,turn:terminalType==='yield'?'right':$('rampTurn').value}:null});
+  const ramp=makeRamp([start,...points.slice(1,-1),end],allocate(),kind,dir,{laneCount,laneDrop:drop,laneAdd:add,farDir,entryAlignment,exitLane,entryLane,arrivalRequested,earlyMerge:mainlineRampMode()&&!add,s5Markings:mainlineRampMode(),terminal:terminalType?{control:terminalType,turn:terminalType==='yield'?'right':$('rampTurn').value}:null});
   if(!ramp)return {issue:'请选择道路接点'};
   ramp.piers=World.suggestRampPiers(ramp,[...state.roads.filter(r=>!removed.has(r.id)),...parts.map(p=>p.road)]);ramp.supportsStored=true;
   const plan={ramp,parts,removed,nextId:id};
@@ -18038,6 +18373,84 @@ function drawRampDraftDiagnostic(view,ctx){
   }
   ctx.beginPath();ctx.arc(q.x,q.y,6,0,Math.PI*2);ctx.stroke();
   view.label(ctx,entry.label,{x:World.clamp(q.x,75,view.w-75),y:World.clamp(q.y-18,13,view.h-15)},11,'#fff9df',color);
+  ctx.restore();
+}
+
+const rampCardTerminalMarks=new WeakMap();
+function drawRampCardMap(view,ctx){
+  if(!freeRampMode())return;
+  const points=state.points,first=points[0],last=points.length>1&&points.at(-1).r?points.at(-1):null;
+  const hover=state.cursor?.r&&state.cursor;
+  const choices=[first||hover,last||(first?hover:null)];
+  const project=(p,offset=0)=>view.project(p.x-p.dy*offset,p.y+p.dx*offset,p.z+.1);
+  const stroke=(path,color,width)=>{
+    view.trace(ctx,path);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+  };
+  const mark=(label,p,color,dy)=>{
+    const half=Math.min(view.w/2,Math.max(65,label.length*6));
+    view.label(ctx,label,{x:World.clamp(p.x,half,view.w-half),y:World.clamp(p.y+dy,15,view.h-12)},11,'#fff9df',color);
+  };
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  for(const [i,hit] of choices.entries()){
+    if(!hit?.r||!hit.deckSide)continue;
+    const {r,s,deckSide:dir}=hit,count=World.lanes(r,dir);
+    const number=Number($('rampLanes').value),add=i===1&&mainlineRampMode()&&$('rampEntry').value==='add';
+    const lane=add?count:hit.selectedLane??count-1;
+    const color=r.bridge?'#a6e3ff':'#f8dd93';
+    const from=Math.min(r.length,Math.max(0,s-dir*(i?0:34)));
+    const to=Math.min(r.length,Math.max(0,s+dir*(i?34:0)));
+    for(let j=0;j<number;j++){
+      const samples=Array.from({length:9},(_,k)=>{
+        const p=World.at(r,from+(to-from)*k/8);
+        const offset=add?World.laneAtSection(r,dir,count-1,p.s)+dir*(j+1)*World.laneWidth(r):
+          World.laneAtSection(r,dir,Math.min(lane+j,count-1),p.s);
+        return project(p,offset);
+      });
+      stroke(samples,'#233e35',5);stroke(samples,color,2.4);
+      const tip=samples[7],tail=samples[4];
+      if(Math.hypot(tip.x-tail.x,tip.y-tail.y)<2)continue;
+      const angle=Math.atan2(tip.y-tail.y,tip.x-tail.x);
+      const fins=[-.48,.48].map(d=>({x:tip.x-8*Math.cos(angle+d),y:tip.y-8*Math.sin(angle+d)}));
+      stroke([fins[0],tip,fins[1]],color,2);
+    }
+    const caption=rampAnchorCaption(hit,add);
+    mark((i?'入口 · ':'出口 · ')+caption,project(hit),r.bridge?'#2e5364':'#3c5446',i?24:-19);
+  }
+  const draft=state.draftRoad,m=draft?.ramp;
+  if(m?.terminal&&!state.invalid){
+    if(!rampCardTerminalMarks.has(draft)){
+      const local=state.roads.find(r=>r.id===m.ground),host=state.roads.find(r=>r.id===m.host);
+      const graph=World.network([local,host,draft].filter(Boolean));
+      const marks=[];
+      for(const list of graph.adj)for(const arc of list){
+        if(!arc.junction?.terminal||arc.r!==local&&arc.r!==draft)continue;
+        const dir=Math.sign(arc.end-arc.from),count=World.lanes(arc.r,dir),yielding=m.terminal.control==='yield';
+        if(!count||yielding&&m.kind==='down'&&arc.r!==draft)continue;
+        if(yielding&&m.kind==='up'&&!graph.adj[arc.to].some(next=>next.r===draft&&World.turnAllowed(arc,next)))continue;
+        const at=World.at(arc.r,arc.end-dir*World.stopLineDistance(arc)),half=World.laneWidth(arc.r)/2;
+        const inner=World.laneOffset(arc.r,dir,0)-dir*half;
+        const outer=World.laneOffset(arc.r,dir,count-1)+dir*half;
+        marks.push({road:arc.r.id,at,inner,outer,yielding,dir});
+      }
+      rampCardTerminalMarks.set(draft,marks);
+    }
+    for(const {at,inner,outer,yielding,dir} of rampCardTerminalMarks.get(draft)){
+      if(yielding){
+        const ahead={...at,x:at.x+at.dx*dir*1.7,y:at.y+at.dy*dir*1.7};
+        for(const fraction of [.22,.5,.78]){
+          const offset=inner+(outer-inner)*fraction;
+          view.trace(ctx,[project(at,offset-.5),project(ahead,offset),project(at,offset+.5)]);
+          ctx.closePath();ctx.fillStyle='#fff3d5';ctx.fill();ctx.strokeStyle='#233e35';ctx.lineWidth=.8;ctx.stroke();
+        }
+      }else{
+        const endpoints=[project(at,inner),project(at,outer)];
+        stroke(endpoints,'#233e35',5);stroke(endpoints,'#fff3d5',2.4);
+      }
+    }
+    const local=state.roads.find(r=>r.id===m.ground);
+    if(local)mark(m.terminal.control==='signal'?'信号停车线':'右转 · 让地面直行',
+      project(World.at(local,m.footS)),'#455443',-28);
+  }
   ctx.restore();
 }
 
@@ -20922,6 +21335,485 @@ const CityEconomyUI = (() => {
 })();
 
 </script>
+<script data-source="pier-tools.js">
+'use strict';
+
+const editablePierRoad=road=>road?.built&&(road.bridge||road.ramp?.physical&&!road.ramp.underground);
+
+function activePierRoad(){
+  if(state.mode==='bridge'&&!state.manualBridge&&state.points.length>=2)return state.draftRoad;
+  if(state.mode==='pier'&&editablePierRoad(state.selectedBridge)&&visibleRoad(state.selectedBridge))return state.selectedBridge;
+  return null;
+}
+
+function visiblePierFractions(road){
+  const preview=state.pierPreview;
+  return preview?.road===road&&!preview.problem?preview.piers:road.piers;
+}
+
+function clearPierPreview(){
+  state.pierPreview=null;state.pierProblem=null;
+}
+
+function pierFoot(point){
+  return {...point,z:World.height(point.x,point.y)};
+}
+
+function pierAnchor(road,fraction,part=-1,ratio=0){
+  if(part<0)return World.at(road,road.length*fraction);
+  const p=World.supportFeet(road,fraction)[part],ground=World.height(p.x,p.y);
+  return {...p,z:ground+(p.z-World.deckDepth(road)-ground)*ratio};
+}
+
+function pierHandleAt(x,y){
+  const active=activePierRoad();
+  const roads=state.mode==='pier'?state.roads.filter(r=>editablePierRoad(r)&&visibleRoad(r)):active?[active]:[];
+  let hit=null;
+  function offer(road,index,part,ratio,distance,radius){
+    if(distance>radius||hit&&distance+(road===active?-.3:0)>=hit.score)return;
+    hit={road,index,part,ratio,score:distance+(road===active?-.3:0)};
+  }
+  const project=p=>view.project(p.x,p.y,p.z);
+  for(const road of roads)for(const [index,f] of road.piers.entries()){
+    const top=project(pierAnchor(road,f));
+    offer(road,index,-1,0,Math.hypot(x-top.x,y-top.y),road===active?12:8);
+    if(state.mode!=='pier')continue;
+    for(const [part,p] of World.supportFeet(road,f).entries()){
+      const foot=project(pierFoot(p)),end=project(pierAnchor(road,f,part,1));
+      const dx=end.x-foot.x,dy=end.y-foot.y;
+      const ratio=World.clamp(((x-foot.x)*dx+(y-foot.y)*dy)/(dx*dx+dy*dy||1),0,1);
+      offer(road,index,part,ratio,Math.hypot(x-foot.x-ratio*dx,y-foot.y-ratio*dy),8);
+    }
+  }
+  return hit;
+}
+
+function pickPierStructure(x,y){
+  const hit=closestScreen(x,y,editablePierRoad);
+  clearPierPreview();
+  state.selectedBridge=hit&&hit.distance<Math.max(13,World.width(hit.r)*view.scale/2+4)?hit.r:null;
+  state.pierIndex=-1;updateUI();dirty=true;
+}
+
+function pierEditProblem(road,piers,changed){
+  const spans=[0,...piers,1];
+  for(let i=1;road.bridge&&i<spans.length;i++){
+    if((spans[i]-spans[i-1])*road.length>162){
+      return {message:'桥跨超过 162 m',point:World.at(road,road.length*(spans[i]+spans[i-1])/2)};
+    }
+  }
+  if(changed<0||changed>=piers.length)return null;
+  for(const foot of World.supportFeet(road,piers[changed])){
+    const blocked=state.roads.find(r=>r.id!==road.id&&World.pierBlocksRoad(foot,r));
+    const gate=[...state.traffic.access.values()].some(r=>World.pierBlocksRoad(foot,r));
+    if(blocked||gate)return {message:gate?'墩脚占用地块入口':'墩脚占用下方道路',point:pierFoot(foot),road:blocked};
+    if(state.parcels.some(p=>Districts.parts(p).some(tile=>Districts.contains(tile,foot,3))))
+      return {message:'墩脚占用地块',point:pierFoot(foot)};
+    if(road.alignmentBridge&&foot.z-World.height(foot.x,foot.y)<2.2)
+      return {message:'墩脚处桥面离地不足',point:pierFoot(foot)};
+  }
+  return null;
+}
+
+function startPierDrag(pointer){
+  const hit=pierHandleAt(pointer.x,pointer.y);
+  if(!hit)return false;
+  clearPierPreview();
+  const {road:r,index:i,part,ratio}=hit;
+  if(state.mode==='pier')state.selectedBridge=r;
+  state.pierIndex=i;
+  const point=pierAnchor(r,r.piers[i],part,ratio);
+  drag={type:'pier',r,i,part,ratio,start:pointer,origin:view.project(point.x,point.y,point.z),before:snapshot()};
+  updateUI();dirty=true;
+  return true;
+}
+
+function previewPierDrag(d,p){
+  const dx=p.x-d.start.x,dy=p.y-d.start.y;
+  if(!d.moved&&Math.hypot(dx,dy)<3)return;
+  d.moved=true;
+  const {r,i,part,ratio,origin}=d;
+  const lo=(r.piers[i-1]??0)+9/r.length,hi=(r.piers[i+1]??1)-9/r.length;
+  let best=Infinity,fraction=r.piers[i];
+  for(let j=0;j<=400;j++){
+    const f=lo+(hi-lo)*j/400,at=pierAnchor(r,f,part,ratio),q=view.project(at.x,at.y,at.z);
+    const gap=Math.hypot(q.x-origin.x-dx,q.y-origin.y-dy);
+    if(gap<best){best=gap;fraction=f;}
+  }
+  const piers=[...r.piers];piers[i]=fraction;
+  state.pierPreview={road:r,piers,problem:pierEditProblem(r,piers,i)};
+  updateUI();dirty=true;
+}
+
+function applyPierEdit(road,piers,index,before,problem){
+  state.pierPreview=null;
+  if(state.mode!=='bridge'){
+    const candidate={...road,piers};
+    const issue=problem?.message||constructionIssue(candidate);
+    if(issue){
+      state.pierProblem=problem??{message:issue,point:World.at(road,road.length*(piers[index]??.5))};
+      flash(issue);updateUI();dirty=true;return;
+    }
+  }
+  clearPierPreview();road.piers=piers;state.pierIndex=index;
+  if(state.mode==='bridge'){pierDraft=[...piers];preview();}
+  else remember(before);
+  updateUI();dirty=true;
+}
+
+function finishPierDrag(d,p){
+  previewPierDrag(d,p);
+  const draft=state.pierPreview;
+  if(!draft||Math.abs(draft.piers[d.i]-d.r.piers[d.i])*d.r.length<.05){state.pierPreview=null;return;}
+  applyPierEdit(d.r,draft.piers,d.i,d.before,draft.problem);
+}
+
+function pierSpans(road,piers=road.piers){
+  const bounds=[0,...piers,1];
+  return bounds.slice(1).map((to,i)=>({i,from:bounds[i],to,length:(to-bounds[i])*road.length}));
+}
+
+function pierChange(add,spanIndex=null){
+  const road=activePierRoad();
+  if(!road||pending||drag?.type==='pier')return;
+  const before=snapshot(),piers=[...road.piers];
+  if(!add){
+    if(state.pierIndex<0||state.pierIndex>=piers.length)return;
+    piers.splice(state.pierIndex,1);
+    applyPierEdit(road,piers,-1,before,pierEditProblem(road,piers,-1));
+    return;
+  }
+  const spans=pierSpans(road);
+  const span=spanIndex==null?spans.reduce((max,v)=>max.length>=v.length?max:v):spans[spanIndex];
+  if(!span||span.length<20){flash('这一跨没有足够位置');return;}
+  piers.splice(span.i,0,(span.from+span.to)/2);
+  applyPierEdit(road,piers,span.i,before,pierEditProblem(road,piers,span.i));
+}
+
+function bindPierTools(){
+  $('addPier').onclick=()=>pierChange(true);
+  $('delPier').onclick=$('mapRemovePier').onclick=()=>pierChange(false);
+  for(const button of $('mapPierActions').querySelectorAll('[data-add-pier]'))
+    button.onclick=()=>pierChange(true,Number(button.dataset.addPier));
+}
+
+function syncPierControls(){
+  const road=activePierRoad(),i=state.pierIndex,draft=state.pierPreview;
+  const piers=draft?.road===road?draft.piers:road?.piers;
+  const info=$('pierInfo'),section=$('pierSection');
+  section.hidden=!road;
+  $('addPier').disabled=!road||!!pending||drag?.type==='pier';
+  $('delPier').disabled=!road||!(i>=0&&i<piers?.length)||!!pending||drag?.type==='pier';
+  if(!road){info.textContent='点击桥面或墩身';info.classList.remove('error');return;}
+  const name=road.ramp?'匝道':road.alignmentBridge?'主桥':'高架';
+  const type=road.portalHalfSpan?'道路两侧支撑':road.medianPier?'中央落墩':'单柱支撑';
+  paintPierSection(section.querySelector('canvas'),type);
+  section.querySelector('figcaption').textContent=name+' · '+type;
+  const issue=draft?.problem??state.pierProblem;
+  info.classList.toggle('error',!!issue);
+  const spans=pierSpans(road,piers);
+  const measured=i>=0&&i<piers.length?'第 '+(i+1)+' 墩 · 前跨 '+Math.round(spans[i].length)+' m · 后跨 '+Math.round(spans[i+1].length)+' m':
+    piers.length+' 处墩位 · 可点跨中加墩';
+  info.textContent=measured+(issue?' · '+issue.message:'');
+}
+
+function paintPierSection(canvas,type){
+  if(canvas.dataset.section===type)return;
+  canvas.dataset.section=type;
+  const c=canvas.getContext('2d');
+  c.setTransform(2,0,0,2,0,0);
+  c.fillStyle='#c5d0bc';c.fillRect(0,0,160,67);
+  c.fillStyle='#9cac91';c.fillRect(0,56,160,11);
+  c.fillStyle='#526965';
+  if(type==='中央落墩'){c.fillRect(18,49,54,7);c.fillRect(88,49,54,7);}
+  else c.fillRect(31,49,98,7);
+  c.strokeStyle='#e5ebd9';c.lineWidth=1;c.setLineDash([4,3]);c.stroke(new Path2D('M37 52H123'));c.setLineDash([]);
+  c.fillStyle='#4a626f';c.fillRect(30,16,100,6);
+  c.fillStyle='#778b82';
+  if(type==='道路两侧支撑'){c.fillRect(19,22,122,5);c.fillRect(20,27,6,29);c.fillRect(134,27,6,29);}
+  else {c.fillRect(76,22,8,34);if(type==='中央落墩')c.fillRect(56,22,48,5);}
+}
+
+function drawPierEditor(view,ctx){
+  const road=activePierRoad(),panel=$('mapPierActions');
+  panel.hidden=state.mode!=='pier'||!road||!!pending||drag?.type==='pier';
+  if(!road)return;
+  const draft=state.pierPreview,piers=draft?.road===road?draft.piers:road.piers;
+  const selected=state.pierIndex,spans=pierSpans(road,piers);
+  const project=p=>view.project(p.x,p.y,p.z);
+  const at=f=>project(pierAnchor(road,f));
+  const handles=[],buttons=[];
+  const mark=(p,r,fill,edge)=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,2*Math.PI);
+    ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=2;ctx.stroke();
+  };
+  function pinned(button,f,side,width){
+    const p=at(f),a=at(Math.max(0,f-.02)),b=at(Math.min(1,f+.02));
+    const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy)||1;
+    const normal=(dx<0?-1:1)*side/length,near=width===44?32:20;
+    for(const offset of [near,near+15,-near,-near-15,near+30,-near-30]){
+      const x=p.x+dy*offset*normal-width/2,y=p.y-dx*offset*normal-13;
+      if(x<4||x+width>view.w-4||y<4||y>view.h-30)continue;
+      if(handles.some(h=>h.x>=x-8&&h.x<=x+width+8&&h.y>=y-8&&h.y<=y+34))continue;
+      if(buttons.some(r=>x<r.right+3&&x+width>r.x-3&&y<r.y+29&&y+29>r.y))continue;
+      button.hidden=false;button.style.left=x+'px';button.style.top=y+'px';
+      buttons.push({x,y,right:x+width});return;
+    }
+    button.hidden=true;
+  }
+  ctx.save();ctx.lineCap='round';
+  const adjacent=spans.filter(span=>span.i===selected||span.i===selected+1);
+  if(selected>=0&&selected<piers.length){
+    for(const span of adjacent){
+      const samples=Array.from({length:17},(_,j)=>at(span.from+(span.to-span.from)*j/16));
+      view.trace(ctx,samples);ctx.strokeStyle='#253c34';ctx.lineWidth=7;ctx.stroke();
+      view.trace(ctx,samples);ctx.strokeStyle='#eabc6f';ctx.lineWidth=3;ctx.stroke();
+      const mid=samples[8];
+      view.label(ctx,Math.round(span.length)+' m',{x:mid.x,y:mid.y-14},11,'#fff4d7','#3d5549');
+    }
+  }
+  for(const [i,f] of piers.entries()){
+    const pivot=at(f),chosen=i===selected,ink=chosen?'#ffca78':'#f3efce';
+    if(chosen&&state.mode==='pier')for(const [part,foot] of World.supportFeet(road,f).entries()){
+      const end=project(pierAnchor(road,f,part,1)),ground=project(pierFoot(foot));
+      view.trace(ctx,[pivot,end,ground]);ctx.strokeStyle='#283e34';ctx.lineWidth=5;ctx.stroke();
+      view.trace(ctx,[pivot,end,ground]);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke();
+      mark(ground,5,ink,'#34473a');
+    }
+    mark(pivot,chosen?7:5,ink,'#36513f');
+  }
+  const problem=draft?.problem??state.pierProblem;
+  if(problem){
+    const q=project(problem.point);
+    mark(q,8,'#a44134','#ffe2be');
+    view.label(ctx,problem.message,{x:World.clamp(q.x,76,view.w-76),y:q.y-22},11,'#fff4dd','#a44134');
+  }
+  ctx.restore();
+  if(panel.hidden)return;
+  for(const structure of state.roads){
+    if(!editablePierRoad(structure)||!visibleRoad(structure))continue;
+    for(const f of structure.piers){
+      handles.push(project(pierAnchor(structure,f)));
+      for(const [part] of World.supportFeet(structure,f).entries())
+        for(const ratio of [0,.33,.66,1])handles.push(project(pierAnchor(structure,f,part,ratio)));
+    }
+  }
+  const canAdd=(selected>=0?adjacent:[spans.reduce((max,v)=>max.length>=v.length?max:v)]).filter(s=>s.length>=20);
+  for(const [i,button] of [...panel.querySelectorAll('[data-add-pier]')].entries()){
+    const s=canAdd[i];button.hidden=true;
+    if(!s)continue;
+    const left=at(s.from),right=at(s.to);
+    if(Math.hypot(left.x-right.x,left.y-right.y)<44)continue;
+    button.dataset.addPier=s.i;
+    button.setAttribute('aria-label','在 '+Math.round(s.length)+' 米跨中增加桥墩');
+    pinned(button,(s.from+s.to)/2,-1,26);
+  }
+  const remove=$('mapRemovePier');remove.hidden=true;
+  if(selected>=0&&selected<piers.length)pinned(remove,piers[selected],1,44);
+}
+
+</script>
+<script data-source="zone-cards.js">
+'use strict';
+
+const ZoneCards=(()=>{
+  function drawModel(canvas,type,density){
+    const key=type+'/'+density;
+    if(canvas.dataset.model===key)return;
+    canvas.dataset.model=key;
+    const ctx=canvas.getContext('2d'),scale=type==='works'?1.44:2.23,depth=type==='works'?32:21;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#dce5d1';ctx.fillRect(0,0,canvas.width,canvas.height);
+    const preview={
+      scale, onScreen:()=>true, trace:MapView.prototype.trace,
+      project:(x,y,z)=>({x:75+scale*(.94*x+.40*(y-depth)),y:62+scale*(.22*x-.66*(y-depth)-.9*z)})
+    };
+    const point=(x,y,z)=>({x,y,z});
+    if(type==='works')IndustrialAssets.draw(preview,ctx,point,density);
+    else BuildingAssets.draw(preview,ctx,point,type,density,1);
+  }
+
+  const paintArt={
+    box:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]],
+    brush:[[0,2],[1,2],[2,1],[3,1],[4,0]],
+    fill:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],
+    erase:[[1,0],[2,0],[3,0],[1,1],[2,1],[3,1],[1,2],[3,2]]
+  };
+  function drawPaint(canvas,tool){
+    if(canvas.dataset.toolArt)return;
+    canvas.dataset.toolArt=tool;
+    const ctx=canvas.getContext('2d'),x=9,y=7,cell=14,padding=2;
+    ctx.fillStyle='#dce5d1';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#c9d5be';
+    for(let j=0;j<3;j++)for(let i=0;i<5;i++)ctx.fillRect(x+i*cell,y+j*cell,cell-padding,cell-padding);
+    ctx.fillStyle=tool==='erase'?'#8c7060':'#567d5c';
+    for(const [i,j] of paintArt[tool])ctx.fillRect(x+i*cell,y+j*cell,cell-padding,cell-padding);
+    if(tool==='box'){
+      ctx.strokeStyle='#2d573d';ctx.setLineDash([4,2]);ctx.lineWidth=2;
+      ctx.strokeRect(x+cell-2,y+cell-2,cell*3+2,cell*2+2);
+      ctx.setLineDash([]);
+    }
+    if(tool==='erase'){
+      const a=x+2.5*cell-1,b=y+2.5*cell-1;
+      ctx.strokeStyle='#9c4540';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(a-4,b-4);ctx.lineTo(a+4,b+4);ctx.moveTo(a-4,b+4);ctx.lineTo(a+4,b-4);ctx.stroke();
+    }
+  }
+
+  function sync(state,modelNames){
+    const erase=state.zoneType==='erase',fixed=!['auto','1x1'].includes(state.zoneSize);
+    $('zoneDensity').hidden=$('zoneFootprints').hidden=erase;
+    for(const b of $('zoneDensity').children){
+      b.setAttribute('aria-pressed',String(b.dataset.density===state.zoneDensity));
+      if(!erase){
+        b.title=modelNames[state.zoneType][b.dataset.density];
+        b.setAttribute('aria-label',b.textContent.trim()+' · '+b.title);
+        drawModel(b.querySelector('canvas'),state.zoneType,b.dataset.density);
+      }
+    }
+    for(const b of $('zoneSizes').children)b.setAttribute('aria-pressed',String(b.dataset.zoneSize===state.zoneSize));
+    for(const b of $('zoneOptions').querySelectorAll('[data-zone],[data-zoning],[data-paint]')){
+      const {zone,zoning,paint}=b.dataset;
+      const active=zone?zone===state.zoneType:zoning?zoning===state.zoningStyle:!erase&&!fixed&&paint===state.paint;
+      b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+      if(paint==='fill')b.hidden=state.zoningStyle!=='front';
+      if(paint||zone==='erase')drawPaint(b.querySelector('canvas'),paint||'erase');
+    }
+  }
+
+  function drawIssue(view,ctx,point,message){
+    const q=view.project(point.x,point.y,point.z??World.height(point.x,point.y));
+    const half=Math.min(view.w/2,message.length*6+9);
+    ctx.save();ctx.fillStyle='#a53e32';ctx.strokeStyle='#ffefd7';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(q.x,q.y,5,0,Math.PI*2);ctx.fill();ctx.stroke();
+    view.label(ctx,message,{x:World.clamp(q.x,half,view.w-half),y:World.clamp(q.y-19,12,view.h-12)},11,'#fff3d7','#8e3d30');
+    ctx.restore();
+  }
+
+  function drawPreview(view,ctx,state,zonePlan){
+    if(state.zonePreview)for(const lot of state.zonePreview){
+      const ring=Districts.corners(lot).map(p=>view.project(p.x,p.y,World.height(p.x,p.y)+.1));
+      ctx.save();view.trace(ctx,ring);ctx.closePath();ctx.fillStyle='#a8393349';ctx.fill();
+      ctx.strokeStyle='#93392c';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.restore();
+    }
+    if(state.zonePreviewIssue){
+      const {point,message}=state.zonePreviewIssue;
+      drawIssue(view,ctx,point,message);
+    }
+    for(const {lot,gate,freight,issue,traffic} of zonePlan?.entries??[]){
+      const terrain=gate?.pts[0].z;
+      const project=p=>view.project(p.x,p.y,terrain??World.height(p.x,p.y));
+      const ring=Districts.corners(lot).map(project);
+      ctx.save();
+      if(!issue){
+        ctx.globalAlpha=.84;
+        Districts.draw(view,ctx,lot,!!gate,false,false,terrain,gate);
+        const road=view.frameRoads.get(gate?.service);
+        if(road)Districts.drawGate(view,ctx,lot,gate,road,view.frameSections);
+        ctx.globalAlpha=1;
+      }
+      view.trace(ctx,ring);
+      ctx.closePath();
+      if(issue||!gate){ctx.fillStyle=issue?'#ae443b45':'#d9ad624a';ctx.fill();}
+      ctx.strokeStyle=issue?'#a93528':'#fdf3c2';
+      ctx.lineWidth=2;ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([]);
+      const gateLabels=[];
+      const center=Districts.center(lot),c=project(center);
+      let walkingLabel;
+      if(gate&&!issue){
+        const yard=gate.industrialSite;
+        const links=yard&&yard.entry!==yard.exit?[[yard.entry,'货车进'],[yard.exit,'货车出']]:
+          [[gate,yard?'货车进／出':lot.type==='shop'?'顾客入口':'车行入口']];
+        if(freight&&freight!==gate)links.push([freight,'收货口']);
+        const road=view.frameRoads.get(gate.service);
+        const walk=Districts.walkEntrance(lot,gate,road);
+        if(walk){
+          const points=[...walk.entry,Walking.sidewalk(road,walk.s,walk.side)].map(p=>view.project(p.x,p.y,p.z+.25));
+          view.trace(ctx,points);ctx.strokeStyle='#fce9b1';ctx.lineWidth=5;ctx.stroke();
+          view.trace(ctx,points);ctx.strokeStyle='#855d38';ctx.setLineDash([3,2]);ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
+          const door=points[0];ctx.fillStyle='#ffdf92';ctx.strokeStyle='#855d38';
+          ctx.beginPath();ctx.arc(door.x,door.y,3.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+          walkingLabel=gate.industrialSite?points.at(-1):door;
+        }
+        for(const [drive,label] of links){
+          const a=view.project(drive.pts[0].x,drive.pts[0].y,drive.pts[0].z+.12);
+          const mouth=drive.frontageGate,b=view.project(mouth.x,mouth.y,mouth.z+.12);
+          const tint=label==='货车出'?'#85c8ff':'#b5edab';
+          view.trace(ctx,[a,b]);ctx.strokeStyle='#24463e';ctx.lineWidth=5;ctx.stroke();
+          view.trace(ctx,[a,b]);ctx.strokeStyle=tint;ctx.lineWidth=2;ctx.stroke();
+          ctx.beginPath();ctx.arc(b.x,b.y,4,0,Math.PI*2);ctx.fillStyle=tint;ctx.fill();
+          ctx.strokeStyle='#24463e';ctx.lineWidth=1.5;ctx.stroke();
+          const dx=c.x-b.x,dy=c.y-b.y,length=Math.hypot(dx,dy);
+          const nx=length>1?dx/length:0,ny=length>1?dy/length:1;
+          gateLabels.push({
+            label,tint,road:drive.service,
+            from:{x:b.x+nx*8,y:b.y+ny*8},
+            at:{x:b.x+nx*34,y:b.y+ny*34}
+          });
+        }
+      }
+      for(const {enters,points} of traffic?.movements??[]){
+        const path=points.map(p=>view.project(p.x,p.y,p.z+.2));
+        const [a,b]=enters?path.slice(0,2):path.slice(1);
+        const angle=Math.atan2(b.y-a.y,b.x-a.x);
+        const position=enters?.26:.74;
+        const x=a.x+(b.x-a.x)*position,y=a.y+(b.y-a.y)*position;
+        const tip=World.clamp(Math.hypot(b.x-a.x,b.y-a.y)*.38,3,7);
+        view.trace(ctx,path);ctx.strokeStyle='#fff5df';ctx.lineWidth=5;ctx.stroke();
+        ctx.strokeStyle=enters?'#1b8255':'#2671c9';ctx.lineWidth=3;ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x-tip*Math.cos(angle-.55),y-tip*Math.sin(angle-.55));ctx.lineTo(x,y);
+        ctx.lineTo(x-tip*Math.cos(angle+.55),y-tip*Math.sin(angle+.55));ctx.stroke();
+      }
+      const compact=gateLabels.length===2&&Math.hypot(
+        gateLabels[0].at.x-gateLabels[1].at.x,gateLabels[0].at.y-gateLabels[1].at.y)<118;
+      for(const {label,tint,road,from,at} of gateLabels){
+        const text=compact?label:label+' · '+state.traffic.roadName(road)+'（地面）';
+        const half=Math.min(view.w/2,text.length*6+9);
+        const spot={x:World.clamp(at.x,half,view.w-half),y:World.clamp(at.y,14,view.h-14)};
+        view.trace(ctx,[from,spot]);ctx.strokeStyle='#24463e';ctx.lineWidth=1.5;ctx.stroke();
+        view.label(ctx,text,spot,11,tint,'#24463e');
+      }
+      if(walkingLabel){
+        const x=World.clamp(walkingLabel.x+30,31,view.w-31),dy=walkingLabel.y<c.y?-1:1;
+        let y=World.clamp(walkingLabel.y+dy*18,12,view.h-12);
+        if(gateLabels.some(({at})=>Math.abs(at.x-x)<114&&Math.abs(at.y-y)<18))
+          y=World.clamp(y+dy*21,12,view.h-12);
+        view.label(ctx,'人行门',{x,y},10,'#6c492f','#fff0cbe8');
+      }
+      if(!issue&&gateLabels.length===2&&compact){
+        const host=gateLabels[0].road,text=state.traffic.roadName(host)+' · 地面层';
+        view.label(ctx,text,{x:World.clamp((gateLabels[0].at.x+gateLabels[1].at.x)/2,74,view.w-74),
+          y:World.clamp((gateLabels[0].at.y+gateLabels[1].at.y)/2-25,16,view.h-16)},10,'#f6efcf','#3a5948');
+      }
+      const cut=traffic?.check?.cut;
+      if(cut){
+        const q=cut.point,p=view.project(q.x,q.y,q.z??World.height(q.x,q.y));
+        ctx.fillStyle='#9f3829';ctx.strokeStyle='#fff5df';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(p.x,p.y,8,0,Math.PI*2);ctx.fill();ctx.stroke();
+        view.label(ctx,'断点',{x:p.x,y:p.y-16},12,'#9f3829');
+      }
+      const [w,d]=lot.size??[1,1];
+      const density=lot.density??'low';
+      const model=zoneModelNames[lot.type]?.[density];
+      const mouth=gate?.frontageGate;
+      const front=mouth?project(mouth):{x:c.x,y:c.y+1};
+      const dx=c.x-front.x,dy=c.y-front.y,length=Math.hypot(dx,dy)||1;
+      const normal={x:dx/length,y:dy/length};
+      const depth=Math.max(...ring.map(p=>(p.x-c.x)*normal.x+(p.y-c.y)*normal.y));
+      const distance=depth+18;
+      const label=issue?(issue.includes('装卸至少')?'货车转弯及装卸空间不足':issue.includes('留出接车空间')?'厂门接车空间不足':'不可放置'):gate?(model??Districts.types[lot.type].name):'待接地面路';
+      view.label(ctx,label+' · '+w+'×'+d+' 格',{
+        x:World.clamp(c.x+normal.x*distance,92,view.w-92),
+        y:World.clamp(c.y+normal.y*distance,16,view.h-16)
+      },11,'#fff7dc',issue?'#8f3025':'#254f3f');
+      ctx.restore();
+    }
+  }
+
+  return {sync,drawPreview};
+})();
+
+</script>
 <script data-source="app.js">
 'use strict';
 const $=id=>document.getElementById(id);
@@ -21429,7 +22321,7 @@ function refreshWalking(){
   state.traffic.crossingGeometry=new WeakMap();state.traffic.timingCache=new WeakMap();
   state.walking?.configure(state.roads,state.traffic.graph,state.traffic.signalPlans,state.traffic.signals,state.ringFootbridges);
 }
-function remember(before){refreshWalking();history.push(before);if(history.length>64)history.shift();future=[];save();updateUI();}
+function remember(before){constructionDrafts.clear();refreshWalking();history.push(before);if(history.length>64)history.shift();future=[];save();updateUI();}
 function visibleRoad(road){
   const layer=state.visibleLayer;
   if(!layer||layer==='all')return true;
@@ -21684,18 +22576,59 @@ function clearStackDraft(){
   $('roadClass').value=state.stackPreviousClass;
   state.stackPreviousClass=null;state.stackSource=null;
 }
-function resetDraft(){clearStackDraft();state.riseSource=null;clearZoneModulePreview();if(state.mode==='ramp')view.orbitPoint=null;view.rampContact=null;state.connectionResult='';state.edgeConstruction=null;state.extraDrafts=[];state.junctionPreview=[];state.editHover=null;state.points=[];state.cursor=null;state.draftRoad=null;state.invalid='';if(state.manualBridge)state.manualBridge={legs:[],height:null};pierDraft=null;dirty=true;}
+function resetDraft(){clearStackDraft();clearPierPreview();state.riseSource=null;clearZoneModulePreview();if(state.mode==='ramp')view.orbitPoint=null;view.rampContact=null;state.connectionResult='';state.rampLayerChoice=null;state.edgeConstruction=null;state.extraDrafts=[];state.junctionPreview=[];state.editHover=null;state.points=[];state.cursor=null;state.draftRoad=null;state.invalid='';if(state.manualBridge)state.manualBridge={legs:[],height:null};pierDraft=null;dirty=true;}
 const constructionSettings=new Map();
+const constructionDrafts=new Map();
 const constructionFields=['layout','roadClass','structure'];
-function changeMode(mode){
+function pauseConstruction(mode){
+  if(mode==='median'&&state.medianDraft?.stations.length){
+    constructionDrafts.set(mode,{median:state.medianDraft,layout:$('layout').value,roadClass:$('roadClass').value,
+      lift:$('medianLift').value,offsetFeet:$('medianOffsetFeet').checked});
+  }else if(['road','bridge','ramp'].includes(mode)&&(state.points.some(p=>!p.postBuild)||state.stackSource||state.manualBridge?.legs.length)){
+    constructionDrafts.set(mode,{points:state.points,cursor:state.cursor,manualBridge:state.manualBridge,
+      roadHeight:state.roadHeight,stackSource:state.stackSource,stackPreviousClass:state.stackPreviousClass,
+      roadClass:$('roadClass').value,riseSource:state.riseSource,rampLayerChoice:state.rampLayerChoice,rampContact:view.rampContact,
+      orbitPoint:view.orbitPoint,pierDraft,edgeState:state.edgeConstruction});
+  }else if(mode==='zone'&&state.zonePlan?.ready){
+    constructionDrafts.set(mode,{zonePlan:state.zonePlan});
+  }else if(mode==='pier'&&activePierRoad()){
+    constructionDrafts.set(mode,{selectedBridge:state.selectedBridge,pierIndex:state.pierIndex});
+  }
+}
+function resumeConstruction(mode){
+  const draft=constructionDrafts.get(mode);
+  constructionDrafts.delete(mode);
+  if(!draft)return false;
+  if(mode==='median'){
+    state.medianDraft=draft.median;$('layout').value=draft.layout;$('roadClass').value=draft.roadClass;
+    $('medianLift').value=draft.lift;$('medianOffsetFeet').checked=draft.offsetFeet;
+    $('medianBridgeTray').hidden=false;refreshMedianBridge();
+  }else if(mode==='zone'){
+    if(draft.zonePlan.graph===state.traffic.graph&&draft.zonePlan.existing===state.parcels)writeZonePreview(draft.zonePlan);
+  }else if(mode==='pier'){
+    state.selectedBridge=draft.selectedBridge;state.pierIndex=draft.pierIndex;
+  }else{
+    Object.assign(state,{points:draft.points,cursor:draft.cursor,manualBridge:draft.manualBridge,
+      roadHeight:draft.roadHeight,stackSource:draft.stackSource,stackPreviousClass:draft.stackPreviousClass,
+      riseSource:draft.riseSource,rampLayerChoice:draft.rampLayerChoice,edgeConstruction:draft.edgeState});
+    $('roadClass').value=draft.roadClass;
+    view.rampContact=draft.rampContact;view.orbitPoint=draft.orbitPoint;pierDraft=draft.pierDraft;
+  }
+  return true;
+}
+function changeMode(mode,keepDraft=false){
+  if(drag?.type==='pier')return;
+  const previous=state.mode;
+  if(keepDraft&&previous===mode)return;
+  if(keepDraft)pauseConstruction(previous);
+  else constructionDrafts.delete(mode);
   state.medianDraft=null;$('medianBridgeTray').hidden=true;
   if(mode!=='look'&&watchingLanes)toggleLaneDiagnosis(false);
   endStructureEditor();
-  if(drag?.type==='pier')return;
   if(drag?.type==='built-ramp')clearBuiltRampDrag();
   const carry=state.points.length===1&&state.points[0].r&&['road','bridge'].includes(mode)?state.points[0]:null;
   const fixed=!state.manualBridge&&state.points.length>=2&&['road','bridge'].includes(mode)&&['road','bridge'].includes(state.mode);
-  const previous=state.mode;
+  if(['ramp','zone','pier'].includes(previous)&&mode!==previous)RoadPicker.settings(false);
   if(previous!==mode&&['road','bridge'].includes(previous))
     constructionSettings.set(previous,{fields:constructionFields.map(id=>id==='roadClass'&&state.stackSource?state.stackPreviousClass:$(id).value),shape:state.shape,sidewalk:state.sidewalkChoice});
   const old=fixed?state.points.slice():null;resetDraft();state.manualBridge=null;state.mode=mode;if($('contours').checked)view.dirty=true;
@@ -21707,46 +22640,23 @@ function changeMode(mode){
   state.laneArrowTool=false;state.sectionEdit=null;state.zonePreview=null;state.gateOptions=null;state.inspectedJunction=null;state.turnPicking=null;state.hitCount=0;state.hitCycle=0;state.highlight=null;state.inspectedLot=null;state.inspectedRoad=null;
   if(old)state.points=old;else if(carry)state.points=[carry];
   if(mode==='bridge'&&!['line','curve'].includes(state.shape))state.shape='line';
-  if(mode==='pier'&&!state.selectedBridge)state.selectedBridge=state.roads.filter(r=>r.built&&(r.bridge||r.ramp?.physical)).at(-1)||null;
-  state.pierIndex=-1;preview();updateUI();
+  if(mode==='pier'&&!state.selectedBridge)state.selectedBridge=state.roads.filter(editablePierRoad).at(-1)||null;
+  state.pierIndex=-1;
+  if(keepDraft)resumeConstruction(mode);
+  if(!state.medianDraft)preview();
+  updateUI();
 }
-function activePierRoad(){return state.mode==='bridge'&&state.points.length>=2?state.draftRoad:state.selectedBridge;}
-function nearestPier(x,y){
-  const r=activePierRoad();if(!r)return -1;
-  let nearest=-1,best=14;
-  r.piers.forEach((t,i)=>{const p=World.at(r,r.length*t),a=view.project(p.x,p.y,p.z),d=Math.hypot(x-a.x,y-a.y);if(d<best){best=d;nearest=i;}});
-  return nearest;
-}
-function movePier(r,i,x,y){
-  let best=Infinity,selected=r.piers[i];
-  for(let j=0;j<=400;j++){
-    const f=j/400,p=World.at(r,r.length*f),q=view.project(p.x,p.y,p.z),d=Math.hypot(q.x-x,q.y-y);
-    if(d<best){best=d;selected=f;}
-  }
-  r.piers[i]=World.clamp(selected,(r.piers[i-1]??0)+9/r.length,(r.piers[i+1]??1)-9/r.length);
-  if(state.mode==='bridge')pierDraft=[...r.piers];
-  dirty=true;updateUI();
-}
-function pierChange(add){
-  const r=activePierRoad();if(!r||pending)return;
-  const before=snapshot(),old=r.piers.slice();
-  if(add){
-    const stops=[0,...r.piers,1];let j=1;
-    for(let k=2;k<stops.length;k++)if(stops[k]-stops[k-1]>stops[j]-stops[j-1])j=k;
-    if((stops[j]-stops[j-1])*r.length<20){flash('这一跨没有足够位置');return;}
-    r.piers.splice(j-1,0,(stops[j]+stops[j-1])/2);state.pierIndex=j-1;
-  }else if(state.pierIndex>=0){r.piers.splice(state.pierIndex,1);state.pierIndex=-1;}else return;
-  if(state.mode==='bridge'){pierDraft=[...r.piers];preview();}
-  else{
-    const issue=constructionIssue(r);if(issue){r.piers=old;flash(issue);}else remember(before);
-  }
-  dirty=true;updateUI();
+function changeConstructionTool(mode){
+  if(mode==='bridge')beginManualBridge(null,null,true);
+  else changeMode(mode,true);
 }
 function applySnapshot(records,prepared=null,sectionOnly=false,transfers=null,access,affected=null){
   if(cityEconomy){
     prepared??=unpack(records);
     if(!settleEconomySnapshot(records,prepared))return null;
   }
+  constructionDrafts.clear();
+  state.medianDraft=null;$('medianBridgeTray').hidden=true;
   const selection=state.inspectedRoad?.id,oldGraph=state.traffic.graph;
   state.traffic.editHold.clear();
   state.traffic.shopEditHold?.clear();
@@ -21850,8 +22760,11 @@ function activeRoadCrossings(){
   return [...walking?.crossings.values()||[]].filter(g=>walking.crossingOccupied(g.key));
 }
 function historyAction(undo){
+  if(drag?.type==='pier')return;
   if(state.medianDraft){
-    if(undo&&state.medianDraft.stations.length){state.medianDraft.stations.pop();refreshMedianBridge();}
+    if(undo&&state.medianDraft.stations.length){
+      state.medianDraft.editStation=null;state.medianDraft.stations.pop();refreshMedianBridge();
+    }
     return;
   }
   if(drag?.type==='built-ramp'||drag?.type==='structure')return;
@@ -22030,7 +22943,10 @@ function updateUI(){
     $('mapExpansion').hidden=false;$('expandEast').disabled=!!pending;
     $('mapExtent').value='已展开 '+World.regionCount+' 块 · 东界 '+World.W+' m';
   }
-  document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',b.dataset.mode===state.mode);});
+  document.querySelectorAll('[data-mode]').forEach(b=>{
+    const current=b.dataset.mode===(state.medianDraft?'bridge':state.mode);
+    b.classList.toggle('active',current);b.setAttribute('aria-pressed',String(current));
+  });
   document.querySelectorAll('[data-shape]').forEach(b=>{
     const chosen=b.dataset.shape===state.shape;
     b.classList.toggle('active',chosen);b.setAttribute('aria-pressed',String(chosen));
@@ -22041,11 +22957,7 @@ function updateUI(){
   $('bridgeOptions').hidden=!bridge||!!state.manualBridge;
   $('pierOptions').hidden=state.mode!=='pier'&&!(bridge&&!state.manualBridge&&state.points.length>=2);
   $('optTitle').textContent={look:'地图观察',road:'道路设置',bridge:'桥梁设置',pier:'桥墩编辑',ramp:'匝道连接',zone:'规划用地',median:'中央双向高架'}[state.mode];
-  const r=activePierRoad(),i=state.pierIndex;
-  if(!$('pierOptions').hidden){
-    $('pierInfo').textContent=r?(i>=0&&i<r.piers.length?'第 '+(i+1)+' 墩 · 左跨 '+Math.round((r.piers[i]-(r.piers[i-1]??0))*r.length)+' m / 右跨 '+Math.round(((r.piers[i+1]??1)-r.piers[i])*r.length)+' m':r.piers.length+(r.portalHalfSpan?' 组门式墩':' 根桥墩')+' · 在桥面圆点上拖动'):'请先架桥，再点击桥面选择';
-    $('addPier').disabled=!r||!!pending;$('delPier').disabled=!r||i<0||!!pending;
-  }
+  syncPierControls();
   $('roadSettings').hidden=state.mode!=='road'||editingRoad()||state.shape==='grid';
   $('radius').parentElement.hidden=state.shape!=='roundabout';
   $('spacingRow').hidden=!$('pair').checked;
@@ -22060,6 +22972,7 @@ function updateUI(){
   $('draftButtons').hidden=!!state.manualBridge||state.mode!=='bridge'&&!freeRampMode();
   $('startBankBridge').hidden=state.mode!=='road'||state.points.length!==1||!state.points[0].r||!!pending;
   manualBridgeControls();
+  syncBridgeSections();
   const hint=state.laneArrowTool&&!state.inspectedJunction?'点路口前一侧的路面':pending?(pending.laneEdit?'等待路口车辆和行人清空':'等待在途车辆驶离，可加速模拟'):state.stackSource?state.invalid||'沿地面路线形架设 · 调整桥高和断面后确认':state.mode==='road'?roadHint():state.mode==='ramp'?(freeRampMode()?(state.invalid||(state.points.at(-1)?.r&&state.points.length>1?'拖接点微调 · 匝道 '+Math.round(state.draftRoad?.length||0)+' m · 变速段 '+Math.round(state.draftRoad?.ramp?.aux||0)+' / '+Math.round(state.draftRoad?.ramp?.farAux||0)+' m':state.cursor?.label||'点选主线车道')):state.invalid||(!state.points.length?'点击第一条路或高架':state.draftRoad?'点击另一条路通车，或在空地增加弯点':'移动到另一条路预览连接方向')):!building?'':state.invalid||(!state.points.length?'点击地图或旧路，确定起点':
     state.points.length===1?(bridge?'点击对岸，确定桥梁终点':state.shape==='curve'?'点击途经点，再点终点并确认':'点击终点预览，再确认落成'):
     '已定 '+state.points.length+' 点'+(state.draftRoad?' · '+Math.round(state.draftRoad.length)+' m':'')+' · 可确认落成');
@@ -22069,9 +22982,10 @@ function updateUI(){
   if(message!==lastStatus){$('draftInfo').textContent=message;lastStatus=message;}
   $('draftInfo').classList.toggle('steep-warning',state.mode==='road'&&message.includes('游戏内陡坡提示'));
   $('draftInfo').classList.toggle('error',!!state.invalid);$('finish').disabled=!!pending||state.points.length<2||(freeRampMode()&&(!state.points.at(-1)?.r||!!state.invalid));$('back').disabled=!state.points.length;
+  if(state.mode==='ramp')syncRampCards();
   $('undo').disabled=!!pending&&!pending.arrowHistory||!history.length;$('redo').disabled=!!pending||!future.length;
   $('roadCount').textContent='自建道路 '+state.roads.filter(r=>r.built&&!r.bridge).length+' 段 · 桥梁 '+state.roads.filter(r=>r.built&&r.bridge).length+' 座';
-  $('foot').textContent=state.manualBridge?'架桥 · 按段落点，拖动地图平移':{median:'中央高架 · 沿地面点选坡脚与桥面范围',look:'观察 · 拖动平移，滚动缩放',road:'修路 · 点击落点，拖动地图平移',bridge:'架桥 · 定两端、调桥高、确认落成',pier:'调墩 · 选择桥面圆点，沿桥线拖动',zone:'分区 · 左键划区，中键或 WASD 平移',ramp:'匝道 · 点两端道路，途中可点空地定弯'}[state.mode];
+  $('foot').textContent=state.manualBridge?'架桥 · 按段落点，拖动地图平移':{median:'中央高架 · 沿地面点选坡脚与桥面范围',look:'观察 · 拖动平移，滚动缩放',road:'修路 · 点击落点，拖动地图平移',bridge:'架桥 · 定两端、调桥高、确认落成',pier:'调墩 · 点选墩身，跨中点 ＋ 增墩',zone:'分区 · 左键划区，中键或 WASD 平移',ramp:'匝道 · 点两端道路，途中可点空地定弯'}[state.mode];
   $('laneArrowTool').setAttribute('aria-pressed',String(!!state.laneArrowTool));
   $('laneArrowTool').classList.toggle('active',!!state.laneArrowTool);
   $('top').textContent=view.top?'回斜视':'正俯视';$('top').classList.toggle('active',view.top);updateCompass();
@@ -22224,10 +23138,7 @@ function pick(x,y,roadOnly=false,shown=null,shift=false){
     }else $('inspection').textContent='点击道路查看长度，点击车辆查看行驶方向。';
     return;
   }
-  if(state.mode==='pier'){
-    const n=closestScreen(x,y,r=>r.built&&(r.bridge||r.ramp?.physical));
-    if(n&&n.distance<18){state.selectedBridge=n.r;state.pierIndex=nearestPier(x,y);}dirty=true;updateUI();return;
-  }
+  if(state.mode==='pier'){pickPierStructure(x,y);return;}
   if(state.mode==='road'){roadClick(x,y,shown);return;}
   if(state.manualBridge){
     if(state.manualBridge.selectingGuide)pickManualBridgeGuide(x,y);
@@ -22249,7 +23160,7 @@ function pick(x,y,roadOnly=false,shown=null,shift=false){
       if(!state.points.length&&!p.r){flash(centerRampMode()?'先点地面内侧车道或桥面':roadsideRampMode()?'先点地面或高架外侧车道':'先点选快速主线车道');return;}
       if(centerRampMode()&&state.points.length===2&&!p.r){flash('请点选另一端的车道');return;}
       if(p.r===state.points[0]?.r)return;
-      state.points.push(p);state.cursor=null;
+      state.points.push(p);state.cursor=null;state.rampLayerChoice=null;
       if(p.r)view.rampContact={index:state.points.length-1};
       preview();updateUI();return;
     }
@@ -22298,11 +23209,7 @@ canvas.addEventListener('pointerdown',e=>{
     if(handle){view.rampContact={index:handle.i};drag={type:'ramp-contact',handle};dirty=true;return;}
   }
   if(e.button===0&&!pending&&!placingCenterRamp&&startShapeDrag(p))return;
-  if(e.button===0&&!pending&&(state.mode==='pier'||(state.mode==='bridge'&&!state.manualBridge&&state.points.length>=2))){
-    const i=nearestPier(p.x,p.y);if(i>=0){
-      const r=activePierRoad();state.pierIndex=i;drag={type:'pier',i,r,before:snapshot(),piers:[...r.piers],...p};updateUI();dirty=true;return;
-    }
-  }
+  if(e.button===0&&!pending&&(state.mode==='pier'||(state.mode==='bridge'&&!state.manualBridge&&state.points.length>=2))&&startPierDrag(p))return;
   drag={type:'map',x:p.x,y:p.y,startX:p.x,startY:p.y,moved:e.button===1,shown,alt:e.altKey};
 });
 canvas.addEventListener('pointermove',e=>{
@@ -22327,7 +23234,7 @@ canvas.addEventListener('pointermove',e=>{
   if(drag?.type==='ramp-contact'){dragRampContact(p,drag.handle);return;}
   if(drag?.type==='shape'){moveShapeDrag(p);return;}
   if(drag?.type==='zone'){updateZoning(p);return;}
-  if(drag?.type==='pier'){movePier(drag.r,drag.i,p.x,p.y);return;}
+  if(drag?.type==='pier'){previewPierDrag(drag,p);return;}
   if(drag){panMapDrag(drag,p);return;}
   if(state.medianDraft){hoverMedianStation(p);return;}
   if(state.mode==='zone'){previewZoneModule(p);return;}
@@ -22359,18 +23266,14 @@ canvas.addEventListener('pointerup',e=>{
   if(d.type==='orbit'||d.type==='ramp-contact')return;
   if(d.type==='zone'){drag=d;updateZoning(p);drag=null;finishZoning(d);return;}
   if(d.type==='pier'){
-    if(Math.hypot(p.x-d.x,p.y-d.y)>2)movePier(d.r,d.i,p.x,p.y);
-    if(state.mode==='bridge'){pierDraft=[...d.r.piers];preview();}
-    else if(d.r.piers.some((v,i)=>v!==d.piers[i])){
-      const issue=constructionIssue(d.r);if(issue){d.r.piers=d.piers;flash(issue);}else remember(d.before);
-    }
+    finishPierDrag(d,p);
   }else if(!d.moved){
     const shown=d.alt===e.altKey&&Math.hypot(p.x-d.startX,p.y-d.startY)<3?d.shown:null;
     pick(p.x,p.y,state.mode==='look'&&e.altKey,shown,e.shiftKey);
   }
   dirty=true;updateUI();
 });
-function cancelCanvasDrag(){if(!drag)return;if(drag.type==='zone')clearZoneModulePreview();if(drag.type==='structure'){cancelStructureDrag();return;}if(drag.type==='built-ramp'){clearBuiltRampDrag();return;}if(drag?.type==='shape')cancelShapeDrag();state.zonePreview=null;if(drag?.type==='pier'){drag.r.piers=drag.piers;if(state.mode==='bridge')pierDraft=drag.piers;}drag=null;preview();dirty=true;updateUI();}
+function cancelCanvasDrag(){if(!drag)return;if(drag.type==='zone')clearZoneModulePreview();if(drag.type==='structure'){cancelStructureDrag();return;}if(drag.type==='built-ramp'){clearBuiltRampDrag();return;}if(drag?.type==='shape')cancelShapeDrag();state.zonePreview=null;if(drag?.type==='pier')clearPierPreview();drag=null;preview();dirty=true;updateUI();}
 canvas.addEventListener('pointercancel',cancelCanvasDrag);
 canvas.addEventListener('lostpointercapture',e=>{
   // Chrome can release capture while the pressed pointer is still on the map.
@@ -22381,7 +23284,7 @@ canvas.addEventListener('lostpointercapture',e=>{
   }
   cancelCanvasDrag();
 });
-canvas.addEventListener('pointerleave',()=>{if(!drag){if(!state.zonePlan?.ready)clearZoneModulePreview();state.cursor=null;preview();dirty=true;updateUI();}});
+canvas.addEventListener('pointerleave',()=>{if(!drag){if(state.medianDraft)state.medianDraft.hover=null;if(!state.zonePlan?.ready)clearZoneModulePreview();state.cursor=null;preview();dirty=true;updateUI();}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const p=local(e);if(e.deltaY)zoom(Math.exp(-e.deltaY*.0014),p);},{passive:false});
 let terrainSettle;
 function manualCamera(continuous=false){
@@ -22434,7 +23337,7 @@ function zoom(f,p){
   if(anchor){const after=view.ground(p.x,p.y,height);view.center.x+=anchor.x-after.x;view.center.y+=anchor.y-after.y;}
   cameraChanged();}
 function cameraChanged(){view.dirty=true;if(!cityEconomy?.state.draft)state.cursor=null;preview();dirty=true;updateUI();}
-$('tools').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)b.dataset.mode==='bridge'?beginManualBridge():changeMode(b.dataset.mode);};
+$('tools').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)changeConstructionTool(b.dataset.mode);};
 bindPlanning();
 $('shapes').onclick=e=>{const b=e.target.closest('[data-shape]');if(!b)return;
   if(state.manualBridge){
@@ -22492,7 +23395,11 @@ $('manualBridgeFinish').onclick=finish;
 $('manualBridgeBack').onclick=backManualBridge;
 $('manualBridgeRaise').onclick=()=>stepManualBridge(Number($('heightStep').value));
 $('manualBridgeLower').onclick=()=>stepManualBridge(-Number($('heightStep').value));
-$('manualBridgeGround').onclick=()=>{state.manualBridge.height=null;refreshRoadCursor();};
+$('manualBridgeGround').onclick=()=>{state.manualBridge.height=null;state.manualBridge.heightMode='ground';refreshRoadCursor();};
+$('manualBridgeHold').onclick=()=>{
+  state.manualBridge.height=state.points[0].z;
+  state.manualBridge.heightMode='deck';refreshRoadCursor();
+};
 $('medianFromBridge').onclick=()=>{
   const draft=state.manualBridge;
   if(draft.reference){startMedianBridge(draft.reference.r);return;}
@@ -22511,7 +23418,7 @@ $('manualBridgeSupport').onclick=()=>{
   draft.support=draft.support==='median'?'portal':'median';
   refreshRoadCursor();
 };
-$('undo').onclick=()=>historyAction(true);$('redo').onclick=()=>historyAction(false);$('addPier').onclick=()=>pierChange(true);$('delPier').onclick=()=>pierChange(false);
+$('undo').onclick=()=>historyAction(true);$('redo').onclick=()=>historyAction(false);bindPierTools();
 $('stackSupport').onchange=()=>{pierDraft=null;preview();updateUI();};
 for(const k of ['lift','ra','rb'])$(k).oninput=()=>{preview();updateUI();};
 $('pause').onclick=()=>{state.paused=!state.paused;$('pause').textContent=state.paused?'继续':'暂停';$('running').classList.toggle('paused',state.paused);
@@ -22522,7 +23429,8 @@ $('speed').onclick=()=>{state.speed=state.speed===4?1:state.speed*2;$('speed').t
 document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,[contenteditable=true]')||e.isComposing)return;
   if(state.medianDraft&&e.key==='Escape'){
     e.preventDefault();
-    if(state.medianDraft.stations.length){state.medianDraft.stations.pop();refreshMedianBridge();}
+    if(state.medianDraft.editStation!=null){state.medianDraft.editStation=null;refreshMedianBridge();}
+    else if(state.medianDraft.stations.length){state.medianDraft.stations.pop();refreshMedianBridge();}
     else changeMode('look');
     return;
   }

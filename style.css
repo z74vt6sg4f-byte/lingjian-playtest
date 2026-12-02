@@ -1287,8 +1287,172 @@ body:not(.road-picking) .picker-only {display:none!important}
   .road-picking #roadClasses {gap:2px}
   .road-picking #roadClasses button {gap:2px;padding:2px}
   .road-picking #roadClasses .picker-art {width:21px}
-  .road-picking .camera {max-width:calc(100% - 12px);right:6px;overflow-x:auto;scrollbar-width:thin}
-  .road-picking .camera button {font-size:11px;flex:none;white-space:nowrap;padding-inline:4px;min-width:23px}
+  .camera {max-width:calc(100% - 12px);right:6px;overflow-x:auto;scrollbar-width:thin}
+  .camera button {font-size:11px;flex:none;white-space:nowrap;padding-inline:4px;min-width:23px}
+}
+
+/* Keep bridge choices in the same dock and palette as the road cards. */
+.drawing-bridge #roadLinkTool,.central-bridge #customRoadCard,.central-bridge .strip-step {display:none!important}
+.drawing-bridge #bridgeSections,.drawing-bridge #bridgeAlignment,.drawing-bridge #medianBridgeTray {
+  order:4;flex:1 0 100%;width:100%;min-width:0;
+}
+.drawing-bridge #bridgeSections:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#bridgeSections > div {display:flex;align-items:center;min-width:0;gap:7px;background:#304639;border-radius:6px;padding:4px 7px}
+#bridgeSections canvas {width:54px;height:25px;object-fit:cover;border-radius:3px}
+#bridgeSections strong,#bridgeSections small {display:block;font-size:11px}
+#bridgeSections small {color:#c9d9c3}
+#constructionTray.drawing-bridge #bridgeAlignment,#constructionTray #medianBridgeTray {
+  position:static;transform:none;justify-content:initial;gap:5px;padding:0;margin:0;
+  border:0;border-radius:0;background:none;box-shadow:none;color:#edf3e5;
+}
+#constructionTray #medianBridgeTray:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center}
+.bridge-route,.bridge-readout {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bridge-readout {width:100%}
+#bridgeAlignment .bridge-profile,.bridge-profile,.bridge-methods {display:grid;gap:4px}
+.bridge-profile {grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.bridge-methods {grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.drawing-bridge :is(.bridge-profile,.bridge-methods,.bridge-route,.bridge-readout) button:not(.primary) {
+  background:#344c3e;border-color:#597263;color:#f2f4e9;
+}
+#constructionTray.drawing-bridge :is(.bridge-profile,.bridge-methods,.bridge-route) button[aria-pressed=true] {
+  background:#daebbe;border-color:#deeda4;color:#243b2e;
+}
+.drawing-bridge .bridge-profile button {display:flex;align-items:center;justify-content:center;gap:5px;padding:3px 4px;font-size:12px;white-space:nowrap;min-width:0}
+.bridge-profile canvas {width:42px;height:21px;border-radius:3px}
+.bridge-methods button {display:grid;grid-template-columns:minmax(55px,1.1fr) minmax(90px,1fr);grid-template-rows:auto auto;gap:2px 6px;align-items:center;text-align:left;padding:4px}
+.bridge-methods canvas {width:100%;height:36px;object-fit:contain;grid-row:span 2;border-radius:4px;background:#c5d0bc}
+.bridge-methods strong {align-self:end;font-size:12px}
+.bridge-methods small {align-self:start;font-size:11px}
+#constructionTray .bridge-readout output {color:#e7eed9;text-align:left;font-size:12px}
+#constructionTray .bridge-readout output.error {color:#ffd1b9}
+#constructionTray #medianStatus {padding:2px 0;min-height:1.2em}
+#constructionTray .bridge-readout label {color:#e7eed9;margin:0;font-size:12px}
+#constructionTray .bridge-readout button {padding:4px 7px;font-size:12px}
+#constructionTray .bridge-profile .placed:not([aria-pressed=true]) {border-color:#96ae77}
+.central-bridge #roadLayoutShelf .picker-sections {grid-template-columns:minmax(0,1fr)}
+.central-bridge #roadLayoutShelf #sectionCards {grid-auto-columns:minmax(104px,140px)}
+.central-bridge #roadLayoutShelf .picker-caption {margin-top:2px}
+.central-bridge #roadLayoutShelf .choices button[hidden] {display:none}
+@media(max-width:700px){
+  .drawing-bridge #foldRoadPicker {display:block;order:2}
+  .drawing-bridge .bridge-profile button {gap:3px;font-size:11px}
+  .bridge-profile canvas {width:26px;height:18px;object-fit:contain}
+  #constructionTray.drawing-bridge {max-height:50%}
+  #bridgeSections canvas {width:39px}
+}
+.central-bridge #roadLayoutShelf #sectionCards button {grid-template-columns:51px auto;column-gap:4px;align-items:center;padding:0 2px 0 0}
+.central-bridge #roadLayoutShelf #sectionCards .picker-art {grid-row:span 2;height:35px;object-fit:cover}
+.central-bridge #roadLayoutShelf #sectionCards button strong {font-size:11px}
+.central-bridge #roadLayoutShelf #sectionCards button small {font-size:10px;margin:0}
+.central-bridge #roadLayoutShelf .choices button.active::after {width:12px;height:12px;line-height:12px;top:2px;right:auto;left:35px}
+#constructionTray .bridge-methods button small {color:#e0ecd9}
+#constructionTray .bridge-methods button[aria-pressed=true] small {color:#304739}
+#constructionTray.drawing-bridge #foldRoadPicker {display:block;order:2;margin-left:auto;min-height:27px;padding:3px 6px;background:transparent;border-color:#67816d;color:#e7f0dc;font-size:11px}
+.road-picking #constructionTray.drawing-bridge.cards-folded {width:max-content;padding:4px 7px}
+.road-picking #constructionTray.drawing-bridge.cards-folded > :not(#foldRoadPicker) {display:none}
+@media(max-height:720px){
+  .drawing-bridge #roadLayoutShelf :is(.choices button,#customRoadCard) .picker-art {height:38px}
+  .drawing-bridge #bridgeSections canvas {height:22px}
+}
+
+#constructionTray.drawing-bridge #manualBridgeMeasure {min-width:0;flex:1 1 110px}
+
+#constructionTray.drawing-ramp {
+  width:min(740px,calc(100% - 264px));padding:9px;
+  color:#eff4e7;background:#243a31fa;border:1px solid #597261;
+}
+#rampQuick .ramp-card-options {display:grid;gap:5px}
+#rampQuick.ramp-cards-folded .ramp-card-options {display:none}
+#rampQuick .ramp-card-group {display:grid;grid-template-columns:2em repeat(2,minmax(0,1fr));gap:5px;align-items:center}
+#rampQuick .ramp-card-group > strong {font-size:12px;text-align:center}
+#rampQuick :is(.ramp-card-group button,.terminal-ramp-choices button,.ramp-card-actions button:not(.primary)) {
+  background:#344c3e;border:1px solid #597263;color:#f2f4e9;
+}
+#rampQuick :is(.ramp-card-group,.terminal-ramp-choices) button[aria-pressed=true] {
+  background:#daebbe;color:#24392c;border-color:#e5edac;
+}
+#rampQuick .ramp-card-group button {
+  display:grid;grid-template-columns:minmax(48px,1.1fr) minmax(80px,1fr);
+  gap:0 6px;text-align:left;justify-items:start;padding:3px 5px;line-height:1.15;
+}
+#rampQuick .ramp-card-group canvas {width:100%;height:34px;object-fit:contain;grid-row:span 2;background:#c5d0bc;border-radius:3px}
+#rampQuick .ramp-card-group small {font-size:10px;color:inherit}
+#rampQuick .ramp-card-actions {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#rampLaneSlot label {margin:0;display:flex;align-items:center;gap:4px;color:inherit;font-size:11px}
+#rampLaneSlot select {width:auto;padding:3px 6px}
+#rampCardStatus {font-size:12px;line-height:1.25;min-height:1.25em}
+#rampCardStatus.error {color:#ffd0b7}
+.maparea:has(#rampQuick:not([hidden])) #connectStatus {display:none}
+@media(max-width:900px){
+  #constructionTray.drawing-ramp {width:calc(100% - 156px)}
+}
+@media(max-width:575px){
+  #constructionTray.drawing-ramp {width:calc(100% - 12px);max-height:49%;overflow:auto}
+  #rampQuick .ramp-card-group button {grid-template-columns:minmax(30px,1fr) minmax(64px,1.2fr);padding:3px}
+  #rampQuick .ramp-card-group canvas {height:28px}
+}
+
+@media(max-width:575px){
+  body:has(#constructionTray.drawing-ramp:not([hidden])) main {position:relative}
+  body:has(#constructionTray.drawing-ramp:not([hidden])) #mapSidebar {display:none}
+  body.road-settings-open:has(#constructionTray.drawing-ramp:not([hidden])) #mapSidebar {
+    display:flex;position:absolute;z-index:7;inset:0 auto 0 0;width:min(249px,78vw);box-sizing:border-box;
+  }
+}
+#constructionTray.drawing-ramp #roadLinkTool {display:none}
+#rampQuick .terminal-ramp-choices .ramp-sample {background:#c5d0bc;border-radius:3px}
+
+#rampQuick #rampTerminalCards {display:none}
+@media(max-width:575px){
+  body:has(#constructionTray.drawing-ramp:not([hidden])) header {gap:5px;padding-inline:8px}
+  body:has(#constructionTray.drawing-ramp:not([hidden])) :is(.brand,.sim) {gap:4px;white-space:nowrap}
+  body:has(#constructionTray.drawing-ramp:not([hidden])) .brand .divider {display:none}
+  body:has(#constructionTray.drawing-ramp:not([hidden])) .brand strong {font-size:18px}
+  body:has(#constructionTray.drawing-ramp:not([hidden])) #running {font-size:0}
+  #rampQuick #rampTerminalCards {
+    display:block;justify-self:start;background:#344c3e;color:#eff4e7;border-color:#597263;padding:3px 7px;
+  }
+  #rampQuick:not(.ramp-terminal-open) #rampTerminalChoices {display:none}
+}
+
+#pierSection {margin:0 0 8px;padding:5px;border:1px solid #bdcab6;border-radius:8px;background:#eef0e5}
+#pierSection canvas {display:block;width:100%;height:auto;border-radius:5px}
+#pierSection figcaption {padding:5px 3px 1px;font-size:12px;color:#2c4939}
+#pierInfo.error {color:#9a3f30}
+#mapPierActions {position:absolute;inset:0;z-index:4;pointer-events:none}
+#mapPierActions button {
+  position:absolute;pointer-events:auto;min-height:26px;padding:3px 7px;border-radius:5px;
+  color:#f9f1da;background:#354f41;border:1px solid #a9ba92;font-size:11px;white-space:nowrap;
+}
+#mapPierActions [data-add-pier] {width:26px;padding:0;background:#466550;font-size:16px;line-height:1}
+#mapPierActions #mapRemovePier {width:44px;background:#65463b;border-color:#cbb29b}
+
+#zoneOptions .zone-types {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.zone-density-cards,.zone-paint-cards {display:grid;gap:5px;margin:7px 0}
+.zone-density-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+.zone-paint-cards {grid-template-columns:repeat(4,minmax(0,1fr))}
+.zone-density-cards button,.zone-paint-cards button {
+  display:grid;justify-items:center;gap:4px;min-width:0;padding:3px 3px 5px;
+  border:1px solid #bcc9b3;border-radius:7px;background:#eef1e5;color:#2e4838;font-size:11px;line-height:1.2;
+}
+.zone-density-cards canvas,.zone-paint-cards canvas {display:block;width:100%;height:auto;border-radius:4px}
+.zone-density-cards button[aria-pressed=true],.zone-paint-cards button[aria-pressed=true] {
+  background:#d6e7be;color:#274533;border-color:#5f875b;box-shadow:inset 0 0 0 1px #5f875b;
+}
+#zoneOptions .zone-paint-cards [data-zone=erase][aria-pressed=true] {background:#eedbd0;color:#6d3c34;border-color:#9f6653}
+#zoneFootprints {margin-top:8px}
+#zoneSizeLabel {font-size:11px;color:#405d4b}
+@media(max-width:575px){
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) main {position:relative}
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) #mapSidebar {display:none}
+  body.road-settings-open:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) #mapSidebar {
+    display:flex;position:absolute;z-index:7;inset:0 auto 0 0;width:min(249px,78vw);box-sizing:border-box;
+  }
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) header {gap:5px;padding-inline:8px}
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) :is(.brand,.sim) {gap:4px;white-space:nowrap}
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) .brand .divider {display:none}
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) .brand strong {font-size:18px}
+  body:has(#tools :is([data-mode=zone],[data-mode=pier])[aria-pressed=true]) #running {font-size:0}
 }
 
 #shopEconomyCard, #shopDeliveryProgress {
